@@ -1,0 +1,49 @@
+# Beba Planer (radni naziv)
+
+PWA u kojoj dva roditelja zajedno planiraju nedeljne obroke za bebu (doručak, užina, ručak, užina, večera),
+uz automatsku listu za kupovinu. Status: **pilot u izradi** (vidi `docs/ROADMAP.md`).
+
+> Aplikacija ne zamenjuje savet pedijatra. Alergeni i uzrasna pravila su opšte smernice.
+
+## Pokretanje
+
+Potrebno: Node.js ≥ 20.9 i pnpm 10.
+
+```bash
+pnpm install
+pnpm dev            # http://localhost:3000
+```
+
+## Komande
+
+| Komanda | Šta radi |
+|---|---|
+| `pnpm dev` | razvojni server |
+| `pnpm build` / `pnpm start` | produkcijski build / pokretanje builda |
+| `pnpm test` | svi testovi (Vitest) |
+| `pnpm test:domain` | samo poslovna logika (`src/domain`) |
+| `pnpm test:coverage` | testovi + pokrivenost (`src/domain` mora biti 100%) |
+| `pnpm typecheck` | provera tipova |
+| `pnpm lint` | ESLint |
+| `pnpm format` | formatiranje koda (Prettier) |
+
+## Struktura
+
+```
+src/domain/   poslovna logika: čist, deterministički TypeScript (bez Next/Supabase/Date.now/Math.random)
+src/db/       Drizzle šema, migracije, repository (od M3)
+src/app/      Next.js UI i server actions (bez poslovnih pravila)
+src/i18n/     svi UI tekstovi (srpski, latinica)
+data/seed/    sistemski sastojci i recepti (JSON, od M1)
+docs/         proizvod, poslovna pravila, model podataka, roadmap, odluke
+prototype/    stari JS prototip logike (samo referenca)
+```
+
+## Dokumentacija
+
+1. `CLAUDE.md` — pravila rada i arhitekture
+2. `docs/PRODUCT.md` — šta pravimo i za koga
+3. `docs/BUSINESS_LOGIC.md` — sva pravila planiranja i bezbednosti
+4. `docs/DATA_MODEL.md` — tabele i RLS
+5. `docs/ROADMAP.md` — milestone-ovi
+6. `docs/DECISIONS.md` — dnevnik odluka

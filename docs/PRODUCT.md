@@ -37,7 +37,7 @@ Broj i vrsta slotova je konfiguracija po stepenu (vidi BUSINESS_LOGIC §1).
 
 ## v1 feature-i (ulaze u prvu verziju za testere)
 1. Registracija (magic link), domaćinstvo, pozivnica za drugog roditelja (link/kod)
-2. Profil deteta (ime, datum rođenja, alergije/isključenja, stepen auto/ručno)
+2. Profil deteta (ime, datum rođenja, alergije/isključenja, već uvedeni alergeni, stepen auto/ručno)
 3. Generisanje nedeljnog plana (5 slotova × 7 dana), deterministički po seed-u
 4. Zaključavanje obroka 🔒, zamena jednog obroka 🔄, ponovno generisanje ostatka
 5. Detalj recepta (sastojci, koraci, alergeni, vreme, napomena o seckanju/gušenju)

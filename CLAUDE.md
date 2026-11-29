@@ -46,7 +46,8 @@ Prvo se testira na malom broju ljudi (nekoliko domaćinstava), a kasnije možda 
   grame soli, ml mleka) bez izvora; ako ih treba, staviti TODO sa izvorom.
 - Planer **nikad** ne sme da predloži recept koji krši hard constraint (alergen, zabranjena namirnica,
   uzrast). Ako nema dovoljno recepata — greška sa objašnjenjem, ne "snižavanje standarda".
-- Podrazumevano: bez dodate soli, šećera i meda (< 12 meseci med je zabranjen), jaja potpuno
+- Podrazumevano: bez dodate soli i šećera; med je zabranjen pre 12 meseci (`min_age_months = 12`), a
+  sistemski recepti ga ne koriste (⚠ smernice savetuju bez dodatog šećera do 2. godine); jaja potpuno
   ispečena, rizik od gušenja (cele orašaste plodove, celo grožđe, bobice treba seći/mrviti).
 
 ## Radni stil
@@ -56,16 +57,20 @@ Prvo se testira na malom broju ljudi (nekoliko domaćinstava), a kasnije možda 
 - Pre veće odluke koja se teško vraća (šema, auth model, naziv tabela) — pitaj. Sitnice odluči sam i zabeleži.
 - Svaka promena pravila u BUSINESS_LOGIC.md mora imati test koji je pokriva.
 
-## Komande (popuniti u M0)
+## Komande
 ```
-pnpm dev          # Next dev server
-pnpm test         # Vitest (domain + db sa PGlite)
-pnpm test:domain  # samo domain
-pnpm db:generate  # drizzle-kit generate
-pnpm db:migrate   # primeni migracije
-pnpm db:seed      # idempotentan seed iz data/seed
-pnpm typecheck && pnpm lint
+pnpm dev            # Next dev server (http://localhost:3000)
+pnpm build          # produkcijski build
+pnpm test           # Vitest (svi testovi)
+pnpm test:domain    # samo src/domain
+pnpm test:coverage  # testovi + pokrivenost (src/domain mora biti 100%)
+pnpm typecheck      # next typegen + tsc
+pnpm lint           # ESLint (uključuje pravilo "čist domain")
+pnpm format         # Prettier
 ```
+Od M3 (kad uđe Drizzle): `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:seed` (idempotentan seed iz data/seed).
+
+Odluke donete usput (sa datumom i razlogom) beleže se u `docs/DECISIONS.md`.
 
 ## Poznate mane prototipa (`prototype/`) koje v1 mora da ispravi
 1. Nema užina (samo 3 obroka). Nova verzija: 5 slotova za 12–18 meseci.
