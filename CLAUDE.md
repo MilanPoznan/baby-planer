@@ -67,6 +67,7 @@ pnpm test:coverage  # testovi + pokrivenost (src/domain mora biti 100%)
 pnpm typecheck      # next typegen + tsc
 pnpm lint           # ESLint (uključuje pravilo "čist domain")
 pnpm format         # Prettier
+pnpm seed:check     # proveri data/seed i odštampaj pregled; `pnpm seed:check <slug>` = detalj recepta
 ```
 Od M3 (kad uđe Drizzle): `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:seed` (idempotentan seed iz data/seed).
 

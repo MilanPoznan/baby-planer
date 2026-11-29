@@ -32,11 +32,13 @@ Uzrast u mesecima = pun broj meseci od datuma rođenja do **prvog dana plana** (
 - `snack` recept važi i za `snack_am` i `snack_pm`.
 - Seed cilj za `12_18`: **20 doručaka, 20 ručkova, 20 večera, ~30 užina**.
   Razlog za 30 užina: 14 užina nedeljno uz ograničeno ponavljanje.
-- `main` (glavna osnova) — enum: `eggs, dairy, grain, meat, fish, legume, vegetable, fruit`.
+- `main` (glavna osnova) — enum: `egg, dairy, grain, meat, fish, legume, vegetable, fruit`.
   Korisnički recept dobija predlog iz sastojaka (najzastupljenija kategorija proteina), korisnik može da promeni.
 - `prep_minutes` — aktivno + pasivno vreme ukupno. `base_servings` — za koliko porcija deteta su količine.
-- `tags` (zatvorena lista): `iron_rich, finger_food, freezable, quick (<=15), calcium_rich, omega3, high_fiber`.
-  `iron_rich` i `omega3` se NE unose ručno: računaju se iz sastojaka (§5.2).
+- `tags` (zatvorena lista): `iron_rich, finger_food, freezable, quick (<=15), calcium_rich, omega3`.
+  `iron_rich`, `omega3`, `calcium_rich` i `quick` se NE unose ručno: računaju se iz sastojaka i vremena
+  pripreme (§5.2); `finger_food` i `freezable` bira autor recepta. `high_fiber` je odložen dok se ne
+  definiše pravilo.
 
 ## 3. Hard constraints (generisanje i zamena)
 
@@ -126,7 +128,9 @@ Početne težine su podešive. Ocena = zbir (kazne su negativne, bonusi pozitivn
 - Glavni alergeni (`allergen` enum): `egg, milk, gluten, peanut, tree_nut, sesame, fish, soy, shellfish`.
 - Svaki sastojak u katalogu ima listu `allergens`. Ovsene pahuljice se **konzervativno** tretiraju kao `gluten`.
 - `recipe.allergens` = unija alergena svih sastojaka (SQL view / funkcija; nikad kolona koju neko ručno unosi).
-- Recept može imati dodatno `may_contain` (npr. "može sadržati tragove") — informativno.
+- Recept može imati dodatno `may_contain` (npr. "može sadržati tragove") — informativno. Izvodi se iz
+  `may_contain` sastojaka (npr. testenina: tragovi jaja), bez alergena koji su već stvarno prisutni.
+- Recept nema polje za alergene: ulaz koji ga pošalje (seed, forma) se odbija.
 - Test (obavezan): za svaki seed recept, `derived == deklarisano u fixture-u`; i test koji hvata slučaj iz
   prototipa (jogurt u receptu ⇒ `milk`).
 - Korisnički sastojak izvan kataloga (`status: unverified`): korisnik obavezno bira alergene (ili "nema")
@@ -187,9 +191,11 @@ Težina kandidata pri nasumičnom izboru:
 
 - Izvor: svi slotovi plana sa `status != skipped` i `recipe.base_servings` pokrivaju slot. Svaki slot = jedno
   kuvanje recepta (količine iz recepta). ⚠ Ostaci i zamrzivač su "kasnije" (batch groups).
-- Agregacija po `ingredient_id` (ne po tekstu!) i jedinici. Katalog ima `default_unit` i faktore pretvaranja
-  (`grams_per_piece`, `ml_per_tbsp`, `ml_per_tsp`, …). Ako je konverzija poznata → sabira se u `default_unit`,
-  ako nije → ostaju odvojene stavke.
+- Agregacija po `ingredient_id` (ne po tekstu!) i jedinici. Svaki sastojak ima `default_unit` (bilo koja
+  jedinica osim prstohvata: npr. humus u kašikama, hleb u kriškama). Pretvaranje u `default_unit`:
+  kašika = 15 ml, kašičica = 5 ml (univerzalno); ostalo samo preko faktora tog sastojka (`unit_factors`,
+  npr. `pcs → g`). Ako je konverzija poznata → sabira se u `default_unit`, ako nije → ostaju odvojene
+  stavke (nikad se ne pogađa). Prstohvat se ne sabira (stavka bez količine).
 - Varijante istog sastojka (`jogurt` / `jogurt nezaslađen`) u katalogu su **isti sastojak** sa opcionalnom
   `variant_note`, ili alias — nikad dve različite stavke za kupovinu.
 - Zaokruživanje za prikaz: komadi ↑ na 0.5, grami ↑ na 5, ml ↑ na 10.
@@ -240,7 +246,8 @@ Validacija (Zod + domain):
 ## 14. Testovi koje logika MORA imati
 
 - **Podaci:** 20/20/20/≥30 recepata za `12_18`; jedinstveni ID; alergeni derivirani = očekivani; nijedan blocked
-  sastojak; sve jedinice konvertibilne; svaki recept ima bar 2 sastojka i 1 korak.
+  sastojak; svaka jedinica u sistemskom receptu se može pretvoriti u `default_unit` sastojka (prstohvat se
+  ne sabira); svaki recept ima bar 2 sastojka i 1 korak.
 - **Property testovi** nad ≥ 200 seed-ova (hard pravila, za svaki profil): nema ponavljanja (osim užina po
   pravilu), nema istog `main` uzastopno, radni dan ≤ limit, ručak≠večera main, nema `unknown` alergena
   u `dinner/snack_pm`, najviše 1 novi alergen po receptu i u prozoru.
