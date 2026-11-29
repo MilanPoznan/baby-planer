@@ -1,0 +1,401 @@
+[
+  {
+    "slug": "ovsena-kasa-sa-bananom",
+    "legacyId": "d01",
+    "name": "Ovsena kaša sa bananom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 10,
+    "baseServings": 2,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "ovsene-pahuljice", "amount": 40, "unit": "g" },
+      { "ingredient": "mleko", "amount": 200, "unit": "ml" },
+      { "ingredient": "banana", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": ["Kuvaj pahuljice u mleku 5-7 min.", "Dodaj izgnječenu bananu i promešaj."]
+  },
+  {
+    "slug": "ovsena-kasa-sa-jabukom-i-cimetom",
+    "legacyId": "d02",
+    "name": "Ovsena kaša sa jabukom i cimetom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 12,
+    "baseServings": 2,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "ovsene-pahuljice", "amount": 40, "unit": "g" },
+      { "ingredient": "mleko", "amount": 200, "unit": "ml" },
+      { "ingredient": "jabuka", "amount": 1, "unit": "pcs" },
+      { "ingredient": "cimet", "amount": 1, "unit": "pinch" }
+    ],
+    "steps": ["Izrendaj jabuku i kuvaj je sa pahuljicama u mleku 7 min.", "Pospi cimetom."]
+  },
+  {
+    "slug": "kajgana-sa-spanacem",
+    "legacyId": "d03",
+    "name": "Kajgana sa spanaćem",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 8,
+    "baseServings": 1,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "spanac", "amount": 30, "unit": "g" },
+      { "ingredient": "ulje", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": [
+      "Spanać sitno iseckaj i propirjaj.",
+      "Dodaj razmućeno jaje, peci dok se potpuno ne stegne.",
+      "Iseckaj na male komade."
+    ]
+  },
+  {
+    "slug": "omlet-stapici-sa-tikvicom",
+    "legacyId": "d04",
+    "name": "Omlet štapići sa tikvicom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 12,
+    "baseServings": 1,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "tikvica", "amount": 40, "unit": "g" },
+      { "ingredient": "ulje", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": [
+      "Izribaj tikvicu i iscedi.",
+      "Umuti sa jajetom, ispeci tanak omlet.",
+      "Iseci na trakice."
+    ]
+  },
+  {
+    "slug": "tost-sa-avokadom",
+    "legacyId": "d05",
+    "name": "Tost sa avokadom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 5,
+    "baseServings": 1,
+    "main": "vegetable",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "integralni-hleb", "amount": 1, "unit": "slice" },
+      { "ingredient": "avokado", "amount": 0.5, "unit": "pcs" }
+    ],
+    "steps": ["Prepeci hleb.", "Premaži izgnječenim avokadom, iseci na trakice."]
+  },
+  {
+    "slug": "tost-sa-humusom-i-krastavcem",
+    "legacyId": "d06",
+    "name": "Tost sa humusom i krastavcem",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 5,
+    "baseServings": 1,
+    "main": "legume",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "integralni-hleb", "amount": 1, "unit": "slice" },
+      { "ingredient": "humus", "amount": 2, "unit": "tbsp" },
+      { "ingredient": "krastavac", "amount": 30, "unit": "g" }
+    ],
+    "steps": ["Premaži hleb humusom.", "Dodaj tanko oljušten krastavac, iseci na trakice."]
+  },
+  {
+    "slug": "palacinke-od-banane-i-ovsa",
+    "legacyId": "d07",
+    "name": "Palačinke od banane i ovsa",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "banana", "amount": 1, "unit": "pcs" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "ovsene-pahuljice", "amount": 30, "unit": "g", "note": "mlevene" }
+    ],
+    "steps": [
+      "Izgnječi bananu, dodaj jaje i mleven oves.",
+      "Peci male palačinke na tiganju 2 min sa svake strane."
+    ]
+  },
+  {
+    "slug": "grcki-jogurt-sa-bobicama-i-ovsom",
+    "legacyId": "d08",
+    "name": "Grčki jogurt sa bobicama i ovsom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 5,
+    "baseServings": 1,
+    "main": "dairy",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jogurt", "amount": 120, "unit": "g", "note": "grčki" },
+      { "ingredient": "bobice", "amount": 40, "unit": "g", "note": "smrznute" },
+      { "ingredient": "ovsene-pahuljice", "amount": 10, "unit": "g" }
+    ],
+    "steps": ["Odmrzni i izgnječi bobice.", "Umešaj u jogurt, dodaj pahuljice."]
+  },
+  {
+    "slug": "jogurt-sa-kruskom-i-lanom",
+    "legacyId": "d09",
+    "name": "Jogurt sa kruškom i lanom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 5,
+    "baseServings": 1,
+    "main": "dairy",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jogurt", "amount": 120, "unit": "g" },
+      { "ingredient": "kruska", "amount": 0.5, "unit": "pcs" },
+      { "ingredient": "seme-lana", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": ["Izribaj ili izgnječi krušku.", "Umešaj u jogurt sa lanom."]
+  },
+  {
+    "slug": "kasa-od-prosa-sa-kruskom",
+    "legacyId": "d10",
+    "name": "Kaša od prosa sa kruškom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 20,
+    "baseServings": 2,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "proso", "amount": 40, "unit": "g" },
+      { "ingredient": "mleko", "amount": 200, "unit": "ml" },
+      { "ingredient": "kruska", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": ["Proso dobro operi, kuvaj u mleku 15 min.", "Dodaj izribanu krušku pred kraj."]
+  },
+  {
+    "slug": "mafini-od-banane-i-ovsa",
+    "legacyId": "d11",
+    "name": "Mafini od banane i ovsa",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 6,
+    "main": "grain",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "banana", "amount": 2, "unit": "pcs" },
+      { "ingredient": "ovsene-pahuljice", "amount": 100, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "jogurt", "amount": 60, "unit": "g" }
+    ],
+    "steps": ["Sve izmiksaj, sipaj u kalupe.", "Peci 20 min na 180°C. Zamrzni pojedinačno."]
+  },
+  {
+    "slug": "tost-sa-krem-sirom-i-krastavcem",
+    "legacyId": "d12",
+    "name": "Tost sa krem sirom i krastavcem",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 5,
+    "baseServings": 1,
+    "main": "dairy",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "integralni-hleb", "amount": 1, "unit": "slice" },
+      { "ingredient": "krem-sir", "amount": 2, "unit": "tbsp" },
+      { "ingredient": "krastavac", "amount": 30, "unit": "g" }
+    ],
+    "steps": ["Premaži hleb sirom.", "Dodaj krastavac, iseci na trakice."]
+  },
+  {
+    "slug": "griz-sa-mlekom-i-kajsijom",
+    "legacyId": "d13",
+    "name": "Griz sa mlekom i kajsijom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 10,
+    "baseServings": 2,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "griz", "amount": 30, "unit": "g" },
+      { "ingredient": "mleko", "amount": 200, "unit": "ml" },
+      { "ingredient": "kajsija", "amount": 2, "unit": "pcs" }
+    ],
+    "steps": ["Skuvaj griz u mleku uz mešanje 5 min.", "Dodaj izgnječenu kajsiju."]
+  },
+  {
+    "slug": "omlet-rolnice-sa-sirom",
+    "legacyId": "d14",
+    "name": "Omlet rolnice sa sirom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 12,
+    "baseServings": 1,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "sir", "amount": 20, "unit": "g" }
+    ],
+    "steps": ["Ispeci tanak omlet.", "Poređaj sir, uvij u rolnu, iseci na kolutove."]
+  },
+  {
+    "slug": "heljdina-kasa-sa-bananom",
+    "legacyId": "d15",
+    "name": "Heljdina kaša sa bananom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "heljdine-pahuljice", "amount": 40, "unit": "g" },
+      { "ingredient": "mleko", "amount": 200, "unit": "ml" },
+      { "ingredient": "banana", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": ["Kuvaj heljdu u mleku 8-10 min.", "Dodaj izgnječenu bananu."]
+  },
+  {
+    "slug": "palacinke-od-tikvice-i-sira",
+    "legacyId": "d16",
+    "name": "Palačinke od tikvice i sira",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "vegetable",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "tikvica", "amount": 80, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "brasno", "amount": 30, "unit": "g" },
+      { "ingredient": "sir", "amount": 20, "unit": "g" }
+    ],
+    "steps": ["Izribaj tikvicu, iscedi.", "Pomešaj sa ostalim, peci male pljeske."]
+  },
+  {
+    "slug": "ovsena-kasa-sa-puterom-od-kikirikija",
+    "legacyId": "d17",
+    "name": "Ovsena kaša sa puterom od kikirikija",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 10,
+    "baseServings": 2,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "ovsene-pahuljice", "amount": 40, "unit": "g" },
+      { "ingredient": "mleko", "amount": 200, "unit": "ml" },
+      { "ingredient": "puter-od-kikirikija", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": ["Skuvaj kašu.", "Razmuti puter od kikirikija u toploj kaši (nikad u grumenu)."]
+  },
+  {
+    "slug": "mini-kis-od-jaja-i-brokolija",
+    "legacyId": "d18",
+    "name": "Mini kiš od jaja i brokolija",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 4,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jaje", "amount": 3, "unit": "pcs" },
+      { "ingredient": "brokoli", "amount": 80, "unit": "g" },
+      { "ingredient": "sir", "amount": 30, "unit": "g" }
+    ],
+    "steps": [
+      "Sitno iseckaj brokoli, rasporedi ga u kalupe i prelij razmućenim jajima sa sirom.",
+      "Peci 15 min na 180°C."
+    ]
+  },
+  {
+    "slug": "namaz-od-jaja-i-avokada-na-tostu",
+    "legacyId": "d19",
+    "name": "Namaz od jaja i avokada na tostu",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 10,
+    "baseServings": 1,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs", "note": "tvrdo kuvano" },
+      { "ingredient": "avokado", "amount": 0.25, "unit": "pcs" },
+      { "ingredient": "integralni-hleb", "amount": 1, "unit": "slice" }
+    ],
+    "steps": ["Izgnječi jaje i avokado.", "Premaži na tost, iseci na trakice."]
+  },
+  {
+    "slug": "francuski-tost-sa-jabukom",
+    "legacyId": "d20",
+    "name": "Francuski tost sa jabukom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 12,
+    "baseServings": 2,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "integralni-hleb", "amount": 2, "unit": "slice" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "mleko", "amount": 50, "unit": "ml" },
+      { "ingredient": "jabuka", "amount": 0.5, "unit": "pcs" }
+    ],
+    "steps": [
+      "Umuti jaje sa mlekom, provuci hleb.",
+      "Ispeci, služi sa tankim kriškama kuvane jabuke."
+    ]
+  }
+]
