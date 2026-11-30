@@ -1,0 +1,633 @@
+[
+  {
+    "slug": "spanac",
+    "nameSr": "Spanać",
+    "category": "vegetable",
+    "allergens": [],
+    "ironSource": "moderate",
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "tikvica",
+    "nameSr": "Tikvica",
+    "category": "vegetable",
+    "allergens": [],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "krastavac",
+    "nameSr": "Krastavac",
+    "category": "vegetable",
+    "allergens": [],
+    "chokingHazard": true,
+    "defaultUnit": "g",
+    "note": "Sirov je tvrd: oljuštiti i seći na tanke štapiće."
+  },
+  {
+    "slug": "brokoli",
+    "nameSr": "Brokoli",
+    "category": "vegetable",
+    "allergens": [],
+    "vitaminC": true,
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "bundeva",
+    "nameSr": "Bundeva",
+    "aliases": ["tikva"],
+    "category": "vegetable",
+    "allergens": [],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "grasak",
+    "nameSr": "Grašak",
+    "category": "vegetable",
+    "allergens": [],
+    "chokingHazard": true,
+    "defaultUnit": "g",
+    "note": "Cela zrna malo zgnječiti."
+  },
+  {
+    "slug": "sargarepa",
+    "nameSr": "Šargarepa",
+    "category": "vegetable",
+    "allergens": [],
+    "chokingHazard": true,
+    "defaultUnit": "pcs",
+    "note": "Sirova je rizik od gušenja: služiti kuvanu/izrendanu."
+  },
+  {
+    "slug": "krompir",
+    "nameSr": "Krompir",
+    "category": "vegetable",
+    "allergens": [],
+    "defaultUnit": "pcs"
+  },
+  {
+    "slug": "crni-luk",
+    "nameSr": "Crni luk",
+    "aliases": ["luk"],
+    "category": "vegetable",
+    "allergens": [],
+    "defaultUnit": "pcs"
+  },
+  {
+    "slug": "paradajz",
+    "nameSr": "Paradajz",
+    "category": "vegetable",
+    "allergens": [],
+    "vitaminC": true,
+    "defaultUnit": "pcs"
+  },
+  {
+    "slug": "paradajz-sos",
+    "nameSr": "Paradajz sos (bez soli)",
+    "aliases": ["pasirani paradajz"],
+    "category": "vegetable",
+    "allergens": [],
+    "vitaminC": true,
+    "defaultUnit": "ml",
+    "note": "Bez dodate soli i šećera; proveriti deklaraciju."
+  },
+  {
+    "slug": "paprika",
+    "nameSr": "Paprika",
+    "category": "vegetable",
+    "allergens": [],
+    "vitaminC": true,
+    "defaultUnit": "pcs"
+  },
+  {
+    "slug": "batat",
+    "nameSr": "Batat",
+    "aliases": ["slatki krompir"],
+    "category": "vegetable",
+    "allergens": [],
+    "defaultUnit": "pcs"
+  },
+  {
+    "slug": "cvekla",
+    "nameSr": "Cvekla",
+    "category": "vegetable",
+    "allergens": [],
+    "defaultUnit": "pcs"
+  },
+  {
+    "slug": "banana",
+    "nameSr": "Banana",
+    "category": "fruit",
+    "allergens": [],
+    "defaultUnit": "pcs"
+  },
+  {
+    "slug": "jabuka",
+    "nameSr": "Jabuka",
+    "category": "fruit",
+    "allergens": [],
+    "chokingHazard": true,
+    "defaultUnit": "pcs",
+    "note": "Sirova je tvrda: rendati, kuvati ili peći."
+  },
+  {
+    "slug": "kruska",
+    "nameSr": "Kruška",
+    "category": "fruit",
+    "allergens": [],
+    "chokingHazard": true,
+    "defaultUnit": "pcs",
+    "note": "Samo zrela i meka; tvrdu kuvati ili rendati."
+  },
+  {
+    "slug": "avokado",
+    "nameSr": "Avokado",
+    "category": "fruit",
+    "allergens": [],
+    "defaultUnit": "pcs"
+  },
+  {
+    "slug": "kajsija",
+    "nameSr": "Kajsija",
+    "aliases": ["kajsije"],
+    "category": "fruit",
+    "allergens": [],
+    "defaultUnit": "pcs",
+    "note": "Izvaditi košticu."
+  },
+  {
+    "slug": "bobice",
+    "nameSr": "Bobice",
+    "aliases": ["borovnice", "maline", "jagode", "šumsko voće"],
+    "category": "fruit",
+    "allergens": [],
+    "vitaminC": true,
+    "chokingHazard": true,
+    "defaultUnit": "g",
+    "note": "Cele borovnice zgnječiti ili prepoloviti."
+  },
+  {
+    "slug": "sljiva",
+    "nameSr": "Šljiva",
+    "aliases": ["šljive"],
+    "category": "fruit",
+    "allergens": [],
+    "chokingHazard": true,
+    "defaultUnit": "pcs",
+    "note": "Izvaditi košticu."
+  },
+  {
+    "slug": "mandarina",
+    "nameSr": "Mandarina",
+    "category": "fruit",
+    "allergens": [],
+    "vitaminC": true,
+    "chokingHazard": true,
+    "defaultUnit": "pcs",
+    "note": "Izvaditi semenke, kriške prepoloviti po dužini."
+  },
+  {
+    "slug": "limun",
+    "nameSr": "Limun",
+    "category": "fruit",
+    "allergens": [],
+    "vitaminC": true,
+    "defaultUnit": "pcs"
+  },
+  {
+    "slug": "mleko",
+    "nameSr": "Mleko",
+    "aliases": ["kravlje mleko"],
+    "category": "dairy",
+    "allergens": ["milk"],
+    "calciumRich": true,
+    "defaultUnit": "ml",
+    "note": "Kao sastojak u kuvanju; mleko kao piće je van planera u v1."
+  },
+  {
+    "slug": "jogurt",
+    "nameSr": "Jogurt",
+    "aliases": ["jogurt nezaslađen", "grčki jogurt"],
+    "category": "dairy",
+    "allergens": ["milk"],
+    "calciumRich": true,
+    "defaultUnit": "g",
+    "note": "Nezaslađen."
+  },
+  {
+    "slug": "sir",
+    "nameSr": "Sir (mladi)",
+    "aliases": ["sir", "mladi sir", "kravlji sir"],
+    "category": "dairy",
+    "allergens": ["milk"],
+    "calciumRich": true,
+    "defaultUnit": "g",
+    "note": "Birati mladi sir sa što manje soli."
+  },
+  {
+    "slug": "skuta",
+    "nameSr": "Skuta",
+    "aliases": ["urda"],
+    "category": "dairy",
+    "allergens": ["milk"],
+    "calciumRich": true,
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "krem-sir",
+    "nameSr": "Krem sir",
+    "category": "dairy",
+    "allergens": ["milk"],
+    "defaultUnit": "tbsp"
+  },
+  {
+    "slug": "jaje",
+    "nameSr": "Jaje",
+    "aliases": ["jaja"],
+    "category": "egg",
+    "allergens": ["egg"],
+    "ironSource": "moderate",
+    "defaultUnit": "pcs",
+    "note": "Uvek potpuno ispeći/skuvati (čvrsto žumance)."
+  },
+  {
+    "slug": "pileci-file",
+    "nameSr": "Pileći file",
+    "category": "meat",
+    "allergens": [],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "pileci-batak",
+    "nameSr": "Pileći batak (bez kože)",
+    "aliases": ["pileći karabatak"],
+    "category": "meat",
+    "allergens": [],
+    "ironSource": "moderate",
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "cureci-file",
+    "nameSr": "Ćureći file",
+    "category": "meat",
+    "allergens": [],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "mleveno-curece-meso",
+    "nameSr": "Mleveno ćureće meso",
+    "category": "meat",
+    "allergens": [],
+    "defaultUnit": "g",
+    "note": "Gvožđe zavisi od udela tamnog mesa; konzervativno nije označeno kao izvor."
+  },
+  {
+    "slug": "teletina",
+    "nameSr": "Teletina",
+    "category": "meat",
+    "allergens": [],
+    "ironSource": "strong",
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "junetina",
+    "nameSr": "Junetina",
+    "category": "meat",
+    "allergens": [],
+    "ironSource": "strong",
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "mleveno-junece-meso",
+    "nameSr": "Mleveno juneće meso",
+    "category": "meat",
+    "allergens": [],
+    "ironSource": "strong",
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "losos",
+    "nameSr": "Losos (file)",
+    "aliases": ["losos"],
+    "category": "fish",
+    "allergens": ["fish"],
+    "omega3": true,
+    "defaultUnit": "g",
+    "note": "Pažljivo ukloniti sve kosti."
+  },
+  {
+    "slug": "oslic",
+    "nameSr": "Oslić (file)",
+    "aliases": ["oslić"],
+    "category": "fish",
+    "allergens": ["fish"],
+    "defaultUnit": "g",
+    "note": "Pažljivo ukloniti sve kosti."
+  },
+  {
+    "slug": "pastrmka",
+    "nameSr": "Pastrmka (file)",
+    "aliases": ["pastrmka"],
+    "category": "fish",
+    "allergens": ["fish"],
+    "omega3": true,
+    "defaultUnit": "g",
+    "note": "Pažljivo ukloniti sve kosti."
+  },
+  {
+    "slug": "tuna-konzervirana",
+    "nameSr": "Tuna (konzervirana)",
+    "category": "fish",
+    "allergens": ["fish"],
+    "limitPerWeek": 1,
+    "defaultUnit": "g",
+    "note": "Sadrži više žive: najviše jednom nedeljno."
+  },
+  {
+    "slug": "ajkula",
+    "nameSr": "Ajkula",
+    "category": "fish",
+    "allergens": ["fish"],
+    "blocked": true,
+    "defaultUnit": "g",
+    "note": "Visok sadržaj žive."
+  },
+  {
+    "slug": "sabljarka",
+    "nameSr": "Sabljarka",
+    "aliases": ["mačevalica"],
+    "category": "fish",
+    "allergens": ["fish"],
+    "blocked": true,
+    "defaultUnit": "g",
+    "note": "Visok sadržaj žive."
+  },
+  {
+    "slug": "marlin",
+    "nameSr": "Marlin",
+    "category": "fish",
+    "allergens": ["fish"],
+    "blocked": true,
+    "defaultUnit": "g",
+    "note": "Visok sadržaj žive."
+  },
+  {
+    "slug": "ovsene-pahuljice",
+    "nameSr": "Ovsene pahuljice",
+    "aliases": ["zobene pahuljice", "ovas"],
+    "category": "grain",
+    "allergens": ["gluten"],
+    "ironSource": "moderate",
+    "defaultUnit": "g",
+    "note": "Ovas se konzervativno tretira kao gluten."
+  },
+  {
+    "slug": "heljdine-pahuljice",
+    "nameSr": "Heljdine pahuljice",
+    "aliases": ["heljda"],
+    "category": "grain",
+    "allergens": [],
+    "mayContain": ["gluten"],
+    "ironSource": "moderate",
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "proso",
+    "nameSr": "Proso",
+    "category": "grain",
+    "allergens": [],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "griz",
+    "nameSr": "Griz",
+    "category": "grain",
+    "allergens": ["gluten"],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "brasno",
+    "nameSr": "Brašno (pšenično)",
+    "aliases": ["brašno"],
+    "category": "grain",
+    "allergens": ["gluten"],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "integralni-hleb",
+    "nameSr": "Integralni hleb",
+    "aliases": ["hleb", "crni hleb"],
+    "category": "grain",
+    "allergens": ["gluten"],
+    "defaultUnit": "slice",
+    "note": "Birati hleb sa malo soli."
+  },
+  {
+    "slug": "tortilja",
+    "nameSr": "Tortilja (pšenična)",
+    "aliases": ["tortilja"],
+    "category": "grain",
+    "allergens": ["gluten"],
+    "defaultUnit": "pcs"
+  },
+  {
+    "slug": "testenina",
+    "nameSr": "Testenina",
+    "aliases": ["špageti", "makarone", "sitna testenina"],
+    "category": "grain",
+    "allergens": ["gluten"],
+    "mayContain": ["egg"],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "kore-za-lazanje",
+    "nameSr": "Kore za lazanje",
+    "aliases": ["lazanje listovi"],
+    "category": "grain",
+    "allergens": ["egg", "gluten"],
+    "defaultUnit": "pcs",
+    "note": "Mnoge kore sadrže jaja: konzervativno označeno; proveriti deklaraciju."
+  },
+  {
+    "slug": "pirinac",
+    "nameSr": "Pirinač",
+    "category": "grain",
+    "allergens": [],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "palenta",
+    "nameSr": "Palenta",
+    "aliases": ["kukuruzni griz"],
+    "category": "grain",
+    "allergens": [],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "kuskus",
+    "nameSr": "Kuskus",
+    "category": "grain",
+    "allergens": ["gluten"],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "decji-keks",
+    "nameSr": "Dečiji keks (bez dodatog šećera)",
+    "aliases": ["bebi keks", "keks za bebe"],
+    "category": "grain",
+    "allergens": ["milk", "gluten"],
+    "mayContain": ["egg"],
+    "defaultUnit": "pcs",
+    "note": "Sastav zavisi od proizvođača: birati bez dodatog šećera i proveriti deklaraciju."
+  },
+  {
+    "slug": "pirincani-krekeri",
+    "nameSr": "Pirinčani krekeri za bebe (bez soli)",
+    "aliases": ["pirinčane galete"],
+    "category": "grain",
+    "allergens": [],
+    "mayContain": ["gluten"],
+    "defaultUnit": "pcs",
+    "note": "Proveriti deklaraciju."
+  },
+  {
+    "slug": "kukuruzni-stapici",
+    "nameSr": "Kukuruzni štapići za bebe (bez soli)",
+    "aliases": ["kukuruzni flips za bebe"],
+    "category": "grain",
+    "allergens": [],
+    "defaultUnit": "g",
+    "note": "Bebi proizvod koji se topi u ustima (ne obični slani flips). Proveriti deklaraciju."
+  },
+  {
+    "slug": "crveno-socivo",
+    "nameSr": "Crveno sočivo",
+    "category": "legume",
+    "allergens": [],
+    "ironSource": "moderate",
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "leblebije",
+    "nameSr": "Leblebije (kuvane)",
+    "aliases": ["leblebije", "slanutak", "naut"],
+    "category": "legume",
+    "allergens": [],
+    "ironSource": "moderate",
+    "defaultUnit": "g",
+    "note": "Iz konzerve: dobro isprati vodom (so)."
+  },
+  {
+    "slug": "humus",
+    "nameSr": "Humus (bez soli)",
+    "aliases": ["humus"],
+    "category": "legume",
+    "allergens": ["sesame"],
+    "ironSource": "moderate",
+    "defaultUnit": "tbsp",
+    "note": "Sadrži tahini (susam). Birati bez dodate soli ili napraviti kod kuće."
+  },
+  {
+    "slug": "crni-pasulj",
+    "nameSr": "Crni pasulj (kuvan)",
+    "aliases": ["crni pasulj"],
+    "category": "legume",
+    "allergens": [],
+    "ironSource": "moderate",
+    "defaultUnit": "g",
+    "note": "Iz konzerve: dobro isprati vodom (so)."
+  },
+  {
+    "slug": "beli-pasulj",
+    "nameSr": "Beli pasulj (kuvan)",
+    "aliases": ["beli pasulj", "pasulj"],
+    "category": "legume",
+    "allergens": [],
+    "ironSource": "moderate",
+    "defaultUnit": "g",
+    "note": "Iz konzerve: dobro isprati vodom (so)."
+  },
+  {
+    "slug": "tofu",
+    "nameSr": "Tofu",
+    "category": "legume",
+    "allergens": ["soy"],
+    "ironSource": "moderate",
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "ulje",
+    "nameSr": "Ulje",
+    "aliases": ["maslinovo ulje", "suncokretovo ulje"],
+    "category": "other",
+    "allergens": [],
+    "defaultUnit": "ml"
+  },
+  {
+    "slug": "cimet",
+    "nameSr": "Cimet",
+    "category": "other",
+    "allergens": [],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "kurkuma",
+    "nameSr": "Kurkuma",
+    "category": "other",
+    "allergens": [],
+    "defaultUnit": "g"
+  },
+  {
+    "slug": "seme-lana",
+    "nameSr": "Mleveno seme lana",
+    "aliases": ["laneno seme"],
+    "category": "other",
+    "allergens": [],
+    "defaultUnit": "tsp"
+  },
+  {
+    "slug": "puter-od-kikirikija",
+    "nameSr": "Puter od kikirikija (100%)",
+    "category": "other",
+    "allergens": ["peanut"],
+    "chokingHazard": true,
+    "defaultUnit": "tsp",
+    "note": "Samo tanko razmazan ili razmućen u toploj kaši, nikad u grumenu."
+  },
+  {
+    "slug": "orasi-celi",
+    "nameSr": "Orašasti plodovi (celi)",
+    "category": "other",
+    "allergens": ["tree_nut"],
+    "blocked": true,
+    "chokingHazard": true,
+    "defaultUnit": "g",
+    "note": "Celi orašasti plodovi su rizik od gušenja za malu decu."
+  },
+  {
+    "slug": "so",
+    "nameSr": "So",
+    "category": "other",
+    "allergens": [],
+    "blocked": true,
+    "defaultUnit": "g",
+    "note": "Bez dodate soli."
+  },
+  {
+    "slug": "secer",
+    "nameSr": "Šećer",
+    "category": "other",
+    "allergens": [],
+    "blocked": true,
+    "defaultUnit": "g",
+    "note": "Bez dodatog šećera."
+  },
+  {
+    "slug": "med",
+    "nameSr": "Med",
+    "category": "other",
+    "allergens": [],
+    "minAgeMonths": 12,
+    "defaultUnit": "g",
+    "note": "Zabranjen pre 12 meseci (botulizam). Sistemski recepti ga ne koriste."
+  }
+]

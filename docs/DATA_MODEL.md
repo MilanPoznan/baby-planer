@@ -14,19 +14,21 @@ Svaka tabela koja pripada domaćinstvu ima `household_id` i RLS politiku.
 | name_sr | text | prikazni naziv |
 | aliases | text[] | "jogurt nezaslađen", "grčki jogurt" |
 | category | enum | vegetable, fruit, dairy, meat, fish, grain, legume, egg, other |
-| allergens | allergen[] | prazan niz = nema |
+| allergens | allergen[] | obavezno; prazan niz = nema |
+| may_contain | allergen[] default '{}' | tragovi, samo informativno (npr. testenina: jaja) |
 | min_age_months | int default 0 | med = 12 |
-| blocked | bool default false | so, šećer, med (do 12), visokožive ribe |
+| blocked | bool default false | so, šećer, visokožive ribe, celi orašasti plodovi |
 | choking_hazard | bool | → napomena o seckanju |
 | iron_source | enum null | `strong` / `moderate` |
 | vitamin_c | bool | bonus uz gvožđe |
 | calcium_rich | bool | |
 | omega3 | bool | masna riba |
 | limit_per_week | int null | tuna = 1 |
-| default_unit | enum | g, ml, pcs |
-| grams_per_piece | numeric null | |
-| ml_per_tbsp / ml_per_tsp | numeric null | |
+| default_unit | enum | g, ml, pcs, tbsp, tsp, slice (nikad pinch) |
+| unit_factors | jsonb default '{}' | `{ "pcs": 150 }` = 1 kom je 150 × default_unit; kašika/kašičica ↔ ml su univerzalne |
 | status | enum | `verified` / `unverified` (korisnički) |
+| needs_review | bool default true | dok stručnjak ne pregleda unos |
+| note | text null | napomena za roditelja/pregled (npr. "proveriti deklaraciju") |
 | household_id | uuid null | null = sistemski; ne-null = korisnički sastojak |
 
 ## Domaćinstvo i ljudi
@@ -55,7 +57,7 @@ baby_id, ingredient_id, reason (`dislike|intolerance|family_choice`). PK (baby_i
 
 ### `recipe`
 id, household_id null (null = sistemski), slug null, name, description null, prep_minutes, base_servings,
-main (enum: eggs, dairy, grain, meat, fish, legume, vegetable, fruit), finger_food bool, freezable bool,
+main (enum: egg, dairy, grain, meat, fish, legume, vegetable, fruit), finger_food bool, freezable bool,
 source (`system|user`), status (`draft|active|archived`), needs_review bool default true,
 created_by null, cloned_from null, deleted_at null.
 Izvedena polja (materialized/računata u domain-u, ne unose se): alergeni, `iron_rich`, `omega3`, `calcium_rich`, `quick`.
@@ -107,8 +109,10 @@ Realtime uključen za ovu tabelu i `plan_item`.
 - Obavezni RLS testovi: korisnik A ne vidi ništa od domaćinstva B.
 
 ## Seed (`data/seed/`)
-- `ingredients.json` — katalog (slug, name_sr, category, allergens, min_age, flags, units…)
+- `ingredients.json` — katalog (slug, nameSr, category, allergens, minAgeMonths, flags, defaultUnit…)
 - `recipes/12_18/{breakfast,snack,lunch,dinner}.json` — recepti referenciraju sastojke po `slug`
-- Seed je idempotentan (upsert po `slug`), i validira ceo skup pre upisa (testovi iz BUSINESS_LOGIC §14).
-- Prototip (`prototype/recipes.mjs`) ima 60 recepata (20/20/20, bez užina) čiji se tekst može prenesti;
-  sastojke treba mapirati na katalog, a alergene izbaciti iz ručnog unosa.
+- JSON koristi camelCase (oblik iz `src/domain/schemas.ts`); mapiranje na snake_case kolone je u M3.
+- Seed je idempotentan (upsert po `slug`), i validira ceo skup pre upisa (testovi iz BUSINESS_LOGIC §14;
+  ručno: `pnpm seed:check`).
+- 60 recepata iz prototipa je preneto (M1), uz `legacyId` (npr. `d11`) radi praćenja; sastojci su mapirani na
+  katalog, a ručno upisani alergeni izbačeni. `legacyId` je samo za seed (u bazu ne mora).
