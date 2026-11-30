@@ -48,7 +48,8 @@ Recept R sme u slot S samo ako SVE važi:
 4. **Alergije/isključenja deteta:** ni jedan alergen R (izveden, §6) nije u `baby_allergen_status` sa
    statusom `avoid` ili `reaction`; nijedan sastojak R nije u `baby_excluded_ingredient`.
 5. **Zabranjeni sastojci za uzrast:** nijedan sastojak R nema `min_age_months` > uzrast deteta;
-   nijedan sastojak nije `blocked` (npr. so, med < 12 meseci, šećer, visokožive ribe).
+   nijedan sastojak nije `blocked` (npr. so, šećer, visokožive ribe). Med nije `blocked`, nego ima
+   `min_age_months = 12` (odluka 2026-11-29, vidi `docs/DECISIONS.md`).
 6. **Ograničenja po sastojku:** sastojci sa `limit_per_week` (npr. konzervirana tuna) ne prelaze limit u nedelji.
 7. **Nema ponavljanja:** isti recept ne sme dva puta u nedelji. Izuzetak: `snack` recepti smeju do
    `snackRepeatMax` (podrazumevano 2) puta nedeljno, nikad dva puta istog dana.
@@ -97,11 +98,14 @@ Početne težine su podešive. Ocena = zbir (kazne su negativne, bonusi pozitivn
 ### 5.2 Gvožđe (stroga definicija; ispravlja prototip)
 - Sastojak ima `iron_source: 'strong' | 'moderate' | null` u katalogu.
   - `strong`: crveno meso (junetina, teletina, jagnjetina), jetra, obogaćene žitarice (ako su u katalogu), žumance sa mesom…
-  - `moderate`: piletina/ćuretina (tamno meso), jaja, sočivo, pasulj, leblebije, tofu, spanać, heljda, ovsene pahuljice
+  - `moderate`: piletina/ćuretina (samo tamno meso, npr. batak; file/belo meso nije izvor), jaja, sočivo,
+    pasulj, leblebije, tofu, spanać, heljda, ovsene pahuljice
   - ⚠ tačnu klasifikaciju potvrditi sa nutricionistom; držati je samo u katalogu (jedno mesto).
 - Recept je `iron_rich` ako ima bar jedan `strong`, ili bar dva `moderate` izvora.
-- Cilj nedeljno (soft, jaka težina): `iron_rich` u **≥ 10 od 21** glavnih obroka, i **bar jedan `iron_rich`
-  obrok svakog dana**. Crveno meso ili mahunarke u bar 3 ručka/večere.
+- Cilj nedeljno (soft, jaka težina): `iron_rich` u **≥ 7 od 21** glavnih obroka (`ironRichWeeklyMin`), i
+  **bar jedan `iron_rich` obrok svakog dana** (računaju se i užine). Crveno meso ili mahunarke u bar 3 ručka/večere.
+  Pilot: cilj je smanjen sa 10 na 7 jer po strogoj definiciji samo 11 od 60 recepata iz prototipa
+  ispunjava uslov (odluka 2026-11-29). ⚠
 - Bonus ako je u istom obroku izvor vitamina C (paradajz, paprika, citrus, bobice, brokoli) — apsorpcija.
 
 ### 5.3 Riba
@@ -136,9 +140,18 @@ Status po detetu i alergenu (`baby_allergen_status`): `unknown | introduced_ok |
 - **Uvedeno:** roditelj beleži (datum, recept/obrok, reakcija: nema / blaga / ozbiljna, beleška).
 - `reaction` ili `avoid` ⇒ alergen je **hard-isključen** iz svih planova dok roditelj ne vrati status;
   UI prikazuje napomenu "posavetuj se sa pedijatrom"; ozbiljna reakcija prikazuje upozorenje za hitnu pomoć.
-- **Pravilo novog alergena (⚠ konfigurabilno):**
-  - najviše **1 novi** (`unknown`) alergen u svakom prozoru od `newAllergenGapDays` (default 3) dana;
-  - novi alergen samo u slotovima `breakfast`, `snack_am`, `lunch` (da se reakcija prati preko dana), ne na `dinner`/`snack_pm`;
+- **Početni status:** pri kreiranju profila roditelj označava koje alergene je dete već jelo bez problema
+  (`introduced_ok`); ostali su `unknown`. Bez toga planer za dete od 12+ meseci najčešće ne može da sastavi
+  plan, jer skoro svaki recept sadrži mleko, gluten ili jaja.
+- **Pravilo novog alergena (⚠ konfigurabilno; precizirano 2026-11-29):**
+  - "nov" alergen = alergen sa statusom `unknown`;
+  - jedan recept sme da sadrži **najviše 1** nov alergen (nikad dva nova odjednom);
+  - alergen je "u uvođenju" od svog prvog pojavljivanja u planu (po redosledu dana) do kraja tog plana:
+    **svako** njegovo pojavljivanje te nedelje sme samo u `breakfast`, `snack_am`, `lunch` (da se reakcija
+    prati preko dana), nikad na `dinner`/`snack_pm`; status se menja tek kad roditelj potvrdi (`introduced_ok`);
+  - prva pojavljivanja dva različita nova alergena moraju biti razmaknuta bar `newAllergenGapDays`
+    (default 3) dana (npr. jaje u ponedeljak ⇒ sledeći nov alergen najranije u četvrtak); isti razmak važi
+    i prema poslednjem uvođenju iz dnevnika (`baby_allergen_event`) pre početka plana;
   - ne uvoditi novi alergen kad je dete bolesno ili na putu: roditelj može da pauzira uvođenje
     (`baby.allergen_introduction_paused`) ⇒ planer ne koristi recepte sa `unknown` alergenima.
 - **Održavanje tolerancije:** alergen sa `introduced_ok` treba da se pojavi bar 2× nedeljno (soft bonus)
@@ -228,9 +241,11 @@ Validacija (Zod + domain):
 
 - **Podaci:** 20/20/20/≥30 recepata za `12_18`; jedinstveni ID; alergeni derivirani = očekivani; nijedan blocked
   sastojak; sve jedinice konvertibilne; svaki recept ima bar 2 sastojka i 1 korak.
-- **Property testovi** nad ≥ 200 seed-ova: nema ponavljanja (osim užina po pravilu), nema istog `main` uzastopno,
-  radni dan ≤ limit, ručak≠večera main, ≥ 1 `iron_rich` dnevno, riba == cilj, nema `unknown` alergena
-  u `dinner/snack_pm`, najviše 1 novi alergen u prozoru.
+- **Property testovi** nad ≥ 200 seed-ova (hard pravila, za svaki profil): nema ponavljanja (osim užina po
+  pravilu), nema istog `main` uzastopno, radni dan ≤ limit, ručak≠večera main, nema `unknown` alergena
+  u `dinner/snack_pm`, najviše 1 novi alergen po receptu i u prozoru.
+- **Soft ciljevi** (≥ 1 `iron_rich` dnevno, riba == cilj) se proveravaju samo na podrazumevanom profilu
+  (bez isključenja, svi alergeni uvedeni), jer su to ciljevi ocene, a ne garancije (odluka 2026-11-29).
 - **Isključenja:** alergija/sastojak ⇒ nikad u planu; `reaction` status ⇒ isključen.
 - **Zaključavanje/zamena:** zaključani slot ostaje; zamena ne krši constraint-e i ne vraća isti recept.
 - **Feedback:** `refused` ⇒ recept se ne pojavljuje 14 dana; `loved` povećava učestalost (statistički test na 500 seed-ova).
