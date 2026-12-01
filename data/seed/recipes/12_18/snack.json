@@ -1,0 +1,635 @@
+[
+  {
+    "slug": "jogurt-sa-izgnjecenom-bananom",
+    "name": "Jogurt sa izgnječenom bananom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 3,
+    "baseServings": 1,
+    "main": "dairy",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jogurt", "amount": 120, "unit": "g" },
+      { "ingredient": "banana", "amount": 0.5, "unit": "pcs" }
+    ],
+    "steps": ["Izgnječi bananu viljuškom.", "Umešaj u jogurt."]
+  },
+  {
+    "slug": "jabuka-na-pari-sa-cimetom",
+    "name": "Jabuka na pari sa cimetom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 12,
+    "baseServings": 1,
+    "main": "fruit",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jabuka", "amount": 1, "unit": "pcs" },
+      { "ingredient": "cimet", "amount": 1, "unit": "pinch" }
+    ],
+    "steps": [
+      "Oljušti jabuku i iseci na kriške.",
+      "Kuvaj na pari 8–10 min, dok ne omekša toliko da se zgnječi prstima.",
+      "Pospi s malo cimeta."
+    ]
+  },
+  {
+    "slug": "pire-od-bundeve-sa-jogurtom",
+    "name": "Pire od bundeve sa jogurtom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "vegetable",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "bundeva", "amount": 150, "unit": "g" },
+      { "ingredient": "jogurt", "amount": 100, "unit": "g" }
+    ],
+    "steps": ["Iseci bundevu na kockice i kuvaj na pari 12 min.", "Izgnječi i umešaj jogurt."]
+  },
+  {
+    "slug": "peceni-stapici-od-bundeve",
+    "name": "Pečeni štapići od bundeve",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 2,
+    "main": "vegetable",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "bundeva", "amount": 200, "unit": "g" },
+      { "ingredient": "ulje", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": [
+      "Iseci bundevu na štapiće debljine prsta.",
+      "Premaži uljem i peci 20–25 min na 200°C, dok ne omekšaju.",
+      "Ohladi pre služenja."
+    ]
+  },
+  {
+    "slug": "deciji-keks-sa-izgnjecenom-kruskom",
+    "name": "Dečiji keks sa izgnječenom kruškom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 3,
+    "baseServings": 1,
+    "main": "grain",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "decji-keks", "amount": 2, "unit": "pcs" },
+      { "ingredient": "kruska", "amount": 0.5, "unit": "pcs", "note": "zrela" }
+    ],
+    "steps": ["Izgnječi zrelu krušku.", "Služi uz keks ili izmrvi keks u krušku."]
+  },
+  {
+    "slug": "pirincani-krekeri-sa-avokadom",
+    "name": "Pirinčani krekeri sa avokadom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 3,
+    "baseServings": 1,
+    "main": "fruit",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "pirincani-krekeri", "amount": 2, "unit": "pcs" },
+      { "ingredient": "avokado", "amount": 0.25, "unit": "pcs" }
+    ],
+    "steps": ["Izgnječi avokado.", "Tanko premaži krekere i izlomi ih na manje komade."]
+  },
+  {
+    "slug": "humus-sa-sargarepom-na-pari",
+    "name": "Humus sa šargarepom na pari",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 12,
+    "baseServings": 1,
+    "main": "legume",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "humus", "amount": 2, "unit": "tbsp" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": [
+      "Iseci šargarepu na štapiće i kuvaj na pari 8–10 min (sirova šargarepa je rizik od gušenja).",
+      "Služi sa humusom za umakanje."
+    ]
+  },
+  {
+    "slug": "smuti-od-banane-jogurta-i-bobica",
+    "name": "Smuti od banane, jogurta i bobica",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 5,
+    "baseServings": 2,
+    "main": "dairy",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "banana", "amount": 0.5, "unit": "pcs" },
+      { "ingredient": "jogurt", "amount": 100, "unit": "g" },
+      { "ingredient": "bobice", "amount": 40, "unit": "g" }
+    ],
+    "steps": ["Sve izmiksaj blenderom.", "Služi u otvorenoj čašici ili kašičicom."]
+  },
+  {
+    "slug": "mafini-od-bundeve-i-ovsa",
+    "name": "Mafini od bundeve i ovsa",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 35,
+    "baseServings": 8,
+    "main": "grain",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "bundeva", "amount": 150, "unit": "g" },
+      { "ingredient": "ovsene-pahuljice", "amount": 80, "unit": "g", "note": "mlevene" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "banana", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": [
+      "Skuvaj bundevu na pari i izgnječi je sa bananom.",
+      "Umešaj jaje i mlevene ovsene pahuljice.",
+      "Sipaj u kalupe za mini mafine i peci 20 min na 180°C, dok čačkalica ne izađe suva.",
+      "Ohladi; zamrzni pojedinačno."
+    ]
+  },
+  {
+    "slug": "keksici-od-banane-i-ovsa",
+    "name": "Keksići od banane i ovsa",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 10,
+    "main": "grain",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "banana", "amount": 2, "unit": "pcs" },
+      { "ingredient": "ovsene-pahuljice", "amount": 100, "unit": "g" }
+    ],
+    "steps": [
+      "Izgnječi banane i umešaj pahuljice.",
+      "Oblikuj male spljoštene keksiće na papiru za pečenje.",
+      "Peci 15 min na 180°C."
+    ]
+  },
+  {
+    "slug": "stapici-avokada-i-banane",
+    "name": "Štapići avokada i banane",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 3,
+    "baseServings": 1,
+    "main": "fruit",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "avokado", "amount": 0.5, "unit": "pcs" },
+      { "ingredient": "banana", "amount": 0.5, "unit": "pcs" }
+    ],
+    "steps": ["Iseci zreo avokado i bananu na štapiće koje dete može da uhvati."]
+  },
+  {
+    "slug": "stapici-sira-i-krastavca",
+    "name": "Štapići sira i krastavca",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 5,
+    "baseServings": 1,
+    "main": "dairy",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "sir", "amount": 30, "unit": "g" },
+      { "ingredient": "krastavac", "amount": 40, "unit": "g" }
+    ],
+    "steps": [
+      "Iseci sir na tanke štapiće.",
+      "Oljušti krastavac, izvadi semenke i iseci na tanke štapiće."
+    ]
+  },
+  {
+    "slug": "skuta-sa-izgnjecenim-bobicama",
+    "name": "Skuta sa izgnječenim bobicama",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 5,
+    "baseServings": 1,
+    "main": "dairy",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "skuta", "amount": 80, "unit": "g" },
+      { "ingredient": "bobice", "amount": 40, "unit": "g", "note": "smrznute" }
+    ],
+    "steps": ["Odmrzni i izgnječi bobice.", "Umešaj u skutu."]
+  },
+  {
+    "slug": "palacincice-od-banane-i-jajeta",
+    "name": "Palačinčice od banane i jajeta",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 12,
+    "baseServings": 1,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "banana", "amount": 1, "unit": "pcs" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "ulje", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": [
+      "Izgnječi bananu i umuti sa jajetom.",
+      "Peci male palačinčice na malo ulja, oko 2 min sa svake strane, dok se potpuno ne stegnu."
+    ]
+  },
+  {
+    "slug": "tvrdo-kuvano-jaje-sa-paradajzom",
+    "name": "Tvrdo kuvano jaje sa paradajzom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 12,
+    "baseServings": 1,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs", "note": "tvrdo kuvano" },
+      { "ingredient": "paradajz", "amount": 0.5, "unit": "pcs" }
+    ],
+    "steps": [
+      "Kuvaj jaje 10 min (žumance mora biti potpuno čvrsto).",
+      "Iseci jaje na četvrtine, a oljušten paradajz na male komade."
+    ]
+  },
+  {
+    "slug": "kuvane-sljive-sa-jogurtom",
+    "name": "Kuvane šljive sa jogurtom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 10,
+    "baseServings": 2,
+    "main": "dairy",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "sljiva", "amount": 4, "unit": "pcs" },
+      { "ingredient": "jogurt", "amount": 100, "unit": "g" }
+    ],
+    "steps": [
+      "Operi šljive, izvadi koštice i kuvaj ih 5 min u malo vode.",
+      "Izgnječi i umešaj u jogurt."
+    ]
+  },
+  {
+    "slug": "peceni-stapici-od-tikvice-i-sira",
+    "name": "Pečeni štapići od tikvice i sira",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 3,
+    "main": "vegetable",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "tikvica", "amount": 100, "unit": "g" },
+      { "ingredient": "sir", "amount": 30, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "brasno", "amount": 20, "unit": "g" }
+    ],
+    "steps": [
+      "Izrendaj tikvicu i dobro je iscedi.",
+      "Pomešaj sa izmrvljenim sirom, jajetom i brašnom.",
+      "Oblikuj štapiće i peci 15–18 min na 200°C."
+    ]
+  },
+  {
+    "slug": "kukuruzni-stapici-za-bebe-sa-bananom",
+    "name": "Kukuruzni štapići za bebe sa bananom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 2,
+    "baseServings": 1,
+    "main": "grain",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "kukuruzni-stapici", "amount": 10, "unit": "g" },
+      { "ingredient": "banana", "amount": 0.5, "unit": "pcs" }
+    ],
+    "steps": ["Služi štapiće uz kriške banane."]
+  },
+  {
+    "slug": "tost-trakice-sa-puterom-od-kikirikija-i-bananom",
+    "name": "Tost trakice sa puterom od kikirikija i bananom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 5,
+    "baseServings": 1,
+    "main": "grain",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "integralni-hleb", "amount": 1, "unit": "slice" },
+      { "ingredient": "puter-od-kikirikija", "amount": 1, "unit": "tsp" },
+      { "ingredient": "banana", "amount": 0.5, "unit": "pcs" }
+    ],
+    "steps": [
+      "Prepeci hleb i namaži puter od kikirikija u tankom sloju (nikad u grumenu).",
+      "Dodaj izgnječenu bananu i iseci na trakice."
+    ]
+  },
+  {
+    "slug": "pire-od-batata-i-jabuke",
+    "name": "Pire od batata i jabuke",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "vegetable",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "batat", "amount": 1, "unit": "pcs" },
+      { "ingredient": "jabuka", "amount": 0.5, "unit": "pcs" }
+    ],
+    "steps": ["Oljušti i iseci batat i jabuku na kockice.", "Kuvaj na pari 12 min i izgnječi."]
+  },
+  {
+    "slug": "brokoli-na-pari-sa-rendanim-sirom",
+    "name": "Brokoli na pari sa rendanim sirom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 10,
+    "baseServings": 1,
+    "main": "vegetable",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "brokoli", "amount": 60, "unit": "g" },
+      { "ingredient": "sir", "amount": 15, "unit": "g" }
+    ],
+    "steps": [
+      "Kuvaj cvetiće brokolija na pari 6–8 min, dok ne omekšaju.",
+      "Pospi sitno rendanim sirom."
+    ]
+  },
+  {
+    "slug": "mlecni-pirinac-sa-jabukom-i-cimetom",
+    "name": "Mlečni pirinač sa jabukom i cimetom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 3,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "pirinac", "amount": 40, "unit": "g" },
+      { "ingredient": "mleko", "amount": 300, "unit": "ml" },
+      { "ingredient": "jabuka", "amount": 0.5, "unit": "pcs" },
+      { "ingredient": "cimet", "amount": 1, "unit": "pinch" }
+    ],
+    "steps": [
+      "Kuvaj pirinač u mleku na tihoj vatri oko 25 min uz mešanje.",
+      "Umešaj izrendanu jabuku i malo cimeta. Bez šećera."
+    ]
+  },
+  {
+    "slug": "mandarina-i-pirincani-krekeri",
+    "name": "Mandarina i pirinčani krekeri",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 3,
+    "baseServings": 1,
+    "main": "fruit",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "mandarina", "amount": 1, "unit": "pcs" },
+      { "ingredient": "pirincani-krekeri", "amount": 2, "unit": "pcs" }
+    ],
+    "steps": [
+      "Oljušti mandarinu, izvadi semenke i prepolovi kriške po dužini.",
+      "Služi uz krekere."
+    ]
+  },
+  {
+    "slug": "mini-pljeskavice-od-sociva-i-sargarepe",
+    "name": "Mini pljeskavice od sočiva i šargarepe",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 4,
+    "main": "legume",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "crveno-socivo", "amount": 60, "unit": "g" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "ovsene-pahuljice", "amount": 30, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": [
+      "Skuvaj sočivo 15 min i dobro ga ocedi.",
+      "Izgnječi ga sa izrendanom šargarepom, jajetom i pahuljicama.",
+      "Oblikuj male pljeskavice i peci 15 min na 200°C."
+    ]
+  },
+  {
+    "slug": "humus-od-cvekle-sa-krastavcem",
+    "name": "Humus od cvekle sa krastavcem",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 10,
+    "baseServings": 3,
+    "main": "legume",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "leblebije", "amount": 100, "unit": "g" },
+      { "ingredient": "cvekla", "amount": 0.5, "unit": "pcs", "note": "kuvana" },
+      { "ingredient": "ulje", "amount": 1, "unit": "tsp" },
+      { "ingredient": "limun", "amount": 0.25, "unit": "pcs", "note": "sok" },
+      { "ingredient": "krastavac", "amount": 40, "unit": "g" }
+    ],
+    "steps": [
+      "Izmiksaj leblebije, kuvanu cveklu, ulje i malo limunovog soka (bez tahinija, pa nema susama).",
+      "Služi sa oljuštenim štapićima krastavca."
+    ]
+  },
+  {
+    "slug": "tortilja-rolnice-sa-skutom-i-spanacem",
+    "name": "Tortilja rolnice sa skutom i spanaćem",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 8,
+    "baseServings": 2,
+    "main": "dairy",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "tortilja", "amount": 0.5, "unit": "pcs" },
+      { "ingredient": "skuta", "amount": 50, "unit": "g" },
+      { "ingredient": "spanac", "amount": 20, "unit": "g" }
+    ],
+    "steps": [
+      "Spanać sitno iseckaj i kratko propirjaj.",
+      "Pomešaj sa skutom, premaži tortilju, uvij je i iseci na kolutiće."
+    ]
+  },
+  {
+    "slug": "stapici-sargarepe-i-bundeve-sa-jogurt-dipom",
+    "name": "Štapići šargarepe i bundeve sa jogurt dipom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "vegetable",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "bundeva", "amount": 100, "unit": "g" },
+      { "ingredient": "jogurt", "amount": 60, "unit": "g" }
+    ],
+    "steps": [
+      "Iseci povrće na štapiće i kuvaj na pari 10–12 min.",
+      "Služi sa jogurtom za umakanje."
+    ]
+  },
+  {
+    "slug": "kriske-kruske-sa-sirom",
+    "name": "Kriške kruške sa sirom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 3,
+    "baseServings": 1,
+    "main": "fruit",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "kruska", "amount": 0.5, "unit": "pcs", "note": "zrela" },
+      { "ingredient": "sir", "amount": 20, "unit": "g" }
+    ],
+    "steps": ["Oljušti zrelu, meku krušku i iseci je na kriške.", "Dodaj tanke štapiće sira."]
+  },
+  {
+    "slug": "tofu-stapici-sa-avokadom",
+    "name": "Tofu štapići sa avokadom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 8,
+    "baseServings": 1,
+    "main": "legume",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "tofu", "amount": 50, "unit": "g" },
+      { "ingredient": "avokado", "amount": 0.25, "unit": "pcs" }
+    ],
+    "steps": [
+      "Iseci tofu na štapiće i prokuvaj ih 2 min ili kratko ispeci bez ulja.",
+      "Služi sa izgnječenim avokadom."
+    ]
+  },
+  {
+    "slug": "pire-od-jabuke-i-kruske",
+    "name": "Pire od jabuke i kruške",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 4,
+    "main": "fruit",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jabuka", "amount": 1, "unit": "pcs" },
+      { "ingredient": "kruska", "amount": 1, "unit": "pcs" },
+      { "ingredient": "cimet", "amount": 1, "unit": "pinch" }
+    ],
+    "steps": [
+      "Oljušti i iseci voće, pa ga kuvaj u malo vode 10 min.",
+      "Izgnječi; po želji pospi cimetom. Bez šećera."
+    ]
+  },
+  {
+    "slug": "ovsene-pahuljice-preko-noci-sa-kruskom",
+    "name": "Ovsene pahuljice preko noći sa kruškom",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 5,
+    "baseServings": 1,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "ovsene-pahuljice", "amount": 30, "unit": "g" },
+      { "ingredient": "jogurt", "amount": 100, "unit": "g" },
+      { "ingredient": "kruska", "amount": 0.5, "unit": "pcs", "note": "zrela" }
+    ],
+    "steps": [
+      "Uveče pomešaj pahuljice i jogurt i ostavi u frižideru.",
+      "Ujutru dodaj izgnječenu krušku."
+    ]
+  },
+  {
+    "slug": "zgnjeceni-grasak-na-tostu",
+    "name": "Zgnječeni grašak na tostu",
+    "mealTypes": ["snack"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 10,
+    "baseServings": 1,
+    "main": "vegetable",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "grasak", "amount": 40, "unit": "g" },
+      { "ingredient": "integralni-hleb", "amount": 1, "unit": "slice" },
+      { "ingredient": "ulje", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": ["Skuvaj grašak 5 min i zgnječi ga sa uljem.", "Premaži na tost i iseci na trakice."]
+  }
+]

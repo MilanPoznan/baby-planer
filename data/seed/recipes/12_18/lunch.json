@@ -1,0 +1,435 @@
+[
+  {
+    "slug": "corba-od-sociva-sa-sargarepom",
+    "legacyId": "r01",
+    "name": "Čorba od sočiva sa šargarepom",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 4,
+    "main": "legume",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "crveno-socivo", "amount": 80, "unit": "g" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "crni-luk", "amount": 0.5, "unit": "pcs" },
+      { "ingredient": "ulje", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": [
+      "Propirjaj luk i šargarepu.",
+      "Dodaj sočivo i vodu, kuvaj 20 min.",
+      "Izgnječi štapnim mikserom do željene teksture."
+    ]
+  },
+  {
+    "slug": "piletina-sa-pirincem-i-tikvicama",
+    "legacyId": "r02",
+    "name": "Piletina sa pirinčem i tikvicama",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 3,
+    "main": "meat",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "pileci-file", "amount": 100, "unit": "g" },
+      { "ingredient": "pirinac", "amount": 60, "unit": "g" },
+      { "ingredient": "tikvica", "amount": 80, "unit": "g" }
+    ],
+    "steps": ["Skuvaj piletinu i iseckaj sitno.", "Skuvaj pirinač sa tikvicom, pomešaj."]
+  },
+  {
+    "slug": "cufte-od-curetine-sa-paradajz-sosom-i-testeninom",
+    "legacyId": "r03",
+    "name": "Ćufte od ćuretine sa paradajz sosom i testeninom",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 35,
+    "baseServings": 3,
+    "main": "meat",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "mleveno-curece-meso", "amount": 150, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "testenina", "amount": 60, "unit": "g" },
+      { "ingredient": "paradajz", "amount": 2, "unit": "pcs" }
+    ],
+    "steps": [
+      "Umesi ćufte sa jajetom, ispeci u rerni 15 min.",
+      "Skuvaj sos od paradajza, testeninu.",
+      "Serviraj."
+    ]
+  },
+  {
+    "slug": "losos-sa-krompirom-i-brokolijem",
+    "legacyId": "r04",
+    "name": "Losos sa krompirom i brokolijem",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 2,
+    "main": "fish",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "losos", "amount": 80, "unit": "g" },
+      { "ingredient": "krompir", "amount": 1, "unit": "pcs" },
+      { "ingredient": "brokoli", "amount": 60, "unit": "g" }
+    ],
+    "steps": [
+      "Ispeci losos u rerni ili ga skuvaj na pari i očisti od kostiju.",
+      "Skuvaj krompir i brokoli.",
+      "Izgnječi viljuškom."
+    ]
+  },
+  {
+    "slug": "testenina-sa-sosom-od-bundeve-i-sira",
+    "legacyId": "r05",
+    "name": "Testenina sa sosom od bundeve i sira",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 3,
+    "main": "vegetable",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "testenina", "amount": 60, "unit": "g" },
+      { "ingredient": "bundeva", "amount": 120, "unit": "g" },
+      { "ingredient": "sir", "amount": 30, "unit": "g" }
+    ],
+    "steps": ["Skuvaj bundevu, izmiksaj sa sirom.", "Prelij preko testenine."]
+  },
+  {
+    "slug": "teleci-gulas-sa-krompirom",
+    "legacyId": "r06",
+    "name": "Teleći gulaš sa krompirom",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 60,
+    "baseServings": 4,
+    "main": "meat",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "teletina", "amount": 150, "unit": "g" },
+      { "ingredient": "krompir", "amount": 2, "unit": "pcs" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "crni-luk", "amount": 0.5, "unit": "pcs" }
+    ],
+    "steps": [
+      "Propirjaj luk, dodaj meso, krompir i šargarepu.",
+      "Krčkaj 45 min dok meso ne bude veoma meko.",
+      "Iseckaj sitno."
+    ]
+  },
+  {
+    "slug": "mini-cufte-od-junetine-sa-povrcem-i-pirincem",
+    "legacyId": "r07",
+    "name": "Mini ćufte od junetine sa povrćem i pirinčem",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 35,
+    "baseServings": 3,
+    "main": "meat",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "mleveno-junece-meso", "amount": 150, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "pirinac", "amount": 60, "unit": "g" }
+    ],
+    "steps": [
+      "Izribaj šargarepu u meso sa jajetom.",
+      "Peci ćufte u rerni 15 min.",
+      "Služi sa kuvanim pirinčem."
+    ]
+  },
+  {
+    "slug": "oslic-sa-pire-krompirom-i-graskom",
+    "legacyId": "r08",
+    "name": "Oslić sa pire krompirom i graškom",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 2,
+    "main": "fish",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "oslic", "amount": 80, "unit": "g" },
+      { "ingredient": "krompir", "amount": 1, "unit": "pcs" },
+      { "ingredient": "grasak", "amount": 40, "unit": "g" },
+      { "ingredient": "mleko", "amount": 30, "unit": "ml" }
+    ],
+    "steps": [
+      "Ispeci oslić, proveri kosti.",
+      "Skuvaj krompir, izgnječi sa mlekom.",
+      "Dodaj grašak."
+    ]
+  },
+  {
+    "slug": "rizoto-sa-bundevom-i-curetinom",
+    "legacyId": "r09",
+    "name": "Rižoto sa bundevom i ćuretinom",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 3,
+    "main": "meat",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "pirinac", "amount": 60, "unit": "g" },
+      { "ingredient": "bundeva", "amount": 100, "unit": "g" },
+      { "ingredient": "cureci-file", "amount": 80, "unit": "g" }
+    ],
+    "steps": ["Kuvaj pirinač sa bundevom i vodom.", "Dodaj kuvano sitno iseckano ćureće meso."]
+  },
+  {
+    "slug": "cuftice-od-leblebija-sa-jogurt-sosom",
+    "legacyId": "r10",
+    "name": "Ćuftice od leblebija sa jogurt sosom",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 3,
+    "main": "legume",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "leblebije", "amount": 150, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "jogurt", "amount": 60, "unit": "g" }
+    ],
+    "steps": [
+      "Izgnječi leblebije sa izribanom šargarepom i jajetom.",
+      "Oblikuj ćuftice, peci 20 min.",
+      "Poslužuj uz jogurt."
+    ]
+  },
+  {
+    "slug": "dal-od-crvenog-sociva-sa-spanacem-i-pirincem",
+    "legacyId": "r11",
+    "name": "Dal od crvenog sočiva sa spanaćem i pirinčem",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 3,
+    "main": "legume",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "crveno-socivo", "amount": 70, "unit": "g" },
+      { "ingredient": "spanac", "amount": 40, "unit": "g" },
+      { "ingredient": "pirinac", "amount": 60, "unit": "g" },
+      { "ingredient": "kurkuma", "amount": 1, "unit": "pinch" }
+    ],
+    "steps": ["Skuvaj sočivo sa kurkumom 15 min.", "Dodaj spanać, izgnječi, služi uz pirinač."]
+  },
+  {
+    "slug": "pileci-kuskus-sa-povrcem",
+    "legacyId": "r12",
+    "name": "Pileći kuskus sa povrćem",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 20,
+    "baseServings": 3,
+    "main": "meat",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "kuskus", "amount": 50, "unit": "g" },
+      { "ingredient": "pileci-file", "amount": 80, "unit": "g" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "tikvica", "amount": 60, "unit": "g" }
+    ],
+    "steps": ["Skuvaj povrće i piletinu, iseckaj sitno.", "Prelij kuskus vrelom vodom, pomešaj."]
+  },
+  {
+    "slug": "pljeskavice-od-batata-i-crnog-pasulja",
+    "legacyId": "r13",
+    "name": "Pljeskavice od batata i crnog pasulja",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 3,
+    "main": "legume",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "batat", "amount": 1, "unit": "pcs" },
+      { "ingredient": "crni-pasulj", "amount": 100, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "ovsene-pahuljice", "amount": 30, "unit": "g" }
+    ],
+    "steps": [
+      "Ispeci batat, izgnječi sa pasuljem, jajetom i ovsom.",
+      "Oblikuj pljeskavice, peci 20 min."
+    ]
+  },
+  {
+    "slug": "krem-corba-od-brokolija-i-krompira-sa-sirom",
+    "legacyId": "r14",
+    "name": "Krem čorba od brokolija i krompira sa sirom",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 3,
+    "main": "vegetable",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "brokoli", "amount": 120, "unit": "g" },
+      { "ingredient": "krompir", "amount": 1, "unit": "pcs" },
+      { "ingredient": "sir", "amount": 25, "unit": "g" }
+    ],
+    "steps": ["Skuvaj brokoli i krompir.", "Izmiksaj sa sirom."]
+  },
+  {
+    "slug": "junetina-sa-sargarepom-i-pirincem",
+    "legacyId": "r15",
+    "name": "Junetina sa šargarepom i pirinčem",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 50,
+    "baseServings": 3,
+    "main": "meat",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "junetina", "amount": 120, "unit": "g" },
+      { "ingredient": "sargarepa", "amount": 2, "unit": "pcs" },
+      { "ingredient": "pirinac", "amount": 60, "unit": "g" }
+    ],
+    "steps": ["Krčkaj meso do mekoće 40 min sa šargarepom.", "Iseckaj sitno, služi uz pirinač."]
+  },
+  {
+    "slug": "pastrmka-sa-pire-krompirom-i-graskom",
+    "legacyId": "r16",
+    "name": "Pastrmka sa pire krompirom i graškom",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 2,
+    "main": "fish",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "pastrmka", "amount": 80, "unit": "g" },
+      { "ingredient": "krompir", "amount": 1, "unit": "pcs" },
+      { "ingredient": "grasak", "amount": 40, "unit": "g" }
+    ],
+    "steps": ["Ispeci pastrmku, pažljivo ukloni kosti.", "Skuvaj krompir i grašak, izgnječi."]
+  },
+  {
+    "slug": "spageti-sa-bolonjezom-od-curetine-i-povrca",
+    "legacyId": "r17",
+    "name": "Špageti sa bolonjezom od ćuretine i povrća",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 35,
+    "baseServings": 4,
+    "main": "meat",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "testenina", "amount": 70, "unit": "g", "note": "špageti" },
+      { "ingredient": "mleveno-curece-meso", "amount": 120, "unit": "g" },
+      { "ingredient": "paradajz", "amount": 2, "unit": "pcs" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": [
+      "Prodinstaj meso sa izribanom šargarepom i paradajzom 20 min.",
+      "Prelij preko kratko isečenih špageta."
+    ]
+  },
+  {
+    "slug": "frittata-od-krompira-i-povrca",
+    "legacyId": "r18",
+    "name": "Frittata od krompira i povrća",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 3,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "jaje", "amount": 2, "unit": "pcs" },
+      { "ingredient": "krompir", "amount": 1, "unit": "pcs" },
+      { "ingredient": "paprika", "amount": 0.25, "unit": "pcs" },
+      { "ingredient": "tikvica", "amount": 40, "unit": "g" }
+    ],
+    "steps": [
+      "Skuvaj krompir, iseci kockice.",
+      "Prelij jajima sa povrćem, peci 15 min.",
+      "Iseci na kocke."
+    ]
+  },
+  {
+    "slug": "piletina-u-sosu-od-paprike-sa-palentom",
+    "legacyId": "r19",
+    "name": "Piletina u sosu od paprike sa palentom",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 35,
+    "baseServings": 3,
+    "main": "meat",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "pileci-batak", "amount": 120, "unit": "g" },
+      { "ingredient": "paprika", "amount": 1, "unit": "pcs" },
+      { "ingredient": "palenta", "amount": 50, "unit": "g" }
+    ],
+    "steps": [
+      "Krčkaj piletinu sa paprikom 25 min, izvadi kosti, iseckaj.",
+      "Skuvaj palentu, serviraj."
+    ]
+  },
+  {
+    "slug": "tofu-sa-povrcem-i-pirincem",
+    "legacyId": "r20",
+    "name": "Tofu sa povrćem i pirinčem",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 3,
+    "main": "legume",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "tofu", "amount": 100, "unit": "g" },
+      { "ingredient": "pirinac", "amount": 60, "unit": "g" },
+      { "ingredient": "brokoli", "amount": 50, "unit": "g" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": ["Iseci tofu na kocke, kratko ispeci.", "Skuvaj povrće i pirinač, pomešaj."]
+  }
+]

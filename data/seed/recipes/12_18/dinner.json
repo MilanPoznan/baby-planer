@@ -1,0 +1,403 @@
+[
+  {
+    "slug": "pire-od-krompira-i-sargarepe-sa-jajetom",
+    "legacyId": "v01",
+    "name": "Pire od krompira i šargarepe sa jajetom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 20,
+    "baseServings": 2,
+    "main": "egg",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "krompir", "amount": 1, "unit": "pcs" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs", "note": "tvrdo kuvano" }
+    ],
+    "steps": ["Skuvaj povrće, izgnječi.", "Dodaj izgnječeno jaje."]
+  },
+  {
+    "slug": "krem-corba-od-bundeve-sa-tostom",
+    "legacyId": "v02",
+    "name": "Krem čorba od bundeve sa tostom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 3,
+    "main": "vegetable",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "bundeva", "amount": 200, "unit": "g" },
+      { "ingredient": "krompir", "amount": 1, "unit": "pcs" },
+      { "ingredient": "integralni-hleb", "amount": 1, "unit": "slice" }
+    ],
+    "steps": ["Skuvaj bundevu i krompir, izmiksaj.", "Poslužuj sa tostom u trakicama."]
+  },
+  {
+    "slug": "kesadilja-sa-sirom-i-crnim-pasuljem",
+    "legacyId": "v03",
+    "name": "Kesadilja sa sirom i crnim pasuljem",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "legume",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "tortilja", "amount": 1, "unit": "pcs" },
+      { "ingredient": "sir", "amount": 30, "unit": "g" },
+      { "ingredient": "crni-pasulj", "amount": 60, "unit": "g" }
+    ],
+    "steps": ["Napuni tortilju sirom i izgnječenim pasuljem.", "Prepeci i iseci na trouglove."]
+  },
+  {
+    "slug": "mini-pizza-od-tortilje",
+    "legacyId": "v04",
+    "name": "Mini pizza od tortilje",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "dairy",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "tortilja", "amount": 1, "unit": "pcs" },
+      { "ingredient": "paradajz-sos", "amount": 2, "unit": "tbsp" },
+      { "ingredient": "sir", "amount": 30, "unit": "g" },
+      { "ingredient": "tikvica", "amount": 30, "unit": "g" }
+    ],
+    "steps": ["Premaži sosom, dodaj tikvicu i sir.", "Peci 8 min na 200°C. Iseci."]
+  },
+  {
+    "slug": "rizoto-sa-povrcem-i-sirom",
+    "legacyId": "v05",
+    "name": "Rižoto sa povrćem i sirom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 3,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "pirinac", "amount": 60, "unit": "g" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "grasak", "amount": 40, "unit": "g" },
+      { "ingredient": "sir", "amount": 20, "unit": "g" }
+    ],
+    "steps": ["Kuvaj pirinač sa povrćem.", "Umešaj sir pred kraj."]
+  },
+  {
+    "slug": "palacinke-sa-skutom-i-spanacem",
+    "legacyId": "v06",
+    "name": "Palačinke sa skutom i spanaćem",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 20,
+    "baseServings": 3,
+    "main": "dairy",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "brasno", "amount": 40, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "mleko", "amount": 100, "unit": "ml" },
+      { "ingredient": "skuta", "amount": 60, "unit": "g" },
+      { "ingredient": "spanac", "amount": 30, "unit": "g" }
+    ],
+    "steps": ["Napravi palačinke.", "Premaži skutom sa spanaćem, uvij, iseci."]
+  },
+  {
+    "slug": "testenina-sa-pestom-od-spanaca-i-avokada",
+    "legacyId": "v07",
+    "name": "Testenina sa pestom od spanaća i avokada",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "vegetable",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "testenina", "amount": 60, "unit": "g" },
+      { "ingredient": "spanac", "amount": 40, "unit": "g" },
+      { "ingredient": "avokado", "amount": 0.5, "unit": "pcs" }
+    ],
+    "steps": ["Skuvaj testeninu.", "Izmiksaj spanać i avokado, umešaj."]
+  },
+  {
+    "slug": "peceno-povrce-sa-humusom",
+    "legacyId": "v08",
+    "name": "Pečeno povrće sa humusom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 2,
+    "main": "vegetable",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "batat", "amount": 1, "unit": "pcs" },
+      { "ingredient": "tikvica", "amount": 60, "unit": "g" },
+      { "ingredient": "humus", "amount": 3, "unit": "tbsp" }
+    ],
+    "steps": ["Povrće iseci na štapiće, peci 25 min na 200°C.", "Služi sa humusom."]
+  },
+  {
+    "slug": "corba-od-povrca-sa-curetinom-i-sitnom-testeninom",
+    "legacyId": "v09",
+    "name": "Čorba od povrća sa ćuretinom i sitnom testeninom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 4,
+    "main": "meat",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "cureci-file", "amount": 80, "unit": "g" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "krompir", "amount": 1, "unit": "pcs" },
+      { "ingredient": "testenina", "amount": 30, "unit": "g", "note": "sitna, za supu" }
+    ],
+    "steps": ["Skuvaj meso i povrće 20 min.", "Dodaj testeninu, kuvaj 5 min."]
+  },
+  {
+    "slug": "pirincani-kolacici-sa-povrcem-i-jajetom",
+    "legacyId": "v10",
+    "name": "Pirinčani kolačići sa povrćem i jajetom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 20,
+    "baseServings": 3,
+    "main": "egg",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      {
+        "ingredient": "pirinac",
+        "amount": 40,
+        "unit": "g",
+        "note": "kuvan (oko 100 g kuvanog), može ostatak od ručka"
+      },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": ["Pomešaj sve sa izribanom šargarepom.", "Oblikuj i peci 15 min."]
+  },
+  {
+    "slug": "domaci-riblji-stapici-sa-ovsom",
+    "legacyId": "v11",
+    "name": "Domaći riblji štapići sa ovsom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 3,
+    "main": "fish",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "oslic", "amount": 100, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "ovsene-pahuljice", "amount": 30, "unit": "g", "note": "mlevene" }
+    ],
+    "steps": ["Iseci ribu na štapiće, provuci kroz jaje i oves.", "Peci 15 min na 200°C."]
+  },
+  {
+    "slug": "pita-od-krompira-i-sira",
+    "legacyId": "v12",
+    "name": "Pita od krompira i sira",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 35,
+    "baseServings": 4,
+    "main": "dairy",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "krompir", "amount": 2, "unit": "pcs" },
+      { "ingredient": "sir", "amount": 40, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": ["Skuvaj i izgnječi krompir, umešaj sir i jaje.", "Peci 25 min."]
+  },
+  {
+    "slug": "pire-od-belog-pasulja-sa-tostom-i-povrcem",
+    "legacyId": "v13",
+    "name": "Pire od belog pasulja sa tostom i povrćem",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "legume",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "beli-pasulj", "amount": 100, "unit": "g" },
+      { "ingredient": "integralni-hleb", "amount": 1, "unit": "slice" },
+      { "ingredient": "paradajz", "amount": 1, "unit": "pcs" },
+      { "ingredient": "ulje", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": ["Izgnječi pasulj sa kapi ulja.", "Premaži tost, dodaj paradajz."]
+  },
+  {
+    "slug": "tost-sa-pecenom-curetinom-i-avokadom",
+    "legacyId": "v14",
+    "name": "Tost sa pečenom ćuretinom i avokadom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 8,
+    "baseServings": 1,
+    "main": "meat",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "integralni-hleb", "amount": 1, "unit": "slice" },
+      {
+        "ingredient": "cureci-file",
+        "amount": 30,
+        "unit": "g",
+        "note": "pečen kod kuće, bez soli"
+      },
+      { "ingredient": "avokado", "amount": 0.25, "unit": "pcs" }
+    ],
+    "steps": ["Prepeci tost, dodaj avokado i sitno iseckanu ćuretinu."]
+  },
+  {
+    "slug": "palenta-sa-sirom-i-pecenom-tikvicom",
+    "legacyId": "v15",
+    "name": "Palenta sa sirom i pečenom tikvicom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 20,
+    "baseServings": 2,
+    "main": "grain",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "palenta", "amount": 50, "unit": "g" },
+      { "ingredient": "sir", "amount": 25, "unit": "g" },
+      { "ingredient": "tikvica", "amount": 60, "unit": "g" }
+    ],
+    "steps": ["Skuvaj palentu, umešaj sir.", "Ohladi, iseci štapiće i prepeci sa tikvicom."]
+  },
+  {
+    "slug": "batat-punjen-skutom-i-spanacem",
+    "legacyId": "v16",
+    "name": "Batat punjen skutom i spanaćem",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 40,
+    "baseServings": 2,
+    "main": "dairy",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "batat", "amount": 1, "unit": "pcs" },
+      { "ingredient": "skuta", "amount": 60, "unit": "g" },
+      { "ingredient": "spanac", "amount": 30, "unit": "g" }
+    ],
+    "steps": ["Ispeci batat 30 min.", "Izdubi, pomešaj sa skutom i spanaćem."]
+  },
+  {
+    "slug": "krem-corba-od-sargarepe-i-crvenog-sociva",
+    "legacyId": "v17",
+    "name": "Krem čorba od šargarepe i crvenog sočiva",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 25,
+    "baseServings": 3,
+    "main": "legume",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "sargarepa", "amount": 2, "unit": "pcs" },
+      { "ingredient": "crveno-socivo", "amount": 50, "unit": "g" },
+      { "ingredient": "krompir", "amount": 1, "unit": "pcs" }
+    ],
+    "steps": ["Skuvaj sve 20 min.", "Izmiksaj."]
+  },
+  {
+    "slug": "kuskus-sa-povrcem-i-jogurtom",
+    "legacyId": "v18",
+    "name": "Kuskus sa povrćem i jogurtom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 15,
+    "baseServings": 2,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "kuskus", "amount": 50, "unit": "g" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "grasak", "amount": 30, "unit": "g" },
+      { "ingredient": "jogurt", "amount": 60, "unit": "g" }
+    ],
+    "steps": ["Prelij kuskus vrelom vodom.", "Dodaj kuvano povrće i jogurt."]
+  },
+  {
+    "slug": "pileci-trakice-sa-pecenim-povrcem",
+    "legacyId": "v19",
+    "name": "Pileći trakice sa pečenim povrćem",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 3,
+    "main": "meat",
+    "fingerFood": true,
+    "freezable": false,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "pileci-file", "amount": 100, "unit": "g" },
+      { "ingredient": "batat", "amount": 1, "unit": "pcs" },
+      { "ingredient": "brokoli", "amount": 50, "unit": "g" }
+    ],
+    "steps": [
+      "Iseci piletinu i povrće, peci 20 min na 200°C.",
+      "Proveri da je piletina potpuno ispečena."
+    ]
+  },
+  {
+    "slug": "mini-lazanje-sa-spanacem-i-skutom",
+    "legacyId": "v20",
+    "name": "Mini lazanje sa spanaćem i skutom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 40,
+    "baseServings": 4,
+    "main": "dairy",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "kore-za-lazanje", "amount": 4, "unit": "pcs" },
+      { "ingredient": "skuta", "amount": 100, "unit": "g" },
+      { "ingredient": "spanac", "amount": 60, "unit": "g" },
+      { "ingredient": "paradajz-sos", "amount": 100, "unit": "ml" }
+    ],
+    "steps": ["Slaži listove sa skutom, spanaćem i sosom u kalupima.", "Peci 25 min."]
+  }
+]

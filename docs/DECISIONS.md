@@ -3,6 +3,43 @@
 Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 "Vlasnik" = vlasnik proizvoda; "dev" = sitnica koju je odlučio razvoj (može se promeniti na zahtev).
 
+## 2026-11-29 — M1: domen + podaci
+
+**Vlasnik**
+- Užine: uobičajene namirnice (voće, bundeva, povrće), domaće stvari i popularni kupovni bebi grickalice.
+  Dev tumačenje "bebicinki": dečiji keks, pirinčani krekeri i kukuruzni štapići za bebe, uvek u verziji
+  bez dodatog šećera/soli, uz napomenu "proveriti deklaraciju". ⚠
+- Recepti će se dorađivati posle faza; 18 meseci (prelazak u `18_24`) rešavamo posle M-faza.
+- Git/GitHub: lični nalog (`MilanPoznan`, poznan.milan@gmail.com), nikako poslovni. Repo:
+  `github.com/MilanPoznan/baby-planer`, remote preko SSH aliasa `github-private`.
+
+**Dev (sitnice; menjaju se na zahtev)**
+- Enum `eggs` → `egg` (jednina, isto kao kategorija sastojka). `high_fiber` odložen (pravilo nije definisano).
+- Jedinice: `default_unit` može biti bilo koja jedinica osim prstohvata (humus u kašikama, hleb u kriškama);
+  kašika/kašičica ↔ ml su univerzalne (15/5 ml); sve ostalo samo preko `unitFactors` sastojka; bez
+  pogađanja. Zamenjuje `grams_per_piece` / `ml_per_tbsp` iz DATA_MODEL. → BUSINESS_LOGIC §10, DATA_MODEL
+- Sastojak ima `mayContain` (tragovi, informativno), `needsReview` i `note`. → DATA_MODEL
+- Šeme su stroge: nepoznato polje (greška u kucanju, ili ručno upisani `allergens` na receptu) se odbija.
+- Katalog: 73 sastojka. Konzervativni izbori ⚠: ovas = gluten; kore za lazanje = jaja + gluten; dečiji keks =
+  mleko + gluten (tragovi jaja); testenina = tragovi jaja; heljda = tragovi glutena; mleveno ćureće meso
+  nije izvor gvožđa (nepoznat udeo tamnog mesa); humus = `moderate` izvor gvožđa (leblebije), sadrži susam.
+- Validator kataloga zahteva: mlečni proizvod ⇒ `milk`, jaje ⇒ `egg`, riba ⇒ `fish`; jedno ime/alias
+  pripada samo jednom sastojku (varijante = isti sastojak). Test dodatno proverava imena (npr. "jogurt" ⇒ mleko).
+- Očekivani alergeni za test (nezavisna provera): za 60 starih recepata prepisani iz ručnih lista prototipa,
+  za užine napisani ručno. Svi se poklapaju sa izračunatim.
+- Izmene sadržaja pri prenosu: r18 paprika 40 g → ¼ kom; v10 "kuvani pirinač 100 g" → pirinač 40 g
+  (napomena: može ostatak); v13 dodato ulje (pominje se u koraku); d20 hleb → integralni hleb; v14 pečena
+  ćuretina → ćureći file (pečen kod kuće, bez soli); d08 grčki jogurt → jogurt (napomena "grčki");
+  ispravljeni koraci d02, d18, r04.
+- Alati: `tsx` za skripte; `pnpm seed:check` (provera + pregled na srpskom). Srpske labele u `src/i18n/sr.ts`.
+
+**Zapažanja za doradu recepata (ne blokira M2)**
+- Doručak: nijedan od 20 recepata nije bez alergena (dete sa alergijom na mleko + gluten + jaja ne bi
+  imalo doručak).
+- Bogati gvožđem po strogoj definiciji: doručak 3, ručak 6, večera 2, užina 2. Cilj ≥ 7/21 glavnih obroka
+  nedeljno je ostvariv, ali tesan; planer (M2) će pokazati.
+- Nijedan ručak nije `quick` (≤ 15 min); radnim danima limit je 40 min, pa to nije problem.
+
 ## 2026-11-29 — posle čitanja dokumentacije (pre M0)
 
 1. **Pilot sa ambicijom proizvoda** (vlasnik). Prvo za nas dvoje, ali se gradi tako da se kasnije bilo koji
@@ -38,6 +75,5 @@ Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 
 ## Otvoreno (čeka vlasnika)
 
-- Beba puni 18 meseci krajem marta 2027; stepen `18_24` je placeholder. Predlog: do tada ili ručno
-  ostaviti `12_18`, ili označiti seed recepte da važe i za `18_24`.
-- GitHub repo za CI (fajl `.github/workflows/ci.yml` postoji i čeka remote).
+- Beba puni 18 meseci krajem marta 2027; stepen `18_24` je placeholder. Vlasnik: rešavamo posle M-faza.
+  Predlog: ručno ostaviti `12_18`, ili označiti seed recepte da važe i za `18_24`.

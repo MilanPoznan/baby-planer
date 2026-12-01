@@ -26,6 +26,8 @@ pnpm dev            # http://localhost:3000
 | `pnpm typecheck` | provera tipova |
 | `pnpm lint` | ESLint |
 | `pnpm format` | formatiranje koda (Prettier) |
+| `pnpm seed:check` | proveri sastojke i recepte i odštampaj pregled |
+| `pnpm seed:check <slug>` | detalj jednog recepta sa izračunatim alergenima i oznakama |
 
 ## Struktura
 
