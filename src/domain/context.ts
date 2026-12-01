@@ -116,7 +116,10 @@ export function prepareContext(input: PlannerInput): PlannerContext {
     return { latest, recent };
   };
 
-  const base = input.recipes.map((recipe) => {
+  // Canonical order (by slug, code units): the plan depends on the set of recipes,
+  // not on the order the caller (e.g. a database query) happens to return them in.
+  const recipes = [...input.recipes].sort((a, b) => (a.slug < b.slug ? -1 : 1));
+  const base = recipes.map((recipe) => {
     const facts = deriveRecipeFacts(recipe, input.catalog, DEFAULT_CONFIG);
     const ingredients = [...new Set(recipe.ingredients.map((i) => i.ingredient))];
     const catalogEntries = ingredients.map((slug) => input.catalog.get(slug)!);

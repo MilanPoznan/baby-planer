@@ -113,10 +113,11 @@ export function scorePlan(placed: readonly PlacedRecipe[], ctx: PlannerContext):
 
   // ── Score
   const lines: ScoreLine[] = [];
+  // `+ 0` turns -0 (a penalty of 0) into 0, so a stored score (JSON has no -0) equals the original.
   const goal = (rule: ScoreRule, actual: number, target: number, met: boolean, points: number) =>
-    lines.push({ rule, points, actual, target, met });
+    lines.push({ rule, points: points + 0, actual, target, met });
   const bonus = (rule: ScoreRule, actual: number, points: number) =>
-    lines.push({ rule, points, actual, target: null, met: null });
+    lines.push({ rule, points: points + 0, actual, target: null, met: null });
   /** "At least `target`": penalty per missing unit, optional bonus when met. */
   const atLeast = (
     rule: ScoreRule,

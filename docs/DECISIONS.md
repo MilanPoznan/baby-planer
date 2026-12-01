@@ -3,6 +3,35 @@
 Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 "Vlasnik" = vlasnik proizvoda; "dev" = sitnica koju je odlučio razvoj (može se promeniti na zahtev).
 
+## 2026-12-01 — M3: baza
+
+**Vlasnik**
+- "Samo nastavi sa M3" — šema po DATA_MODEL; Supabase nalog se otvara posle M3 (za M4).
+
+**Dev (sitnice; menjaju se na zahtev dok u bazi nema pravih podataka)**
+- Drizzle 0.45 + drizzle-kit 0.31 (stabilne; 1.0 je još RC). Lokalna baza i testovi: PGlite 0.5
+  (Postgres u WebAssembly-ju, bez Docker-a i bez naloga), u `.pglite/dev`. Drajver za pravi Postgres
+  stiže u M4.
+- Enum vrednosti u bazi dolaze iz `src/domain/enums.ts`; nema dupliranja lista.
+- **Slug je globalni identitet** sastojka i recepta (i budućih korisničkih; M6 generiše jedinstven slug).
+  Planer radi sa slug-ovima, pa plan iz baze i plan iz JSON-a za isti profil i seed moraju biti isti — test.
+- **Planer ne zavisi od redosleda recepata** (BUSINESS_LOGIC §4.8): pre M3 je isti skup recepata drugim
+  redom davao drugi plan; sada ih planer sam poređa po slug-u. Posledica: planovi iz `pnpm plan` za isti seed
+  izgledaju drugačije nego pre M3 (pravila su ista).
+- Ocena plana više ne sadrži `-0` (JSON u bazi ga pretvara u `0`, pa učitan plan ne bi bio jednak originalu).
+- Integritet u bazi, ne samo u kodu: složeni FK (plan ↔ beba istog domaćinstva; stavka liste ↔ plan istog
+  domaćinstva), CHECK-ovi (ponedeljak, dan 0–6, količina > 0, `default_unit` ≠ pinch, sistemski recept bez
+  domaćinstva), jedinstvenost (jedan aktivni plan po bebi i nedelji, sastojak jednom u receptu).
+- Uz plan se čuva korišćena konfiguracija (`config_snapshot`), da isti seed reprodukuje plan i posle
+  promene podrazumevanih težina. Ponovno generisanje arhivira stari plan i zadržava zaključane slotove.
+- Seed u bazu: validira sve pre upisa; idempotentan (upisuje samo promenjeno); sistemski recept koji
+  nestane iz JSON-a se arhivira (stari planovi pokazuju na njega); ne prepisuje recept domaćinstva sa istim slug-om.
+- "Poslednje uvođenje alergena" (§7) = najkasniji unos u dnevniku pre ponedeljka planirane nedelje.
+  Dve ocene istog dana (§8) ⇒ važi poslednja uneta.
+- Odloženo: `household.invite_code` (M4, uz tok pozivnice), `baby.dietary_pattern` (backlog), veza
+  korisničkih kolona na `auth.users` (M4), `legacyId` recepta se ne čuva u bazi.
+- Brisanje domaćinstva briše sve njegove podatke (bebe, planove, ocene, listu), a katalog ostaje — test (za M7).
+
 ## 2026-12-01 — M2: planer
 
 **Vlasnik**

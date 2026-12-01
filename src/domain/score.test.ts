@@ -34,6 +34,12 @@ function scorer(overrides: Partial<PlannerInput> = {}) {
 }
 
 describe("scorePlan", () => {
+  it("never reports -0 points (a score stored as JSON must equal the original)", () => {
+    const { result } = scorer().score([]);
+    expect(result.lines.filter((l) => Object.is(l.points, -0))).toEqual([]);
+    expect(JSON.parse(JSON.stringify(result))).toEqual(result);
+  });
+
   it("an empty plan misses every goal with the configured penalties", () => {
     const { score } = scorer();
     const { result, line } = score([]);
@@ -123,7 +129,7 @@ describe("scorePlan", () => {
   it("fish: exactly the target, with at least one oily fish when available", () => {
     const { at, score } = scorer();
     const { line } = score([at(0, "lunch", "lunch-4"), at(3, "lunch", "lunch-8")]);
-    expect(line("fish_target")).toMatchObject({ actual: 2, met: true, points: -0 });
+    expect(line("fish_target")).toMatchObject({ actual: 2, met: true, points: 0 });
     expect(line("oily_fish")).toMatchObject({ actual: 2, met: true, points: 0 });
   });
 

@@ -19,4 +19,12 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm format:check
+      - name: Migrations match the schema
+        run: |
+          pnpm db:generate
+          if [ -n "$(git status --porcelain src/db/migrations)" ]; then
+            echo "src/db/schema.ts changed without a migration: run pnpm db:generate and commit it."
+            git status --porcelain src/db/migrations
+            exit 1
+          fi
       - run: pnpm test:coverage
