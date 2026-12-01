@@ -1,0 +1,234 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { DEFAULT_PLANNER_CONFIG } from "@/domain/config";
+import { addDays } from "@/domain/dates";
+import { generatePlan } from "@/domain/planner";
+import { FACTS, SEED, WEEK, allIntroduced, seedInput } from "@/seed/planner-fixture";
+import {
+  addFeedback,
+  excludeIngredient,
+  loadPlannerProfile,
+  logAllergenEvent,
+  setIntroductionPaused,
+} from "./babies";
+import type { Db } from "./client";
+import { generateAndSavePlan, loadPlannerInput } from "./planning";
+import { loadActivePlan, loadPlan, updatePlanItem } from "./plans";
+import { PARENT_A, createFamily, openSeededDb } from "./test-db";
+
+let db: Db;
+let close: () => Promise<void>;
+beforeAll(async () => {
+  ({ db, close } = await openSeededDb());
+}, 60_000);
+afterAll(() => close());
+
+const STATUSES = allIntroduced({ peanut: "avoid" }); // the pilot test profile (`pnpm plan`)
+
+async function generated(babyId: string, seed = 7) {
+  const result = await generateAndSavePlan(db, {
+    babyId,
+    weekStart: WEEK,
+    seed,
+    generatedBy: PARENT_A,
+  });
+  if (!result.ok) throw new Error(`expected a plan, got ${result.error.code}`);
+  return result;
+}
+
+const planned = (
+  items: readonly { day: number; slot: string; recipe: string; locked: boolean }[],
+) => items.map(({ day, slot, recipe, locked }) => ({ day, slot, recipe, locked }));
+
+describe("planner profile from the database", () => {
+  it("maps the baby to the planner input: stage and age on the Monday, statuses, defaults", async () => {
+    const { babyId, householdId } = await createFamily(db, { statuses: STATUSES });
+    expect(await loadPlannerProfile(db, babyId, WEEK)).toEqual({
+      ok: true,
+      householdId,
+      profile: {
+        stage: "12_18",
+        ageMonths: 14,
+        allergenStatus: STATUSES,
+        lastAllergenIntroducedOn: null,
+        allergenIntroductionPaused: false,
+        excludedIngredients: [],
+        feedback: [],
+      },
+    });
+  });
+
+  it("explains a missing baby and an age without a stage; a manual stage wins over age", async () => {
+    expect(await loadPlannerProfile(db, "00000000-0000-4000-8000-000000000000", WEEK)).toEqual({
+      ok: false,
+      error: { code: "BABY_NOT_FOUND", babyId: "00000000-0000-4000-8000-000000000000" },
+    });
+    const young = await createFamily(db, { birthDate: "2026-09-01" });
+    expect(await loadPlannerProfile(db, young.babyId, WEEK)).toMatchObject({
+      ok: false,
+      error: { code: "AGE_OUT_OF_RANGE", ageMonths: 3 },
+    });
+    const manual = await createFamily(db, { birthDate: "2026-09-01", stageOverride: "12_18" });
+    expect(await loadPlannerProfile(db, manual.babyId, WEEK)).toMatchObject({
+      ok: true,
+      profile: { stage: "12_18", ageMonths: 3 },
+    });
+  });
+
+  it("the last introduction is the latest log entry before the week (§7); feedback oldest first", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    await logAllergenEvent(db, { babyId, allergen: "egg", occurredOn: addDays(WEEK, -10) });
+    await logAllergenEvent(db, { babyId, allergen: "fish", occurredOn: addDays(WEEK, -2) });
+    await logAllergenEvent(db, { babyId, allergen: "soy", occurredOn: addDays(WEEK, 1) }); // in the week
+    const recipe = SEED.recipes[0]!.slug;
+    await addFeedback(db, { babyId, recipe, rating: "ok", givenOn: addDays(WEEK, -1) });
+    await addFeedback(db, { babyId, recipe, rating: "loved", givenOn: addDays(WEEK, -30) });
+    const result = await loadPlannerProfile(db, babyId, WEEK);
+    expect(result).toMatchObject({
+      ok: true,
+      profile: {
+        lastAllergenIntroducedOn: addDays(WEEK, -2),
+        feedback: [
+          { recipe, rating: "loved", givenOn: addDays(WEEK, -30) },
+          { recipe, rating: "ok", givenOn: addDays(WEEK, -1) },
+        ],
+      },
+    });
+  });
+
+  it("two ratings on the same day: the one entered last counts (§8)", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const recipe = (await generated(babyId)).items.find((i) => i.slot === "dinner")!.recipe;
+    const givenOn = addDays(WEEK, -1);
+    await addFeedback(db, { babyId, recipe, rating: "loved", givenOn });
+    await addFeedback(db, { babyId, recipe, rating: "refused", givenOn });
+    const profile = await loadPlannerProfile(db, babyId, WEEK);
+    expect(profile.ok && profile.profile.feedback.map((f) => f.rating)).toEqual([
+      "loved",
+      "refused",
+    ]);
+    expect((await generated(babyId)).items.map((i) => i.recipe)).not.toContain(recipe);
+  });
+});
+
+describe("a plan generated from the database (M3 done criterion)", () => {
+  it("is saved and loads back exactly; the config used is stored with it", async () => {
+    const { babyId, householdId } = await createFamily(db, { statuses: STATUSES });
+    const result = await generated(babyId);
+    const stored = await loadPlan(db, result.planId);
+    expect(stored).toMatchObject({
+      householdId,
+      babyId,
+      weekStart: WEEK,
+      stage: "12_18",
+      seed: 7,
+      status: "active",
+      config: DEFAULT_PLANNER_CONFIG,
+      score: result.score,
+    });
+    expect(planned(stored!.items)).toEqual(result.items);
+    expect(stored!.items.every((i) => i.status === "planned" && i.swappedFrom === null)).toBe(true);
+  });
+
+  it("the same seed reproduces the same plan from the stored seed and config", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const stored = (await loadPlan(db, (await generated(babyId, 11)).planId))!;
+    const input = await loadPlannerInput(db, {
+      babyId,
+      weekStart: stored.weekStart,
+      seed: stored.seed,
+      config: stored.config,
+    });
+    if (!input.ok) throw new Error(input.error.code);
+    const again = generatePlan(input.input);
+    if (!again.ok) throw new Error(again.error.code);
+    expect(again.items).toEqual(planned(stored.items));
+    expect(again.score).toEqual(stored.score);
+  });
+
+  it("equals the plan made from the JSON seed for the same profile and seed (nothing lost on the way)", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    for (const seed of [1, 7, 42]) {
+      const fromJson = generatePlan(seedInput({ allergenStatus: STATUSES, seed }));
+      if (!fromJson.ok) throw new Error(fromJson.error.code);
+      expect((await generated(babyId, seed)).items).toEqual(fromJson.items);
+    }
+  });
+
+  it("follows the baby profile in the database: avoided, excluded, refused, paused", async () => {
+    const reference = await generated((await createFamily(db, { statuses: STATUSES })).babyId);
+    const refused = reference.items.find((i) => i.slot === "lunch")!.recipe;
+    // An ingredient from the plan that only a few recipes use (excluding it leaves enough recipes).
+    const uses = (slug: string) =>
+      SEED.recipes.filter((r) => r.ingredients.some((i) => i.ingredient === slug)).length;
+    const excluded = reference.items
+      .flatMap((i) => SEED.recipes.find((r) => r.slug === i.recipe)!.ingredients)
+      .map((i) => i.ingredient)
+      .find((slug) => uses(slug) <= 4)!;
+
+    const { babyId } = await createFamily(db, {
+      statuses: allIntroduced({ peanut: "avoid", egg: "unknown" }),
+    });
+    await excludeIngredient(db, babyId, excluded, "dislike");
+    await addFeedback(db, {
+      babyId,
+      recipe: refused,
+      rating: "refused",
+      givenOn: addDays(WEEK, -1),
+    });
+    await setIntroductionPaused(db, babyId, true);
+
+    const plan = await generated(babyId);
+    const recipes = plan.items.map((i) => SEED.recipes.find((r) => r.slug === i.recipe)!);
+    expect(recipes.filter((r) => FACTS.get(r.slug)!.allergens.includes("peanut"))).toEqual([]);
+    expect(recipes.filter((r) => FACTS.get(r.slug)!.allergens.includes("egg"))).toEqual([]);
+    expect(recipes.filter((r) => r.ingredients.some((i) => i.ingredient === excluded))).toEqual([]);
+    expect(recipes.map((r) => r.slug)).not.toContain(refused);
+  });
+});
+
+describe("changing and regenerating a saved plan", () => {
+  it("records a swap, a lock and a cooked meal on one slot", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const { planId, items } = await generated(babyId);
+    const before = items.find((i) => i.day === 2 && i.slot === "dinner")!.recipe;
+    const other = items.find((i) => i.slot === "dinner" && i.recipe !== before)!.recipe;
+    await updatePlanItem(db, planId, 2, "dinner", { recipe: other, locked: true }, PARENT_A);
+    await updatePlanItem(db, planId, 2, "dinner", { status: "cooked", note: "Pojela sve" });
+    const item = (await loadPlan(db, planId))!.items.find(
+      (i) => i.day === 2 && i.slot === "dinner",
+    );
+    expect(item).toMatchObject({
+      recipe: other,
+      swappedFrom: before,
+      locked: true,
+      status: "cooked",
+      note: "Pojela sve",
+    });
+  });
+
+  it("regenerating a week archives the old plan and keeps its locked slots", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const first = await generated(babyId, 7);
+    const locked = first.items.find((i) => i.day === 4 && i.slot === "lunch")!;
+    await updatePlanItem(db, first.planId, 4, "lunch", { locked: true });
+
+    const second = await generated(babyId, 8);
+    expect((await loadPlan(db, first.planId))!.status).toBe("archived");
+    const active = (await loadActivePlan(db, babyId, WEEK))!;
+    expect(active.id).toBe(second.planId);
+    expect(active.items.find((i) => i.day === 4 && i.slot === "lunch")).toMatchObject({
+      recipe: locked.recipe,
+      locked: true,
+    });
+    expect(active.items.filter((i) => i.locked)).toHaveLength(1);
+  });
+
+  it("returns the planner's explanation instead of saving when the rules leave a slot empty", async () => {
+    const { babyId } = await createFamily(db, {
+      statuses: allIntroduced({ milk: "avoid", gluten: "avoid", egg: "avoid" }),
+    });
+    const result = await generateAndSavePlan(db, { babyId, weekStart: WEEK, seed: 1 });
+    expect(result).toMatchObject({ ok: false, error: { code: "NOT_ENOUGH_RECIPES" } });
+    expect(await loadActivePlan(db, babyId, WEEK)).toBeNull();
+  });
+});
