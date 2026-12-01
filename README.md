@@ -28,6 +28,12 @@ pnpm dev            # http://localhost:3000
 | `pnpm format` | formatiranje koda (Prettier) |
 | `pnpm seed:check` | proveri sastojke i recepte i odštampaj pregled |
 | `pnpm seed:check <slug>` | detalj jednog recepta sa izračunatim alergenima i oznakama |
+| `pnpm plan` | nedeljni plan za probni profil (14 meseci, izbegava kikiriki) |
+| `pnpm plan --seed=7 --list` | drugi plan + lista za kupovinu |
+| `pnpm plan --swap=2-lunch` | zameni sredin ručak (dani 0–6, obroci: breakfast, snack_am, lunch, snack_pm, dinner) |
+| `pnpm plan --unknown=egg,fish` | jaja i riba još nisu uvedeni (planer ih uvodi po pravilima) |
+| `pnpm plan --explain` | ocena plana po pravilima |
+| `pnpm test:quick` | testovi sa 20 seed-ova umesto 200 (brže) |
 
 ## Struktura
 

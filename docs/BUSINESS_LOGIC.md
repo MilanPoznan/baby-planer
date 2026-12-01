@@ -63,6 +63,9 @@ Recept R sme u slot S samo ako SVE važi:
 11. **Uvođenje alergena (§7):** recept sa alergenom čiji je status `unknown` sme samo u dozvoljene slotove
     i ne krši pravila razmaka.
 12. **Zaključani slotovi** (`locked = true`) se ne diraju; njihovi recepti se računaju kao već iskorišćeni.
+    Izuzetak (bezbednost): ako zaključani recept u međuvremenu krši bezbednosno pravilo (alergen sa
+    statusom `avoid`/`reaction`, isključena ili zabranjena namirnica, uzrast, nov alergen na večeri), planer
+    ga zamenjuje i vraća upozorenje `LOCKED_UNSAFE_REPLACED`.
 
 Ako za neki slot nema nijednog kandidata: planer pokušava (a) novi nasumični pokušaj, (b) bira drugi
 redosled popunjavanja slotova. Ako i dalje nema — vraća grešku `NOT_ENOUGH_RECIPES` sa listom slotova i
@@ -75,8 +78,15 @@ koje pravilo ih je isključilo. **Nikad ne sme da prekrši hard constraint da bi
 3. Do `N = 400` pokušaja (config): sa `mulberry32(seed * 100003 + attempt)`:
    - redosled popunjavanja: najpre `lunch`, `dinner` (najviše ograničenja), zatim `breakfast`, zatim užine
    - za svaki slot: filtriraj kandidate hard constraint-ima → odaberi **ponderisano nasumično** po težini (§8)
+   - parni pokušaji popunjavaju po obroku (svi ručkovi, pa sve večere…), neparni dan po dan — tako dva
+     redosleda iz §3 (b) pokrivaju različite slepe ulice
 4. Svaki kompletan plan ocenjuje se `scorePlan` (§5). Bira se plan sa najboljom ocenom;
    ravnopravni → onaj sa nižim brojem pokušaja (determinizam).
+   **4b. Lokalno poboljšanje** (dodato u M2): `improveTopPlans` (5) najboljih planova se poboljšava tako
+   što se za svaki nezaključani slot proba zamena koja podiže ocenu, bez kršenja ijednog hard pravila,
+   dok ima poboljšanja (najviše `improvementPasses` = 5 prolaza). Pobeđuje najbolji poboljšani plan.
+   Razlog: sam izbor najboljeg od 400 nasumičnih planova često ostavi dan bez gvožđa; sa poboljšanjem je
+   cilj ispunjen za svih 200 testiranih seed-ova podrazumevanog profila. Deterministično.
 5. Vraća se `{ plan, score, breakdown, warnings }`; `breakdown` objašnjava ocenu (za debug i UI "zašto").
 6. **Zamena jednog slota** (`swapSlot`): isti hard constraint-i, uzimajući u obzir susedne dane
    (prethodni i sledeći dan), ne vraća isti recept, i bira kandidata koji najmanje kvari ocenu plana
@@ -177,6 +187,10 @@ Težina kandidata pri nasumičnom izboru:
   sa tim sastojkom dobijaju × 0.6 (ne isključuju se — dete treba da vidi hranu više puta pre nego što se odustane;
   UI poruka: "često je potrebno 8–15 izlaganja" ⚠ proveriti formulaciju)
 - Opcija domaćinstva `allowLovedTwicePerWeek`: omiljeni recept sme 2× nedeljno.
+- "Najnovija ocena" = ocena sa najkasnijim datumom do kraja planirane nedelje; prozor od 60 dana i
+  hlađenje od 14 dana se računaju prema datumu svakog slota.
+- **Ocene ulaze i u ocenu plana** (dodato u M2): svaki obrok donosi `preference × ln(težina)` poena
+  (podrazumevano 2). Bez toga bi lokalno poboljšanje (§4b) moglo da izbaci omiljeno ili vrati nevoljeno jelo.
 
 ## 9. Zaključavanje, zamena, status obroka
 
