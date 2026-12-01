@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # original handoff package (contents are already unpacked in the repo)
 *.zip
+
+# local database (PGlite)
+.pglite/
