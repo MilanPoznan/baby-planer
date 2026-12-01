@@ -7,6 +7,8 @@ import type {
   StageKey,
   Unit,
 } from "@/domain/enums";
+import type { Rule } from "@/domain/rules";
+import type { ScoreRule } from "@/domain/score";
 
 /**
  * All user-facing UI strings live here (Serbian, Latin script).
@@ -84,6 +86,63 @@ export const sr = {
       egg: "Jaja",
       other: "Ostalo",
     } satisfies Record<IngredientCategory, string>,
+    toTaste: "po ukusu",
+    days: ["Ponedeljak", "Utorak", "Sreda", "Četvrtak", "Petak", "Subota", "Nedelja"],
+  },
+  planner: {
+    /** Why a recipe cannot go into a slot (hard rules). */
+    rules: {
+      stage: "nije za ovaj uzrast",
+      allergen: "sadrži alergen koji se izbegava",
+      excluded_ingredient: "sadrži isključenu namirnicu",
+      age: "sadrži namirnicu koja nije za ovaj uzrast",
+      blocked: "sadrži zabranjenu namirnicu",
+      new_allergen_paused: "uvođenje novih alergena je pauzirano",
+      new_allergen_multiple: "uvodi više novih alergena odjednom",
+      meal_type: "nije za ovaj obrok",
+      new_allergen_slot: "nov alergen ne ide na večeru ni popodnevnu užinu",
+      prep_time: "predugo se sprema za radni dan",
+      refused_cooldown: "beba ga je nedavno odbila (pauza 14 dana)",
+      same_day: "već je u planu tog dana",
+      repeat: "već je u planu ove nedelje",
+      weekly_limit: "nedeljni limit namirnice je potrošen",
+      same_main_consecutive: "ista glavna namirnica kao dan pre ili posle",
+      lunch_dinner_same_main: "ista glavna namirnica kao drugi glavni obrok tog dana",
+      new_allergen_gap: "prerano posle drugog novog alergena",
+    } satisfies Record<Rule, string>,
+    /** Weekly goals and bonuses (soft rules). */
+    goals: {
+      main_variety: "Vrsta glavnih namirnica u ručku i večeri",
+      main_overuse: "Višak iste glavne namirnice (preko 6×)",
+      vegetable_each_meal: "Ručkova i večera sa povrćem",
+      distinct_vegetables: "Različitih vrsta povrća",
+      distinct_fruits: "Različitih vrsta voća",
+      ingredient_overuse: "Višak istog sastojka (preko 8 obroka)",
+      rice_limit: "Obroka sa pirinčem",
+      finger_food_daily: "Dana sa hranom koju jede rukom",
+      iron_weekly: "Glavnih obroka bogatih gvožđem",
+      iron_daily: "Dana sa bar jednim obrokom bogatim gvožđem",
+      red_meat_or_legume: "Ručkova/večera sa crvenim mesom ili mahunarkama",
+      iron_vitamin_c: "Gvožđe uz vitamin C u istom obroku",
+      fish_target: "Ribljih obroka",
+      oily_fish: "Obroka sa masnom ribom",
+      calcium_daily: "Obroka bogatih kalcijumom (2 dnevno)",
+      quick_weekday: "Radnih dana sa brzim ili zamrznutim obrokom",
+      prep_total: "Ukupno minuta pripreme",
+      tolerance: "Uvedenih alergena koji se ponavljaju bar 2×",
+      preference: "Jela prema ocenama (voli / ne voli)",
+    } satisfies Record<ScoreRule, string>,
+    errors: {
+      INVALID_WEEK_START: "Plan mora da počne ponedeljkom.",
+      STAGE_NOT_SUPPORTED: "Plan za ovaj uzrast još ne postoji.",
+      NOT_ENOUGH_RECIPES:
+        "Nema dovoljno recepata koji poštuju sva pravila. Planer ne popušta pravila da bi popunio prazno mesto.",
+      NO_ALTERNATIVE: "Nema zamene koja poštuje sva pravila.",
+    },
+    warnings: {
+      LOCKED_UNSAFE_REPLACED:
+        "Zaključani obrok je zamenjen jer više ne poštuje bezbednosna pravila",
+    },
   },
 } as const;
 

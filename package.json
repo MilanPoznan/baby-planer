@@ -14,7 +14,9 @@
     "test:coverage": "vitest run --coverage",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "seed:check": "tsx scripts/seed-check.ts"
+    "seed:check": "tsx scripts/seed-check.ts",
+    "plan": "tsx scripts/plan.ts",
+    "test:quick": "PROPERTY_SEEDS=20 vitest run"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

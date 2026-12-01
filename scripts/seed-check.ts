@@ -8,6 +8,7 @@ import { ALLERGENS, MEAL_TYPES, type MealType } from "@/domain/enums";
 import type { Recipe } from "@/domain/schemas";
 import { formatIssue, validateCatalog, validateRecipes } from "@/domain/validate";
 import { messages } from "@/i18n";
+import { formatAmount } from "@/i18n/format";
 import { loadSeed } from "@/seed/load";
 
 const L = messages.labels;
@@ -16,7 +17,6 @@ const catalog = buildCatalog(ingredients);
 const facts = new Map(recipes.map((r) => [r.slug, deriveRecipeFacts(r, catalog)]));
 const factsOf = (r: Recipe) => facts.get(r.slug) as RecipeFacts;
 
-const num = (n: number) => String(n).replace(".", ",");
 const list = (items: string[]) => (items.length ? items.join(", ") : "—");
 const pad = (s: string | number, width: number) => String(s).padStart(width);
 
@@ -38,8 +38,7 @@ function printRecipe(slug: string) {
   console.log(`\n${recipe.name}  [${meta.join(" · ")}]\n\nSastojci:`);
   for (const item of recipe.ingredients) {
     const ingredient = catalog.get(item.ingredient);
-    const amount =
-      item.unit === "pinch" ? L.units.pinch : `${num(item.amount)} ${L.units[item.unit]}`;
+    const amount = item.unit === "pinch" ? L.units.pinch : formatAmount(item.amount, item.unit);
     console.log(
       `  - ${ingredient?.nameSr ?? item.ingredient}: ${amount}${item.note ? ` (${item.note})` : ""}`,
     );
