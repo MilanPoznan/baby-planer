@@ -92,7 +92,10 @@ koje pravilo ih je isključilo. **Nikad ne sme da prekrši hard constraint da bi
    (prethodni i sledeći dan), ne vraća isti recept, i bira kandidata koji najmanje kvari ocenu plana
    (ako postoji alternativa koja ne kvari soft ciljeve, ona ima prednost); vraća `reason` ("zamenjeno jer…").
 7. **Ponovno generisanje**: samo nezaključani slotovi; zaključani ostaju.
-8. Plan se čuva (`plan`, `plan_item`) zajedno sa `seed`; isti ulaz reprodukuje isti plan.
+8. Plan se čuva (`plan`, `plan_item`) zajedno sa `seed` i korišćenom konfiguracijom (`config_snapshot`);
+   isti ulaz reprodukuje isti plan. Ulaz je **skup** recepata: planer ih sam poređa po slug-u (dodato u M3),
+   pa redosled kojim ih baza vrati ne menja plan. Ponovno generisanje nedelje arhivira prethodni plan
+   (ne briše ga) i zadržava njegove zaključane slotove.
 
 ## 5. Soft pravila (score)
 
@@ -165,7 +168,8 @@ Status po detetu i alergenu (`baby_allergen_status`): `unknown | introduced_ok |
     prati preko dana), nikad na `dinner`/`snack_pm`; status se menja tek kad roditelj potvrdi (`introduced_ok`);
   - prva pojavljivanja dva različita nova alergena moraju biti razmaknuta bar `newAllergenGapDays`
     (default 3) dana (npr. jaje u ponedeljak ⇒ sledeći nov alergen najranije u četvrtak); isti razmak važi
-    i prema poslednjem uvođenju iz dnevnika (`baby_allergen_event`) pre početka plana;
+    i prema poslednjem uvođenju iz dnevnika (`baby_allergen_event`) pre početka plana (= najkasniji datum
+    bilo kog unosa u dnevniku pre ponedeljka te nedelje; unosi unutar planirane nedelje se ne računaju);
   - ne uvoditi novi alergen kad je dete bolesno ili na putu: roditelj može da pauzira uvođenje
     (`baby.allergen_introduction_paused`) ⇒ planer ne koristi recepte sa `unknown` alergenima.
 - **Održavanje tolerancije:** alergen sa `introduced_ok` treba da se pojavi bar 2× nedeljno (soft bonus)
@@ -187,7 +191,8 @@ Težina kandidata pri nasumičnom izboru:
   sa tim sastojkom dobijaju × 0.6 (ne isključuju se — dete treba da vidi hranu više puta pre nego što se odustane;
   UI poruka: "često je potrebno 8–15 izlaganja" ⚠ proveriti formulaciju)
 - Opcija domaćinstva `allowLovedTwicePerWeek`: omiljeni recept sme 2× nedeljno.
-- "Najnovija ocena" = ocena sa najkasnijim datumom do kraja planirane nedelje; prozor od 60 dana i
+- "Najnovija ocena" = ocena sa najkasnijim datumom do kraja planirane nedelje (dve ocene istog dana ⇒ važi
+  poslednja uneta); prozor od 60 dana i
   hlađenje od 14 dana se računaju prema datumu svakog slota.
 - **Ocene ulaze i u ocenu plana** (dodato u M2): svaki obrok donosi `preference × ln(težina)` poena
   (podrazumevano 2). Bez toga bi lokalno poboljšanje (§4b) moglo da izbaci omiljeno ili vrati nevoljeno jelo.
@@ -271,7 +276,8 @@ Validacija (Zod + domain):
 - **Zaključavanje/zamena:** zaključani slot ostaje; zamena ne krši constraint-e i ne vraća isti recept.
 - **Feedback:** `refused` ⇒ recept se ne pojavljuje 14 dana; `loved` povećava učestalost (statistički test na 500 seed-ova).
 - **Lista za kupovinu:** agregacija po sastojku, pretvaranje jedinica, regeneracija čuva `checked` i `manual`.
-- **Determinizam:** isti ulaz + seed ⇒ identičan plan.
+- **Determinizam:** isti ulaz + seed ⇒ identičan plan, i kad recepti stignu drugim redom; plan snimljen u
+  bazu i ponovo generisan iz baze sa istim seed-om je identičan (M3).
 - **Greške:** nedovoljno recepata ⇒ `NOT_ENOUGH_RECIPES` sa objašnjenjem, ne tihi pad pravila.
 
 ## 15. Šta je (namerno) van planera u v1

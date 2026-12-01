@@ -34,12 +34,17 @@ pnpm dev            # http://localhost:3000
 | `pnpm plan --unknown=egg,fish` | jaja i riba još nisu uvedeni (planer ih uvodi po pravilima) |
 | `pnpm plan --explain` | ocena plana po pravilima |
 | `pnpm test:quick` | testovi sa 20 seed-ova umesto 200 (brže) |
+| `pnpm db:migrate` | napravi/ažuriraj lokalnu bazu (`.pglite/dev`; obriši folder `.pglite` za početak od nule) |
+| `pnpm db:seed` | upiši sastojke i recepte iz `data/seed` u bazu (ponovno pokretanje menja samo izmenjeno) |
+| `pnpm db:demo` | probna porodica u bazi + plan iz baze, snimljen, i provera da isti seed daje isti plan |
+| `pnpm db:demo --seed=12` | novi plan za istu nedelju (stari se arhivira) |
+| `pnpm db:generate` | nova migracija posle izmene `src/db/schema.ts` (za programere) |
 
 ## Struktura
 
 ```
 src/domain/   poslovna logika: čist, deterministički TypeScript (bez Next/Supabase/Date.now/Math.random)
-src/db/       Drizzle šema, migracije, repository (od M3)
+src/db/       Drizzle šema, migracije, repository (baza ↔ domen), testovi na PGlite-u
 src/app/      Next.js UI i server actions (bez poslovnih pravila)
 src/i18n/     svi UI tekstovi (srpski, latinica)
 data/seed/    sistemski sastojci i recepti (JSON, od M1)

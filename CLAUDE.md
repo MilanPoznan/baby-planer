@@ -70,8 +70,13 @@ pnpm format         # Prettier
 pnpm seed:check     # proveri data/seed i odštampaj pregled; `pnpm seed:check <slug>` = detalj recepta
 pnpm plan           # nedeljni plan u terminalu (opcije: vidi zaglavlje scripts/plan.ts)
 pnpm test:quick     # testovi sa 20 umesto 200 seed-ova (brzo, lokalno)
+pnpm db:generate    # nova migracija iz src/db/schema.ts (posle svake izmene šeme; CI proverava)
+pnpm db:migrate     # primeni migracije na lokalnu bazu (PGlite u .pglite/dev; `rm -rf .pglite` = reset)
+pnpm db:seed        # idempotentan upis data/seed u lokalnu bazu
+pnpm db:demo        # probna porodica + plan iz baze, snimljen; provera da isti seed daje isti plan
 ```
-Od M3 (kad uđe Drizzle): `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:seed` (idempotentan seed iz data/seed).
+DB testovi (`src/db/*.test.ts`) rade na PGlite-u u memoriji — ne treba server ni nalog.
+U transakciji uvek koristiti `tx`, nikad spoljni `db` (PGlite ima jednu konekciju ⇒ zaglavi se).
 
 Odluke donete usput (sa datumom i razlogom) beleže se u `docs/DECISIONS.md`.
 
