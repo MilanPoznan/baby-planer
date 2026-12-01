@@ -39,6 +39,8 @@ export const ingredientSchema = z.strictObject({
   vitaminC: z.boolean().default(false),
   calciumRich: z.boolean().default(false),
   omega3: z.boolean().default(false),
+  /** Rice or rice product: counts toward the weekly rice limit (§5.1, needs review). */
+  riceProduct: z.boolean().default(false),
   limitPerWeek: z.int().positive().nullable().default(null),
   /** Unit the shopping list sums in. `pinch` is never a default unit. */
   defaultUnit: z.enum(UNITS).exclude(["pinch"]),

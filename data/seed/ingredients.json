@@ -452,6 +452,7 @@
     "nameSr": "Pirinač",
     "category": "grain",
     "allergens": [],
+    "riceProduct": true,
     "defaultUnit": "g"
   },
   {
@@ -486,6 +487,7 @@
     "category": "grain",
     "allergens": [],
     "mayContain": ["gluten"],
+    "riceProduct": true,
     "defaultUnit": "pcs",
     "note": "Proveriti deklaraciju."
   },

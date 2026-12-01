@@ -22,6 +22,7 @@ describe("ingredientSchema", () => {
       vitaminC: false,
       calciumRich: false,
       omega3: false,
+      riceProduct: false,
       limitPerWeek: null,
       unitFactors: {},
       status: "verified",
