@@ -3,6 +3,32 @@
 Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 "Vlasnik" = vlasnik proizvoda; "dev" = sitnica koju je odlučio razvoj (može se promeniti na zahtev).
 
+## 2026-12-01 — M2: planer
+
+**Vlasnik**
+- Beba nema alergija i jede sve; za test je kikiriki označen kao alergen (`pnpm plan` ga podrazumevano izbegava).
+
+**Dev (sitnice; menjaju se na zahtev)**
+- Lokalno poboljšanje 5 najboljih planova (BUSINESS_LOGIC §4b): bez njega ~10% planova ima dan bez
+  gvožđa; sa njim 0 od 200. Plan traje ~120 ms.
+- Ocene obroka ulaze i u ocenu plana (`preference × ln(težina)`, §8), da poboljšanje ne poništi "voli/ne voli".
+- Zaključani obrok koji postane nebezbedan (npr. alergen sada `avoid`) se zamenjuje uz upozorenje (§3.12).
+- Ciljevi i težine (§5) su u `src/domain/config.ts`; brojevi su početni i podesivi. ⚠
+- "Riba" = glavni obrok sa `main = fish`; "crveno meso" = meso sa `strong` izvorom gvožđa.
+- Dnevni cilj za gvožđe računa i užine; nedeljni (≥ 7) samo doručak/ručak/večeru.
+- Prikaz liste: komadi/kašike ↑ 0,5, kriške ↑ 1, grami ↑ 5, ml ↑ 10; prstohvat = "po ukusu".
+- Testovi: 3 property fajla × 200 seed-ova (podrazumevani profil, test-beba, uvođenje alergena) +
+  scenariji. `pnpm test:quick` koristi 20 seed-ova za brz lokalni rad; CI pokreće punih 200.
+- Katalog: dodato `riceProduct` (pirinač, pirinčani krekeri) za pravilo "najviše 4 obroka sa pirinčem".
+
+**Nalazi za doradu recepata**
+- **Alergija na mleko ⇒ nema plana**: samo 6 od 20 doručaka je bez mleka, a nedelji treba 7 različitih.
+  Planer to ispravno odbija i objašnjava (test to beleži). Treba bar 3–4 nova doručka bez mleka.
+- Ručkovi/večere bez povrća (riblji štapići, kesadilja, tost sa ćuretinom) često ruše cilj "povrće u
+  svakom ručku i večeri" (~35% planova).
+- Kad je riba neuvedena, cilj "2 ribe" se često ne ispuni (riba tada sme samo pre podne, a ribljih
+  ručkova je malo).
+
 ## 2026-11-29 — M1: domen + podaci
 
 **Vlasnik**

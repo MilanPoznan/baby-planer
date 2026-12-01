@@ -23,6 +23,7 @@ Svaka tabela koja pripada domaćinstvu ima `household_id` i RLS politiku.
 | vitamin_c | bool | bonus uz gvožđe |
 | calcium_rich | bool | |
 | omega3 | bool | masna riba |
+| rice_product | bool default false | pirinač i proizvodi od pirinča (limit §5.1) |
 | limit_per_week | int null | tuna = 1 |
 | default_unit | enum | g, ml, pcs, tbsp, tsp, slice (nikad pinch) |
 | unit_factors | jsonb default '{}' | `{ "pcs": 150 }` = 1 kom je 150 × default_unit; kašika/kašičica ↔ ml su univerzalne |

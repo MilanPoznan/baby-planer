@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { daysInMonth, fullMonthsBetween, parseLocalDate } from "./dates";
+import {
+  addDays,
+  dayOfWeek,
+  daysBetween,
+  daysInMonth,
+  fullMonthsBetween,
+  parseLocalDate,
+} from "./dates";
 
 describe("parseLocalDate", () => {
   it("parses a valid ISO date", () => {
@@ -58,5 +65,25 @@ describe("fullMonthsBetween", () => {
   it("crosses year boundaries", () => {
     expect(fullMonthsBetween("2025-12-20", "2026-12-20")).toBe(12);
     expect(fullMonthsBetween("2025-12-20", "2026-12-19")).toBe(11);
+  });
+});
+
+describe("daysBetween / addDays / dayOfWeek", () => {
+  it("counts calendar days, negative backwards", () => {
+    expect(daysBetween("2026-12-07", "2026-12-21")).toBe(14);
+    expect(daysBetween("2026-12-21", "2026-12-07")).toBe(-14);
+    expect(daysBetween("2024-02-28", "2024-03-01")).toBe(2);
+  });
+
+  it("adds days across month and year boundaries", () => {
+    expect(addDays("2026-12-30", 3)).toBe("2027-01-02");
+    expect(addDays("2026-12-07", -1)).toBe("2026-12-06");
+    expect(addDays("2024-02-28", 1)).toBe("2024-02-29");
+  });
+
+  it("numbers weekdays from Monday = 0 to Sunday = 6", () => {
+    expect(dayOfWeek("2026-12-07")).toBe(0); // Monday
+    expect(dayOfWeek("2026-12-09")).toBe(2); // Wednesday
+    expect(dayOfWeek("2026-12-13")).toBe(6); // Sunday
   });
 });

@@ -87,3 +87,19 @@ export type RecipeTag = (typeof RECIPE_TAGS)[number];
 
 export const INGREDIENT_STATUSES = ["verified", "unverified"] as const;
 export type IngredientStatus = (typeof INGREDIENT_STATUSES)[number];
+
+/** Per-baby allergen status (BUSINESS_LOGIC §7). A missing status means `unknown`. */
+export const ALLERGEN_STATUSES = ["unknown", "introduced_ok", "reaction", "avoid"] as const;
+export type AllergenStatus = (typeof ALLERGEN_STATUSES)[number];
+
+/** Meal feedback (BUSINESS_LOGIC §8). */
+export const RATINGS = ["loved", "ok", "disliked", "refused"] as const;
+export type Rating = (typeof RATINGS)[number];
+
+/** Status of a planned slot (BUSINESS_LOGIC §9). */
+export const ITEM_STATUSES = ["planned", "cooked", "skipped"] as const;
+export type ItemStatus = (typeof ITEM_STATUSES)[number];
+
+/** Days of a plan week: 0 = Monday … 6 = Sunday. Monday–Friday (0–4) are weekdays. */
+export const DAYS = [0, 1, 2, 3, 4, 5, 6] as const;
+export const WEEKDAY_COUNT = 5;

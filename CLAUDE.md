@@ -68,6 +68,8 @@ pnpm typecheck      # next typegen + tsc
 pnpm lint           # ESLint (uključuje pravilo "čist domain")
 pnpm format         # Prettier
 pnpm seed:check     # proveri data/seed i odštampaj pregled; `pnpm seed:check <slug>` = detalj recepta
+pnpm plan           # nedeljni plan u terminalu (opcije: vidi zaglavlje scripts/plan.ts)
+pnpm test:quick     # testovi sa 20 umesto 200 seed-ova (brzo, lokalno)
 ```
 Od M3 (kad uđe Drizzle): `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:seed` (idempotentan seed iz data/seed).
 

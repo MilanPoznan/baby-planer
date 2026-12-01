@@ -43,3 +43,28 @@ export function fullMonthsBetween(from: LocalDate, to: LocalDate): number {
   if (b.day < anniversaryDay) months -= 1;
   return months;
 }
+
+const MS_PER_DAY = 86_400_000;
+
+function toEpochDay(value: LocalDate): number {
+  const { year, month, day } = parseLocalDate(value);
+  return Date.UTC(year, month - 1, day) / MS_PER_DAY;
+}
+
+function fromEpochDay(epochDay: number): LocalDate {
+  return new Date(epochDay * MS_PER_DAY).toISOString().slice(0, 10);
+}
+
+/** Calendar days from `from` to `to` (negative when `to` is earlier). */
+export function daysBetween(from: LocalDate, to: LocalDate): number {
+  return toEpochDay(to) - toEpochDay(from);
+}
+
+export function addDays(value: LocalDate, days: number): LocalDate {
+  return fromEpochDay(toEpochDay(value) + days);
+}
+
+/** 0 = Monday … 6 = Sunday (weeks start on Monday, BUSINESS_LOGIC §12). */
+export function dayOfWeek(value: LocalDate): number {
+  return (new Date(toEpochDay(value) * MS_PER_DAY).getUTCDay() + 6) % 7;
+}
