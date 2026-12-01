@@ -17,7 +17,10 @@
     "seed:check": "tsx scripts/seed-check.ts",
     "plan": "tsx scripts/plan.ts",
     "test:quick": "PROPERTY_SEEDS=20 vitest run",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:seed": "tsx scripts/db-seed.ts",
+    "db:demo": "tsx scripts/db-demo.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
