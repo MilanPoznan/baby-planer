@@ -1,5 +1,5 @@
 import { eq, getTableColumns, sql } from "drizzle-orm";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { DEFAULT_PLANNER_CONFIG } from "@/domain/config";
 import { ALLERGENS } from "@/domain/enums";
 import { CATALOG, FACTS, SEED, WEEK, allIntroduced } from "@/seed/planner-fixture";
@@ -9,6 +9,9 @@ import { generateAndSavePlan } from "./planning";
 import * as t from "./schema";
 import { addManualShoppingItem, syncShoppingList } from "./shopping";
 import { createFamily, dbError, openSeededDb } from "./test-db";
+
+// A plan takes ~0.1 s locally, but several seconds on CI next to the 200-seed property tests.
+vi.setConfig({ testTimeout: 60_000 });
 
 let db: Db;
 let close: () => Promise<void>;

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { DEFAULT_PLANNER_CONFIG } from "@/domain/config";
 import { addDays } from "@/domain/dates";
 import { generatePlan } from "@/domain/planner";
@@ -14,6 +14,9 @@ import type { Db } from "./client";
 import { generateAndSavePlan, loadPlannerInput } from "./planning";
 import { loadActivePlan, loadPlan, updatePlanItem } from "./plans";
 import { PARENT_A, createFamily, openSeededDb } from "./test-db";
+
+// A plan takes ~0.1 s locally, but several seconds on CI next to the 200-seed property tests.
+vi.setConfig({ testTimeout: 60_000 });
 
 let db: Db;
 let close: () => Promise<void>;

@@ -1,5 +1,5 @@
 import { eq, isNull } from "drizzle-orm";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadSeed, type Seed } from "@/seed/load";
 import { createHousehold } from "./babies";
 import { loadIngredients, loadPlannableRecipes, loadSystemRecipes } from "./catalog";
@@ -7,6 +7,9 @@ import type { Db } from "./client";
 import { openPglite } from "./pglite";
 import * as t from "./schema";
 import { normalizeSeedRecipe, seedDatabase } from "./seed";
+
+// A plan takes ~0.1 s locally, but several seconds on CI next to the 200-seed property tests.
+vi.setConfig({ testTimeout: 60_000 });
 
 let db: Db;
 let close: () => Promise<void>;
