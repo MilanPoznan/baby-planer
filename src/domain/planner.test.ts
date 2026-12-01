@@ -48,6 +48,11 @@ describe("generatePlan", () => {
     expect(plan({ seed: 2 }).items).not.toEqual(plan().items);
   });
 
+  it("depends on the set of recipes, not on their order (e.g. rows from a database)", () => {
+    const reversed = [...plannerInput().recipes].reverse();
+    expect(plan({ recipes: reversed })).toEqual(plan());
+  });
+
   it("local improvement never lowers the score", () => {
     const noImprovement = plan({ config: { ...LIGHT_CONFIG, improvementPasses: 0 } });
     expect(plan().score.total).toBeGreaterThanOrEqual(noImprovement.score.total);
