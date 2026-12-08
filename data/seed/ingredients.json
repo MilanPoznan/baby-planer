@@ -398,6 +398,16 @@
     "defaultUnit": "g"
   },
   {
+    "slug": "kinoa",
+    "nameSr": "Kinoa",
+    "aliases": ["quinoa"],
+    "category": "grain",
+    "allergens": [],
+    "mayContain": ["gluten"],
+    "defaultUnit": "g",
+    "note": "Pre kuvanja dobro isprati hladnom vodom (gorka prevlaka). Kuvati dok ne omekša."
+  },
+  {
     "slug": "griz",
     "nameSr": "Griz",
     "category": "grain",

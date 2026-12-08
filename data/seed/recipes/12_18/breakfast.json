@@ -397,5 +397,27 @@
       "Umuti jaje sa mlekom, provuci hleb.",
       "Ispeci, služi sa tankim kriškama kuvane jabuke."
     ]
+  },
+  {
+    "slug": "kasa-od-kinoe-sa-jabukom-i-cimetom",
+    "name": "Kaša od kinoe sa jabukom i cimetom",
+    "mealTypes": ["breakfast"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 20,
+    "baseServings": 2,
+    "main": "grain",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "kinoa", "amount": 40, "unit": "g" },
+      { "ingredient": "jabuka", "amount": 1, "unit": "pcs" },
+      { "ingredient": "cimet", "amount": 1, "unit": "pinch" }
+    ],
+    "steps": [
+      "Kinou dobro isperi hladnom vodom u cediljci.",
+      "Kuvaj je u 200 ml vode sa izrendanom jabukom 15 min, dok ne omekša.",
+      "Izgnječi viljuškom do željene gustine i pospi cimetom."
+    ]
   }
 ]

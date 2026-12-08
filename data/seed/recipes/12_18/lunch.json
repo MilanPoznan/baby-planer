@@ -431,5 +431,29 @@
       { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" }
     ],
     "steps": ["Iseci tofu na kocke, kratko ispeci.", "Skuvaj povrće i pirinač, pomešaj."]
+  },
+  {
+    "slug": "kinoa-sa-piletinom-i-povrcem",
+    "name": "Kinoa sa piletinom i povrćem",
+    "mealTypes": ["lunch"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 35,
+    "baseServings": 3,
+    "main": "meat",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "pileci-batak", "amount": 120, "unit": "g" },
+      { "ingredient": "kinoa", "amount": 50, "unit": "g" },
+      { "ingredient": "tikvica", "amount": 80, "unit": "g" },
+      { "ingredient": "paprika", "amount": 0.5, "unit": "pcs" },
+      { "ingredient": "ulje", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": [
+      "Skuvaj batak, skini kosti i sitno iseckaj meso.",
+      "Isperi kinou i kuvaj je 15 min sa sitno seckanom tikvicom i paprikom.",
+      "Pomešaj sa piletinom i uljem."
+    ]
   }
 ]

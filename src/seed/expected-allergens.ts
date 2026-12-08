@@ -99,4 +99,8 @@ export const EXPECTED_ALLERGENS: Readonly<Record<string, readonly Allergen[]>> =
   "pire-od-jabuke-i-kruske": [],
   "ovsene-pahuljice-preko-noci-sa-kruskom": ["milk", "gluten"],
   "zgnjeceni-grasak-na-tostu": ["gluten"],
+  "kasa-od-kinoe-sa-jabukom-i-cimetom": [],
+  "kinoa-sa-piletinom-i-povrcem": [],
+  "kinoa-sa-mlevenom-junetinom-i-paradajzom": [],
+  "pljeskavice-od-kinoe-i-tikvice": ["egg", "milk"],
 };
