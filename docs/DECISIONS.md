@@ -3,6 +3,22 @@
 Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 "Vlasnik" = vlasnik proizvoda; "dev" = sitnica koju je odlučio razvoj (može se promeniti na zahtev).
 
+## 2026-12-08 — Kinoa (sadržaj)
+
+**Vlasnik**
+- "Dodaj kinou." Kinoa ne smeta bebi; nije je bilo jer je nijedan recept nije koristio.
+
+**Dev (sitnice; menjaju se na zahtev)**
+- Sastojak `kinoa`: bez alergena; `mayContain: gluten` (informativno, kao heljda); napomena o ispiranju.
+  ⚠ Bez `iron_source` dok nutricionista ne potvrdi (kao proso; heljda je `moderate`) — konzervativno:
+  planer je ne broji kao izvor gvožđa.
+- 4 recepta (`needs_review`): kaša od kinoe sa jabukom i cimetom (doručak **bez mleka**), kinoa sa
+  piletinom (batak) i povrćem (ručak), kinoa sa mlevenom junetinom i paradajzom (večera), pljeskavice od
+  kinoe i tikvice (večera, jede rukom). Seed: 74 sastojka, 96 recepata.
+- Posledica: alergija na mleko sada ima plan (7 doručaka bez mleka); test to sada proverava.
+- Test zamene obroka: za seed 9 sreda-ručak nema zamenu (susedni dani i večera blokiraju sve opcije) —
+  planer to objašnjava; test sada prihvata objašnjeno odbijanje, a traži bar 8 od 10 uspešnih zamena.
+
 ## 2026-12-01 — M3: baza
 
 **Vlasnik**
@@ -51,8 +67,8 @@ Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 - Katalog: dodato `riceProduct` (pirinač, pirinčani krekeri) za pravilo "najviše 4 obroka sa pirinčem".
 
 **Nalazi za doradu recepata**
-- **Alergija na mleko ⇒ nema plana**: samo 6 od 20 doručaka je bez mleka, a nedelji treba 7 različitih.
-  Planer to ispravno odbija i objašnjava (test to beleži). Treba bar 3–4 nova doručka bez mleka.
+- ~~**Alergija na mleko ⇒ nema plana**: samo 6 od 20 doručaka je bez mleka, a nedelji treba 7 različitih.~~
+  Rešeno 2026-12-08 kašom od kinoe (7. doručak bez mleka). Još 2–3 bi dala izbor.
 - Ručkovi/večere bez povrća (riblji štapići, kesadilja, tost sa ćuretinom) često ruše cilj "povrće u
   svakom ručku i večeri" (~35% planova).
 - Kad je riba neuvedena, cilj "2 ribe" se često ne ispuni (riba tada sme samo pre podne, a ribljih
