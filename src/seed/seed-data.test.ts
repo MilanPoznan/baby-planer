@@ -21,15 +21,15 @@ describe("seed: structure and validation", () => {
     expect(validateRecipes(recipes, catalog).map(formatIssue)).toEqual([]);
   });
 
-  it("has 20 breakfasts, 20 lunches, 20 dinners and at least 30 snacks for 12_18", () => {
+  it("has 21 breakfasts, 21 lunches, 22 dinners and at least 30 snacks for 12_18", () => {
     expect({
       breakfast: count("breakfast"),
       lunch: count("lunch"),
       dinner: count("dinner"),
     }).toEqual({
-      breakfast: 20,
-      lunch: 20,
-      dinner: 20,
+      breakfast: 21,
+      lunch: 21,
+      dinner: 22,
     });
     expect(count("snack")).toBeGreaterThanOrEqual(30);
   });

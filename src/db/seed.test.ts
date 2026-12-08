@@ -32,8 +32,8 @@ describe("seeding the database from data/seed", () => {
   it("writes every ingredient and recipe, and reads them back unchanged (lossless mapping)", async () => {
     const seed = loadSeed();
     expect(await seedDatabase(db, seed)).toEqual({
-      ingredients: { inserted: 73, updated: 0, unchanged: 0 },
-      recipes: { inserted: 92, updated: 0, unchanged: 0, archived: 0 },
+      ingredients: { inserted: 74, updated: 0, unchanged: 0 },
+      recipes: { inserted: 96, updated: 0, unchanged: 0, archived: 0 },
     });
     const bySlug = <T extends { slug: string }>(items: readonly T[]) =>
       [...items].sort((a, b) => (a.slug < b.slug ? -1 : 1));
@@ -46,8 +46,8 @@ describe("seeding the database from data/seed", () => {
   it("is idempotent: a second run changes nothing and keeps the ids", async () => {
     const before = await recipeIds();
     expect(await seedDatabase(db, loadSeed())).toEqual({
-      ingredients: { inserted: 0, updated: 0, unchanged: 73 },
-      recipes: { inserted: 0, updated: 0, unchanged: 92, archived: 0 },
+      ingredients: { inserted: 0, updated: 0, unchanged: 74 },
+      recipes: { inserted: 0, updated: 0, unchanged: 96, archived: 0 },
     });
     expect(await recipeIds()).toEqual(before);
   });
@@ -60,7 +60,7 @@ describe("seeding the database from data/seed", () => {
     recipe.steps.push("Novi korak.");
     const before = await recipeIds();
 
-    expect((await seedDatabase(db, seed)).recipes).toMatchObject({ updated: 1, unchanged: 91 });
+    expect((await seedDatabase(db, seed)).recipes).toMatchObject({ updated: 1, unchanged: 95 });
     expect(await recipeIds()).toEqual(before);
     const stored = (await loadSystemRecipes(db)).find((r) => r.recipe.slug === recipe.slug)!;
     expect(stored.recipe).toEqual(normalizeSeedRecipe(recipe));
@@ -78,7 +78,7 @@ describe("seeding the database from data/seed", () => {
     expect(plannable.map((r) => r.recipe.slug)).not.toContain(removed!.slug);
 
     expect((await seedDatabase(db, loadSeed())).recipes).toMatchObject({ updated: 1, archived: 0 });
-    expect((await loadPlannableRecipes(db, householdId)).length).toBe(92);
+    expect((await loadPlannableRecipes(db, householdId)).length).toBe(96);
   });
 
   it("validates the whole set first and writes nothing when something is wrong", async () => {
