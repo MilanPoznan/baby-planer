@@ -40,7 +40,11 @@ export async function loadPlannerInput(
       catalog,
       weekStart: options.weekStart,
       seed: options.seed,
-      config: options.config ?? DEFAULT_PLANNER_CONFIG,
+      // The baby's setting is part of the config, so it is stored with the plan (reproducible).
+      config: options.config ?? {
+        ...DEFAULT_PLANNER_CONFIG,
+        meatMealsPerWeekMin: profile.meatMealsPerWeek,
+      },
       locked: (options.locked ?? []).filter((l) => plannable.has(l.recipe)),
     },
   };

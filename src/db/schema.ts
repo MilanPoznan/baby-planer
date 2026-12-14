@@ -124,12 +124,15 @@ export const baby = pgTable(
     birthDate: localDate("birth_date").notNull(),
     stageOverride: stageEnum("stage_override"),
     allergenIntroductionPaused: boolean("allergen_introduction_paused").notNull().default(false),
+    /** Meals with meat per week (planner goal §5.2): asked at onboarding, 0 = no goal. */
+    meatMealsPerWeek: smallint("meat_meals_per_week").notNull().default(5),
     notes: text("notes"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
   (t) => [
     index().on(t.householdId),
+    check("baby_meat_meals_per_week_range", sql`${t.meatMealsPerWeek} BETWEEN 0 AND 14`),
     // Target of composite foreign keys that keep plan.household_id equal to the baby's household.
     unique("baby_id_household_unique").on(t.id, t.householdId),
   ],

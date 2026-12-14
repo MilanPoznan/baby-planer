@@ -137,6 +137,19 @@ describe("catalog constraints", () => {
 });
 
 describe("plan constraints", () => {
+  it("meals with meat per week: 5 by default, 0–14 allowed", async () => {
+    const { babyId } = await createFamily(db);
+    const [row] = await db.select().from(t.baby).where(eq(t.baby.id, babyId));
+    expect(row?.meatMealsPerWeek).toBe(5);
+    for (const meals of [-1, 15]) {
+      expect(
+        await dbError(
+          db.update(t.baby).set({ meatMealsPerWeek: meals }).where(eq(t.baby.id, babyId)),
+        ),
+      ).toMatch(/baby_meat_meals_per_week_range/);
+    }
+  });
+
   it("a plan week starts on Monday", async () => {
     const { householdId, babyId } = await createFamily(db);
     expect(

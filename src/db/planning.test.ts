@@ -10,6 +10,7 @@ import {
   loadPlannerProfile,
   logAllergenEvent,
   setIntroductionPaused,
+  setMeatMealsPerWeek,
 } from "./babies";
 import type { Db } from "./client";
 import { generateAndSavePlan, loadPlannerInput } from "./planning";
@@ -50,6 +51,7 @@ describe("planner profile from the database", () => {
     expect(await loadPlannerProfile(db, babyId, WEEK)).toEqual({
       ok: true,
       householdId,
+      meatMealsPerWeek: 5,
       profile: {
         stage: "12_18",
         ageMonths: 14,
@@ -208,6 +210,32 @@ describe("a plan generated from the database (M3 done criterion)", () => {
     expect(recipes.filter((r) => FACTS.get(r.slug)!.allergens.includes("egg"))).toEqual([]);
     expect(recipes.filter((r) => r.ingredients.some((i) => i.ingredient === excluded))).toEqual([]);
     expect(recipes.map((r) => r.slug)).not.toContain(refused);
+  });
+});
+
+describe("meals with meat per week (household setting, §5.2)", () => {
+  it("goes into the planner config and is stored with the plan; 0 turns the goal off", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES, meatMealsPerWeek: 3 });
+    const meatLine = (score: { lines: { rule: string }[] }) =>
+      score.lines.find((l) => l.rule === "meat_weekly");
+    const three = (await loadPlan(db, (await generated(babyId)).planId))!;
+    expect(three.config).toEqual({ ...DEFAULT_PLANNER_CONFIG, meatMealsPerWeekMin: 3 });
+    expect(meatLine(three.score)).toMatchObject({ target: 3, met: true });
+
+    await setMeatMealsPerWeek(db, babyId, 0);
+    const off = (await loadPlan(db, (await generated(babyId, 8)).planId))!;
+    expect(off.config.meatMealsPerWeekMin).toBe(0);
+    expect(meatLine(off.score)).toMatchObject({ target: 0, met: true, points: 0 });
+  });
+
+  it("the default of 5 gives 5 meat meals and meat, fish or egg every day", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const { score } = await generated(babyId);
+    expect(score.lines.find((l) => l.rule === "meat_weekly")).toMatchObject({
+      actual: 5,
+      met: true,
+    });
+    expect(score.lines.find((l) => l.rule === "animal_source_daily")?.met).toBe(true);
   });
 });
 
