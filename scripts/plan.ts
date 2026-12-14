@@ -10,6 +10,7 @@
  *   pnpm plan --avoid=peanut,milk --exclude=tofu --paused
  *   pnpm plan --loved=slug1,slug2 --refused=slug3
  *   pnpm plan --week-start=2026-12-07 --baby-age=16
+ *   pnpm plan --meat=3                 meals with meat per week (default 5, 0 = no goal)
  */
 import type { FeedbackEntry, PlannerInput } from "@/domain/context";
 import { addDays, dayOfWeek, type LocalDate } from "@/domain/dates";
@@ -90,6 +91,9 @@ const allergenStatus = Object.fromEntries(
   ]),
 );
 
+const meat = Number(args.get("meat") ?? DEFAULT_PLANNER_CONFIG.meatMealsPerWeekMin);
+if (!(Number.isInteger(meat) && meat >= 0 && meat <= 14)) fail(`--meat mora biti ceo broj 0–14.`);
+
 const feedback: FeedbackEntry[] = RATINGS.flatMap((rating) =>
   list(rating).map((recipe) => ({ recipe, rating, givenOn: addDays(weekStart, -1) })),
 );
@@ -109,6 +113,7 @@ const input: PlannerInput = {
   allergenIntroductionPaused: args.has("paused"),
   excludedIngredients: list("exclude"),
   feedback,
+  config: { ...DEFAULT_PLANNER_CONFIG, meatMealsPerWeekMin: meat },
   locked: list("lock").map((entry) => {
     const [ref, recipe] = entry.split(":");
     if (!recipe || !bySlug.has(recipe)) fail(`Nepoznat recept u --lock: "${recipe}"`);
@@ -178,7 +183,9 @@ const explanation = explainPlan(input, items);
 
 // ── Print plan
 console.log(`\nBEBA PLANER — nedeljni plan od ${dateLabel(0)} ${weekStart.slice(0, 4)}.`);
-console.log(`Beba: ${ageMonths} meseci (${L.stages[stage]}) · seed ${seed}`);
+console.log(
+  `Beba: ${ageMonths} meseci (${L.stages[stage]}) · meso ${meat}× nedeljno · seed ${seed}`,
+);
 console.log(
   `Izbegava: ${allergenList(avoid)} · Još neuvedeni: ${allergenList(unknown)}` +
     ` · Isključeno: ${list("exclude").join(", ") || "—"}${input.allergenIntroductionPaused ? " · uvođenje pauzirano" : ""}`,

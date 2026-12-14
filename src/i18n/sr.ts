@@ -123,6 +123,8 @@ export const sr = {
       iron_weekly: "Glavnih obroka bogatih gvožđem",
       iron_daily: "Dana sa bar jednim obrokom bogatim gvožđem",
       red_meat_or_legume: "Ručkova/večera sa crvenim mesom ili mahunarkama",
+      meat_weekly: "Obroka sa mesom",
+      animal_source_daily: "Dana sa mesom, ribom ili jajetom",
       iron_vitamin_c: "Gvožđe uz vitamin C u istom obroku",
       fish_target: "Ribljih obroka",
       oily_fish: "Obroka sa masnom ribom",

@@ -1,9 +1,11 @@
 import { ESLint } from "eslint";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 // Guards the CLAUDE.md rule "src/domain is pure TypeScript" by checking that the
 // ESLint config actually rejects forbidden code inside src/domain.
 const eslint = new ESLint();
+// The first lint loads the whole ESLint config: ~1 s alone, over 5 s next to the property tests.
+vi.setConfig({ testTimeout: 30_000 });
 
 async function domainLintErrors(code: string): Promise<string[]> {
   const [result] = await eslint.lintText(code, { filePath: "src/domain/__guard__.ts" });

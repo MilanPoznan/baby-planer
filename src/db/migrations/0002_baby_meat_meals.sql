@@ -1,0 +1,2 @@
+ALTER TABLE "baby" ADD COLUMN "meat_meals_per_week" smallint DEFAULT 5 NOT NULL;--> statement-breakpoint
+ALTER TABLE "baby" ADD CONSTRAINT "baby_meat_meals_per_week_range" CHECK ("baby"."meat_meals_per_week" BETWEEN 0 AND 14);

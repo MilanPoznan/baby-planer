@@ -15,6 +15,8 @@ export const SCORE_RULES = [
   "iron_weekly",
   "iron_daily",
   "red_meat_or_legume",
+  "meat_weekly",
+  "animal_source_daily",
   "iron_vitamin_c",
   "fish_target",
   "oily_fish",
@@ -68,6 +70,7 @@ export function scorePlan(placed: readonly PlacedRecipe[], ctx: PlannerContext):
   const allergenMeals = new Map<Allergen, number>();
   const dayFinger = DAYS.map(() => false);
   const dayIron = DAYS.map(() => false);
+  const dayAnimal = DAYS.map(() => false);
   const dayCalcium = DAYS.map(() => 0);
   const weekdayQuick = DAYS.map(() => false);
   let lunchDinner = 0;
@@ -77,6 +80,7 @@ export function scorePlan(placed: readonly PlacedRecipe[], ctx: PlannerContext):
   let ironMains = 0;
   let ironWithC = 0;
   let fishMeals = 0;
+  let meatMeals = 0;
   let oilyFishMeals = 0;
   let prepTotal = 0;
   let preference = 0;
@@ -86,6 +90,7 @@ export function scorePlan(placed: readonly PlacedRecipe[], ctx: PlannerContext):
     if (!isSnackSlot(slot)) {
       add(mainCounts, recipe.main);
       if (facts.ironRich) ironMains++;
+      if (recipe.main === "meat") meatMeals++;
       if (recipe.main === "fish") {
         fishMeals++;
         if (facts.omega3) oilyFishMeals++;
@@ -105,6 +110,7 @@ export function scorePlan(placed: readonly PlacedRecipe[], ctx: PlannerContext):
     if (info.rice) riceMeals++;
     if (recipe.fingerFood) dayFinger[day] = true;
     if (facts.ironRich) dayIron[day] = true;
+    if (info.animalSource) dayAnimal[day] = true;
     if (facts.calciumRich) dayCalcium[day] = (dayCalcium[day] as number) + 1;
     if (facts.ironRich && facts.vitaminC) ironWithC++;
     prepTotal += recipe.prepMinutes;
@@ -185,6 +191,8 @@ export function scorePlan(placed: readonly PlacedRecipe[], ctx: PlannerContext):
     w.redMeatOrLegumePerMissing,
   );
   bonus("iron_vitamin_c", ironWithC, w.ironVitaminCBonus * ironWithC);
+  atLeast("meat_weekly", meatMeals, config.meatMealsPerWeekMin, w.meatPerMissing);
+  atLeast("animal_source_daily", count(dayAnimal), DAYS.length, w.animalSourceMissingPerDay);
 
   // §5.3 fish
   const fishDiff = Math.abs(fishMeals - ctx.fishTarget);

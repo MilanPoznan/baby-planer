@@ -122,6 +122,12 @@ Početne težine su podešive. Ocena = zbir (kazne su negativne, bonusi pozitivn
   Pilot: cilj je smanjen sa 10 na 7 jer po strogoj definiciji samo 11 od 60 recepata iz prototipa
   ispunjava uslov (odluka 2026-11-29). ⚠
 - Bonus ako je u istom obroku izvor vitamina C (paradajz, paprika, citrus, bobice, brokoli) — apsorpcija.
+- **Meso nedeljno** (soft, `meat_weekly`): bar `meatMealsPerWeekMin` glavnih obroka sa `main = meat`
+  (užine se ne broje). Broj bira domaćinstvo pri onboardingu (`baby.meat_meals_per_week`, 0–14);
+  podrazumevano **5** (odluka vlasnika 2026-12-14). 0 = bez cilja (ne zabranjuje meso). Nije medicinski broj.
+- **Meso, riba ili jaje svaki dan** (soft, `animal_source_daily`): svaki dan bar jedan obrok (i užina) sa
+  sastojkom kategorije `meat`, `fish` ili `egg`. Izvor: SZO, smernica za dohranu 6–23 meseca (2023):
+  "meso, riba ili jaja svakog dana". ⚠ potvrditi sa pedijatrom.
 
 ### 5.3 Riba
 - Cilj `fishPerWeek` = 2 (podrazumevano), od toga bar 1 masna riba (losos, pastrmka) ako je dostupna. ⚠
@@ -192,7 +198,7 @@ Težina kandidata pri nasumičnom izboru:
   UI poruka: "često je potrebno 8–15 izlaganja" ⚠ proveriti formulaciju)
 - Opcija domaćinstva `allowLovedTwicePerWeek`: omiljeni recept sme 2× nedeljno.
 - "Najnovija ocena" = ocena sa najkasnijim datumom do kraja planirane nedelje (dve ocene istog dana ⇒ važi
-  poslednja uneta); prozor od 60 dana i
+  poslednja uneta, po redosledu upisa `meal_feedback.seq`); prozor od 60 dana i
   hlađenje od 14 dana se računaju prema datumu svakog slota.
 - **Ocene ulaze i u ocenu plana** (dodato u M2): svaki obrok donosi `preference × ln(težina)` poena
   (podrazumevano 2). Bez toga bi lokalno poboljšanje (§4b) moglo da izbaci omiljeno ili vrati nevoljeno jelo.

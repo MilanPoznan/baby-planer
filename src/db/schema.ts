@@ -7,6 +7,7 @@
  */
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   boolean,
   check,
   date,
@@ -123,12 +124,15 @@ export const baby = pgTable(
     birthDate: localDate("birth_date").notNull(),
     stageOverride: stageEnum("stage_override"),
     allergenIntroductionPaused: boolean("allergen_introduction_paused").notNull().default(false),
+    /** Meals with meat per week (planner goal §5.2): asked at onboarding, 0 = no goal. */
+    meatMealsPerWeek: smallint("meat_meals_per_week").notNull().default(5),
     notes: text("notes"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
   (t) => [
     index().on(t.householdId),
+    check("baby_meat_meals_per_week_range", sql`${t.meatMealsPerWeek} BETWEEN 0 AND 14`),
     // Target of composite foreign keys that keep plan.household_id equal to the baby's household.
     unique("baby_id_household_unique").on(t.id, t.householdId),
   ],
@@ -435,6 +439,12 @@ export const mealFeedback = pgTable(
     notes: text("notes"),
     givenBy: uuid("given_by"),
     givenOn: localDate("given_on").notNull(),
+    /**
+     * Insertion order. Two ratings of a recipe on the same day: the one entered last counts (§8).
+     * `created_at` can't decide it: rows written in one transaction share it, and PGlite
+     * timestamps only have millisecond resolution.
+     */
+    seq: bigint("seq", { mode: "number" }).notNull().generatedAlwaysAsIdentity(),
     createdAt: createdAt(),
   },
   (t) => [index().on(t.babyId, t.recipeId, t.givenOn.desc())],

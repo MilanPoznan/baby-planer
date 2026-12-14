@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { DEFAULT_PLANNER_CONFIG } from "@/domain/config";
 import { addDays } from "@/domain/dates";
@@ -9,10 +10,12 @@ import {
   loadPlannerProfile,
   logAllergenEvent,
   setIntroductionPaused,
+  setMeatMealsPerWeek,
 } from "./babies";
 import type { Db } from "./client";
 import { generateAndSavePlan, loadPlannerInput } from "./planning";
 import { loadActivePlan, loadPlan, updatePlanItem } from "./plans";
+import * as t from "./schema";
 import { PARENT_A, createFamily, openSeededDb } from "./test-db";
 
 // A plan takes ~0.1 s locally, but several seconds on CI next to the 200-seed property tests.
@@ -48,6 +51,7 @@ describe("planner profile from the database", () => {
     expect(await loadPlannerProfile(db, babyId, WEEK)).toEqual({
       ok: true,
       householdId,
+      meatMealsPerWeek: 5,
       profile: {
         stage: "12_18",
         ageMonths: 14,
@@ -110,6 +114,26 @@ describe("planner profile from the database", () => {
       "refused",
     ]);
     expect((await generated(babyId)).items.map((i) => i.recipe)).not.toContain(recipe);
+  });
+
+  it("the insertion order decides even when both ratings share created_at (one transaction)", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const slug = SEED.recipes[0]!.slug;
+    const [row] = await db
+      .select({ id: t.recipe.id })
+      .from(t.recipe)
+      .where(eq(t.recipe.slug, slug));
+    const shared = { babyId, recipeId: row!.id, givenOn: addDays(WEEK, -1), createdAt: new Date() };
+    // Ids in the opposite order, so ordering by created_at and then id would pick "loved".
+    await db.insert(t.mealFeedback).values([
+      { ...shared, id: "ffffffff-ffff-4fff-bfff-ffffffffffff", rating: "loved" },
+      { ...shared, id: "00000000-0000-4000-8000-000000000000", rating: "refused" },
+    ]);
+    const profile = await loadPlannerProfile(db, babyId, WEEK);
+    expect(profile.ok && profile.profile.feedback.map((f) => f.rating)).toEqual([
+      "loved",
+      "refused",
+    ]);
   });
 });
 
@@ -186,6 +210,32 @@ describe("a plan generated from the database (M3 done criterion)", () => {
     expect(recipes.filter((r) => FACTS.get(r.slug)!.allergens.includes("egg"))).toEqual([]);
     expect(recipes.filter((r) => r.ingredients.some((i) => i.ingredient === excluded))).toEqual([]);
     expect(recipes.map((r) => r.slug)).not.toContain(refused);
+  });
+});
+
+describe("meals with meat per week (household setting, §5.2)", () => {
+  it("goes into the planner config and is stored with the plan; 0 turns the goal off", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES, meatMealsPerWeek: 3 });
+    const meatLine = (score: { lines: { rule: string }[] }) =>
+      score.lines.find((l) => l.rule === "meat_weekly");
+    const three = (await loadPlan(db, (await generated(babyId)).planId))!;
+    expect(three.config).toEqual({ ...DEFAULT_PLANNER_CONFIG, meatMealsPerWeekMin: 3 });
+    expect(meatLine(three.score)).toMatchObject({ target: 3, met: true });
+
+    await setMeatMealsPerWeek(db, babyId, 0);
+    const off = (await loadPlan(db, (await generated(babyId, 8)).planId))!;
+    expect(off.config.meatMealsPerWeekMin).toBe(0);
+    expect(meatLine(off.score)).toMatchObject({ target: 0, met: true, points: 0 });
+  });
+
+  it("the default of 5 gives 5 meat meals and meat, fish or egg every day", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const { score } = await generated(babyId);
+    expect(score.lines.find((l) => l.rule === "meat_weekly")).toMatchObject({
+      actual: 5,
+      met: true,
+    });
+    expect(score.lines.find((l) => l.rule === "animal_source_daily")?.met).toBe(true);
   });
 });
 

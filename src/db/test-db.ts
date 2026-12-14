@@ -26,6 +26,7 @@ export async function createFamily(
     birthDate?: string;
     stageOverride?: StageKey | null;
     paused?: boolean;
+    meatMealsPerWeek?: number;
   } = {},
 ): Promise<{ householdId: string; babyId: string }> {
   const householdId = await createHousehold(db, {
@@ -42,6 +43,9 @@ export async function createFamily(
     birthDate: options.birthDate ?? BIRTH_DATE_14_MONTHS,
     stageOverride: options.stageOverride ?? null,
     allergenIntroductionPaused: options.paused ?? false,
+    ...(options.meatMealsPerWeek === undefined
+      ? {}
+      : { meatMealsPerWeek: options.meatMealsPerWeek }),
   });
   await setAllergenStatuses(db, babyId, options.statuses ?? {});
   return { householdId, babyId };

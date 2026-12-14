@@ -1,7 +1,7 @@
 import { DEFAULT_CONFIG, DEFAULT_PLANNER_CONFIG, type PlannerConfig } from "./config";
 import { addDays, daysBetween, type LocalDate } from "./dates";
 import { deriveRecipeFacts, type Catalog, type RecipeFacts } from "./derive";
-import type { Allergen, AllergenStatus, Rating, Slot, StageKey } from "./enums";
+import type { Allergen, AllergenStatus, IngredientCategory, Rating, Slot, StageKey } from "./enums";
 import type { Rule } from "./rules";
 import type { Recipe } from "./schemas";
 import { STAGE_CONFIGS, type StageConfig } from "./stages";
@@ -63,6 +63,8 @@ export interface RecipeInfo {
   hasVegetable: boolean;
   rice: boolean;
   redMeatOrLegume: boolean;
+  /** Has meat, fish or egg (§5.2: one of them every day). */
+  animalSource: boolean;
   /** Derived allergens with status `unknown` (new for this baby). */
   newAllergens: Allergen[];
   /** First slot-independent hard rule this recipe breaks, or null. */
@@ -88,6 +90,7 @@ export interface PlannerContext {
 }
 
 const BLOCKING_STATUSES: readonly AllergenStatus[] = ["avoid", "reaction"];
+const ANIMAL_SOURCES: readonly IngredientCategory[] = ["meat", "fish", "egg"];
 
 function latestFeedback(entries: readonly FeedbackEntry[]): FeedbackEntry | undefined {
   let latest: FeedbackEntry | undefined;
@@ -176,6 +179,7 @@ export function prepareContext(input: PlannerInput): PlannerContext {
       redMeatOrLegume:
         recipe.main === "legume" ||
         catalogEntries.some((i) => i.category === "meat" && i.ironSource === "strong"),
+      animalSource: catalogEntries.some((i) => ANIMAL_SOURCES.includes(i.category)),
       newAllergens,
       safety,
       weight,

@@ -61,6 +61,7 @@ export async function createBaby(
     birthDate: LocalDate;
     stageOverride?: StageKey | null;
     allergenIntroductionPaused?: boolean;
+    meatMealsPerWeek?: number;
   },
 ): Promise<string> {
   const [row] = await db
@@ -71,9 +72,15 @@ export async function createBaby(
       birthDate: input.birthDate,
       stageOverride: input.stageOverride ?? null,
       allergenIntroductionPaused: input.allergenIntroductionPaused ?? false,
+      ...(input.meatMealsPerWeek === undefined ? {} : { meatMealsPerWeek: input.meatMealsPerWeek }),
     })
     .returning({ id: baby.id });
   return row!.id;
+}
+
+/** The household's choice at onboarding (0–14); the planner aims for at least this many. */
+export async function setMeatMealsPerWeek(db: Db, babyId: string, meals: number) {
+  await db.update(baby).set({ meatMealsPerWeek: meals }).where(eq(baby.id, babyId));
 }
 
 export async function setIntroductionPaused(db: Db, babyId: string, paused: boolean) {
@@ -200,7 +207,14 @@ export type ProfileError =
   | { code: "AGE_OUT_OF_RANGE"; ageMonths: number };
 
 export type ProfileResult =
-  { ok: true; householdId: string; profile: PlannerProfile } | { ok: false; error: ProfileError };
+  | {
+      ok: true;
+      householdId: string;
+      profile: PlannerProfile;
+      /** Household setting, goes into the planner config (`meatMealsPerWeekMin`). */
+      meatMealsPerWeek: number;
+    }
+  | { ok: false; error: ProfileError };
 
 /**
  * Builds the planner profile of a baby for the week starting on `weekStart`:
@@ -245,11 +259,12 @@ export async function loadPlannerProfile(
     .from(mealFeedback)
     .innerJoin(recipe, eq(recipe.id, mealFeedback.recipeId))
     .where(eq(mealFeedback.babyId, babyId))
-    .orderBy(asc(mealFeedback.givenOn), asc(mealFeedback.createdAt), asc(mealFeedback.id));
+    .orderBy(asc(mealFeedback.givenOn), asc(mealFeedback.seq));
 
   return {
     ok: true,
     householdId: row.householdId,
+    meatMealsPerWeek: row.meatMealsPerWeek,
     profile: {
       stage: effective,
       ageMonths,
