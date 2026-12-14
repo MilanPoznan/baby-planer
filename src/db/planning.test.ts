@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { DEFAULT_PLANNER_CONFIG } from "@/domain/config";
 import { addDays } from "@/domain/dates";
@@ -13,6 +14,7 @@ import {
 import type { Db } from "./client";
 import { generateAndSavePlan, loadPlannerInput } from "./planning";
 import { loadActivePlan, loadPlan, updatePlanItem } from "./plans";
+import * as t from "./schema";
 import { PARENT_A, createFamily, openSeededDb } from "./test-db";
 
 // A plan takes ~0.1 s locally, but several seconds on CI next to the 200-seed property tests.
@@ -110,6 +112,26 @@ describe("planner profile from the database", () => {
       "refused",
     ]);
     expect((await generated(babyId)).items.map((i) => i.recipe)).not.toContain(recipe);
+  });
+
+  it("the insertion order decides even when both ratings share created_at (one transaction)", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const slug = SEED.recipes[0]!.slug;
+    const [row] = await db
+      .select({ id: t.recipe.id })
+      .from(t.recipe)
+      .where(eq(t.recipe.slug, slug));
+    const shared = { babyId, recipeId: row!.id, givenOn: addDays(WEEK, -1), createdAt: new Date() };
+    // Ids in the opposite order, so ordering by created_at and then id would pick "loved".
+    await db.insert(t.mealFeedback).values([
+      { ...shared, id: "ffffffff-ffff-4fff-bfff-ffffffffffff", rating: "loved" },
+      { ...shared, id: "00000000-0000-4000-8000-000000000000", rating: "refused" },
+    ]);
+    const profile = await loadPlannerProfile(db, babyId, WEEK);
+    expect(profile.ok && profile.profile.feedback.map((f) => f.rating)).toEqual([
+      "loved",
+      "refused",
+    ]);
   });
 });
 

@@ -245,7 +245,7 @@ export async function loadPlannerProfile(
     .from(mealFeedback)
     .innerJoin(recipe, eq(recipe.id, mealFeedback.recipeId))
     .where(eq(mealFeedback.babyId, babyId))
-    .orderBy(asc(mealFeedback.givenOn), asc(mealFeedback.createdAt), asc(mealFeedback.id));
+    .orderBy(asc(mealFeedback.givenOn), asc(mealFeedback.seq));
 
   return {
     ok: true,

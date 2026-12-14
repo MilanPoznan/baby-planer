@@ -7,6 +7,7 @@
  */
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   boolean,
   check,
   date,
@@ -435,6 +436,12 @@ export const mealFeedback = pgTable(
     notes: text("notes"),
     givenBy: uuid("given_by"),
     givenOn: localDate("given_on").notNull(),
+    /**
+     * Insertion order. Two ratings of a recipe on the same day: the one entered last counts (§8).
+     * `created_at` can't decide it: rows written in one transaction share it, and PGlite
+     * timestamps only have millisecond resolution.
+     */
+    seq: bigint("seq", { mode: "number" }).notNull().generatedAlwaysAsIdentity(),
     createdAt: createdAt(),
   },
   (t) => [index().on(t.babyId, t.recipeId, t.givenOn.desc())],
