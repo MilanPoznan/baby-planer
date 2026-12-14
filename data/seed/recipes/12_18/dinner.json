@@ -399,5 +399,52 @@
       { "ingredient": "paradajz-sos", "amount": 100, "unit": "ml" }
     ],
     "steps": ["Slaži listove sa skutom, spanaćem i sosom u kalupima.", "Peci 25 min."]
+  },
+  {
+    "slug": "kinoa-sa-mlevenom-junetinom-i-paradajzom",
+    "name": "Kinoa sa mlevenom junetinom i paradajzom",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 30,
+    "baseServings": 3,
+    "main": "meat",
+    "fingerFood": false,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "mleveno-junece-meso", "amount": 100, "unit": "g" },
+      { "ingredient": "kinoa", "amount": 50, "unit": "g" },
+      { "ingredient": "paradajz-sos", "amount": 3, "unit": "tbsp" },
+      { "ingredient": "sargarepa", "amount": 1, "unit": "pcs" },
+      { "ingredient": "ulje", "amount": 1, "unit": "tsp" }
+    ],
+    "steps": [
+      "Na ulju propirjaj meso dok potpuno ne promeni boju, uz izrendanu šargarepu.",
+      "Dodaj paradajz sos i malo vode, krčkaj 10 min.",
+      "Umešaj kinou skuvanu posebno (isprati pa kuvati 15 min)."
+    ]
+  },
+  {
+    "slug": "pljeskavice-od-kinoe-i-tikvice",
+    "name": "Pljeskavice od kinoe i tikvice",
+    "mealTypes": ["dinner"],
+    "stages": [{ "stage": "12_18" }],
+    "prepMinutes": 35,
+    "baseServings": 3,
+    "main": "grain",
+    "fingerFood": true,
+    "freezable": true,
+    "needsReview": true,
+    "ingredients": [
+      { "ingredient": "kinoa", "amount": 60, "unit": "g" },
+      { "ingredient": "tikvica", "amount": 100, "unit": "g" },
+      { "ingredient": "jaje", "amount": 1, "unit": "pcs" },
+      { "ingredient": "sir", "amount": 30, "unit": "g" }
+    ],
+    "steps": [
+      "Isperi kinou i skuvaj je 15 min, pa ohladi.",
+      "Izrendaj tikvicu i dobro iscedi vodu, pomešaj sa kinoom, jajetom i sirom.",
+      "Oblikuj male pljeskavice i peci 20 min na 190°C, dok jaje potpuno ne stegne."
+    ]
   }
 ]

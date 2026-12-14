@@ -3,10 +3,10 @@
 System ingredient catalog and recipes: the source of truth for seeding (upsert by `slug`, idempotent).
 
 ```
-ingredients.json                 catalog (73 ingredients)
-recipes/12_18/breakfast.json     20
-recipes/12_18/lunch.json         20
-recipes/12_18/dinner.json        20
+ingredients.json                 catalog (74 ingredients)
+recipes/12_18/breakfast.json     21
+recipes/12_18/lunch.json         21
+recipes/12_18/dinner.json        22
 recipes/12_18/snack.json         32
 ```
 

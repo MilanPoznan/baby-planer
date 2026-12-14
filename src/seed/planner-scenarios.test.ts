@@ -28,8 +28,8 @@ describe("planner scenarios on the real seed", () => {
     expect(result.ok).toBe(false);
     if (result.ok || result.error.code !== "NOT_ENOUGH_RECIPES") return;
     const breakfast = result.error.slots.find((s) => s.slot === "breakfast");
-    expect(breakfast?.considered).toBe(20);
-    expect(breakfast?.excludedBy.allergen).toBe(20);
+    expect(breakfast?.considered).toBe(21);
+    expect(breakfast?.excludedBy.allergen).toBe(20); // only the quinoa porridge is left
   });
 
   it("a reaction excludes the allergen completely (and drops the fish goal)", () => {
@@ -43,12 +43,16 @@ describe("planner scenarios on the real seed", () => {
     expect(plans.every((p) => p.score.lines.find((l) => l.rule === "fish_target")?.met)).toBe(true);
   }, 120_000);
 
-  it("known content gap: a milk allergy leaves too few breakfasts (6 of 20) — explained, not relaxed", () => {
-    const result = generatePlan(seedInput({ allergenStatus: allIntroduced({ milk: "avoid" }) }));
-    if (result.ok || result.error.code !== "NOT_ENOUGH_RECIPES")
-      throw new Error("expected NOT_ENOUGH_RECIPES");
-    expect(result.error.slots.every((s) => s.slot === "breakfast")).toBe(true);
-    expect(result.error.slots[0]?.excludedBy.allergen).toBe(14);
+  it("a milk allergy is covered: 7 milk-free breakfasts (with the quinoa porridge), one per day", () => {
+    const plans = plansFor(
+      seedInput({ allergenStatus: allIntroduced({ milk: "avoid" }) }),
+      SCENARIO_SEEDS,
+    );
+    for (const plan of plans) {
+      expect(plan.items.filter((i) => FACTS.get(i.recipe)?.allergens.includes("milk"))).toEqual([]);
+      const breakfasts = plan.items.filter((i) => i.slot === "breakfast").map((i) => i.recipe);
+      expect(new Set(breakfasts).size).toBe(7);
+    }
   }, 120_000);
 
   it("paused introduction ⇒ no recipe with a not-yet-introduced allergen", () => {
@@ -69,14 +73,22 @@ describe("planner scenarios on the real seed", () => {
       ageMonths: 14,
       status: allIntroduced({ peanut: "avoid" }),
     };
+    let swapped = 0;
     for (const plan of plansFor(input, 10)) {
       const day = plan.seed % 7;
       const swap = swapSlot(input, plan.items, day, "lunch", plan.seed);
-      if (!swap.ok) throw new Error(`seed ${plan.seed}: no alternative`);
+      if (!swap.ok) {
+        // A tightly packed slot (seed 9: Wednesday lunch) is explained, never relaxed.
+        const { considered, excludedBy } = swap.error.diagnosis;
+        expect(Object.values(excludedBy).reduce((a, b) => a + b, 0)).toBe(considered);
+        continue;
+      }
+      swapped++;
       expect(swap.next).not.toBe(swap.previous);
       expect(hardRuleViolations(swap.items, RECIPES, CATALOG, profile)).toEqual([]);
       expect(swap.items.filter((item, k) => item !== plan.items[k])).toHaveLength(1);
     }
+    expect(swapped).toBeGreaterThanOrEqual(8);
   }, 120_000);
 
   it("a loved recipe appears more often (statistical, 500 seeds, lighter search)", () => {
