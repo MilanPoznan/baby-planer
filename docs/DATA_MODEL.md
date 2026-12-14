@@ -47,7 +47,8 @@ id, name, timezone default 'Europe/Belgrade', created_by, created_at.
 household_id, user_id (Supabase `auth.users`), role (`owner|member`), display_name, joined_at. PK (household_id, user_id).
 
 ### `baby`
-id, household_id, name, birth_date, stage_override (enum null), allergen_introduction_paused bool, notes.
+id, household_id, name, birth_date, stage_override (enum null), allergen_introduction_paused bool,
+meat_meals_per_week smallint (podrazumevano 5, CHECK 0–14; bira se pri onboardingu, BUSINESS_LOGIC §5.2), notes.
 UNIQUE (id, household_id) — cilj složenog FK iz `plan` (plan uvek pripada domaćinstvu svoje bebe).
 `dietary_pattern` (vegetarian/vegan) je odložen u backlog; dodaje se kad planer bude imao pravila za to.
 
@@ -102,7 +103,9 @@ swapped_from_recipe_id null, last_changed_by, last_changed_at.
 UNIQUE (plan_id, day, slot); CHECK day BETWEEN 0 AND 6.
 
 ### `meal_feedback`
-id, baby_id, recipe_id, plan_item_id null, rating (`loved|ok|disliked|refused`), notes null, given_by, given_on date.
+id, baby_id, recipe_id, plan_item_id null, rating (`loved|ok|disliked|refused`), notes null, given_by, given_on date,
+seq bigint identity (redosled upisa: dve ocene istog dana ⇒ važi kasnije upisana; `created_at` to ne može da
+odluči jer redovi iz iste transakcije dele vreme).
 Indeks (baby_id, recipe_id, given_on desc).
 
 ## Lista za kupovinu

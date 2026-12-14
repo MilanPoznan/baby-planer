@@ -3,6 +3,24 @@
 Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 "Vlasnik" = vlasnik proizvoda; "dev" = sitnica koju je odlučio razvoj (može se promeniti na zahtev).
 
+## 2026-12-14 — Meso u planu, redosled ocena
+
+**Vlasnik**
+- "Koliko puta nedeljno meso" bira korisnik pri onboardingu; **podrazumevano 5**. → BUSINESS_LOGIC §5.2,
+  `baby.meat_meals_per_week` (M7 dodaje pitanje u onboarding).
+- Popravka nestabilnog testa ocena: "pravi". Supabase nalog otvoren (M4).
+
+**Dev (sitnice; menjaju se na zahtev)**
+- Meso se broji kao glavni obrok sa `main = meat` (kao riba, `main = fish`); užine se ne broje.
+- Dodat i cilj "meso, riba ili jaje svaki dan" (SZO 2023, ⚠). Oba cilja su soft, 4 poena po nedostatku.
+  Na pravom seed-u: pre 2–3 obroka sa mesom i 35% planova sa izvorom svaki dan; posle 5 i 100%, ostali
+  ciljevi isti (60 seed-ova, podrazumevani profil).
+- Podešavanje bebe ide u `config` plana (`meatMealsPerWeekMin`), pa se čuva u `config_snapshot` i plan
+  ostaje ponovljiv i kad se podešavanje kasnije promeni.
+- `meal_feedback.seq` (identity): dve ocene istog dana — važi kasnije upisana. `created_at` + slučajni uuid
+  je bio nestabilan (PGlite meri vreme u milisekundama; redovi iste transakcije dele vreme).
+- `pnpm plan --meat=N` za probu drugog broja.
+
 ## 2026-12-08 — Kinoa (sadržaj)
 
 **Vlasnik**

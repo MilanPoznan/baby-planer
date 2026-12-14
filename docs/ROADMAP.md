@@ -50,7 +50,7 @@ Svaki milestone ima kriterijum završetka. Radi se redom; M0–M2 ne zahtevaju n
 - **Gotovo kad:** dodat recept ulazi u planer i poštuje sva pravila.
 
 ## M7 — Priprema za testere
-- Onboarding (uzrast, alergije), prazna stanja, greške razumljive
+- Onboarding (uzrast, alergije, koliko puta nedeljno meso — podrazumevano 5), prazna stanja, greške razumljive
 - Prikaz napomene "nije medicinski savet", politika privatnosti, brisanje naloga/podataka
 - Minimalna analitika (bez ličnih podataka): generisano planova, zamena, feedback
 - Obrazac za povratnu informaciju unutar aplikacije
