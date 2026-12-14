@@ -3,9 +3,12 @@
  * the database and the planner can never disagree on a list of values.
  *
  * Relative imports on purpose: drizzle-kit loads this file without the `@/` alias.
- * User ids (`created_by`, `given_by`, …) are plain uuids until M4 links them to Supabase Auth.
+ * User ids (`created_by`, `given_by`, …) reference Supabase Auth users (`auth.users`). Locally
+ * (PGlite) `src/db/supabase-shim.ts` creates a minimal `auth` schema, so the same migrations run.
+ * Row level security lives in a hand-written migration (`*_rls.sql`), next to its helper functions.
  */
 import { sql } from "drizzle-orm";
+import { authUsers } from "drizzle-orm/supabase";
 import {
   bigint,
   boolean,
@@ -86,6 +89,9 @@ const updatedAt = () =>
     .$onUpdate(() => new Date());
 /** Calendar date without time, read and written as "YYYY-MM-DD" (domain LocalDate). */
 const localDate = (name: string) => date(name, { mode: "string" });
+/** "Who did it": kept when the account is deleted, as an empty reference. */
+const userRef = (name: string) =>
+  uuid(name).references(() => authUsers.id, { onDelete: "set null" });
 
 // ---------------------------------------------------------------------------
 // Household and people
@@ -95,7 +101,7 @@ export const household = pgTable("household", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),
   timezone: text("timezone").notNull().default("Europe/Belgrade"),
-  createdBy: uuid("created_by"),
+  createdBy: userRef("created_by"),
   createdAt: createdAt(),
 });
 
@@ -105,12 +111,41 @@ export const householdMember = pgTable(
     householdId: uuid("household_id")
       .notNull()
       .references(() => household.id, { onDelete: "cascade" }),
-    userId: uuid("user_id").notNull(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => authUsers.id, { onDelete: "cascade" }),
     role: memberRoleEnum("role").notNull().default("member"),
     displayName: text("display_name"),
     joinedAt: timestamp("joined_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [primaryKey({ columns: [t.householdId, t.userId] }), index().on(t.userId)],
+);
+
+/**
+ * Invitation link to a household (M4). Valid for 7 days and for one person; accepted only through
+ * `accept_invite()` (the invitee is not a member yet, so row level security can't let them in).
+ */
+export const householdInvite = pgTable(
+  "household_invite",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    householdId: uuid("household_id")
+      .notNull()
+      .references(() => household.id, { onDelete: "cascade" }),
+    /** 122 random bits from a uuid, without dashes: the secret part of the link. */
+    code: text("code")
+      .notNull()
+      .unique("household_invite_code_unique")
+      .default(sql`replace(gen_random_uuid()::text, '-', '')`),
+    createdBy: userRef("created_by"),
+    createdAt: createdAt(),
+    expiresAt: timestamp("expires_at", { withTimezone: true })
+      .notNull()
+      .default(sql`now() + interval '7 days'`),
+    acceptedBy: userRef("accepted_by"),
+    acceptedAt: timestamp("accepted_at", { withTimezone: true }),
+  },
+  (t) => [index().on(t.householdId)],
 );
 
 export const baby = pgTable(
@@ -214,7 +249,7 @@ export const recipe = pgTable(
     source: recipeSourceEnum("source").notNull(),
     status: recipeStatusEnum("status").notNull().default("draft"),
     needsReview: boolean("needs_review").notNull().default(true),
-    createdBy: uuid("created_by"),
+    createdBy: userRef("created_by"),
     clonedFrom: uuid("cloned_from"),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
     createdAt: createdAt(),
@@ -294,12 +329,15 @@ export const recipeStep = pgTable(
 export const recipeAllergen = pgView("recipe_allergen", {
   recipeId: uuid("recipe_id").notNull(),
   allergen: allergenEnum("allergen").notNull(),
-}).as(
-  sql`SELECT DISTINCT ri.recipe_id, a.allergen
+})
+  // Read with the caller's rights, so row level security of the tables below applies.
+  .with({ securityInvoker: true })
+  .as(
+    sql`SELECT DISTINCT ri.recipe_id, a.allergen
       FROM recipe_ingredient ri
       JOIN ingredient i ON i.id = ri.ingredient_id
       CROSS JOIN LATERAL unnest(i.allergens) AS a(allergen)`,
-);
+  );
 
 // ---------------------------------------------------------------------------
 // Baby profile
@@ -335,7 +373,7 @@ export const babyAllergenEvent = pgTable(
     planItemId: uuid("plan_item_id").references(() => planItem.id, { onDelete: "set null" }),
     reaction: reactionSeverityEnum("reaction").notNull().default("none"),
     notes: text("notes"),
-    createdBy: uuid("created_by"),
+    createdBy: userRef("created_by"),
     createdAt: createdAt(),
   },
   (t) => [index().on(t.babyId, t.occurredOn.desc())],
@@ -374,7 +412,7 @@ export const plan = pgTable(
     score: doublePrecision("score").notNull(),
     scoreBreakdown: jsonb("score_breakdown").$type<ScoreLine[]>().notNull(),
     status: planStatusEnum("status").notNull().default("active"),
-    generatedBy: uuid("generated_by"),
+    generatedBy: userRef("generated_by"),
     generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
@@ -411,7 +449,7 @@ export const planItem = pgTable(
     swappedFromRecipeId: uuid("swapped_from_recipe_id").references(() => recipe.id, {
       onDelete: "set null",
     }),
-    lastChangedBy: uuid("last_changed_by"),
+    lastChangedBy: userRef("last_changed_by"),
     lastChangedAt: timestamp("last_changed_at", { withTimezone: true })
       .notNull()
       .defaultNow()
@@ -437,7 +475,7 @@ export const mealFeedback = pgTable(
     planItemId: uuid("plan_item_id").references(() => planItem.id, { onDelete: "set null" }),
     rating: ratingEnum("rating").notNull(),
     notes: text("notes"),
-    givenBy: uuid("given_by"),
+    givenBy: userRef("given_by"),
     givenOn: localDate("given_on").notNull(),
     /**
      * Insertion order. Two ratings of a recipe on the same day: the one entered last counts (§8).
@@ -468,7 +506,7 @@ export const shoppingItem = pgTable(
     unit: unitEnum("unit"),
     category: ingredientCategoryEnum("category").notNull(),
     checked: boolean("checked").notNull().default(false),
-    checkedBy: uuid("checked_by"),
+    checkedBy: userRef("checked_by"),
     checkedAt: timestamp("checked_at", { withTimezone: true }),
     source: shoppingSourceEnum("source").notNull(),
     noLongerNeeded: boolean("no_longer_needed").notNull().default(false),

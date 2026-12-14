@@ -5,16 +5,19 @@ import { createBaby, createHousehold, setAllergenStatuses } from "./babies";
 import type { Db } from "./client";
 import { openPglite, type PgliteHandle } from "./pglite";
 import { seedDatabase } from "./seed";
+import { insertLocalUser } from "./supabase-shim";
 
 export const PARENT_A = "00000000-0000-4000-8000-00000000000a";
 export const PARENT_B = "00000000-0000-4000-8000-00000000000b";
 /** 14 full months on 2026-12-07 (the WEEK of the seed planner tests). */
 export const BIRTH_DATE_14_MONTHS = "2025-10-01";
 
-/** In-memory database with all migrations and the system seed applied. */
+/** In-memory database with all migrations, the system seed and the two parents' accounts. */
 export async function openSeededDb(): Promise<PgliteHandle> {
   const handle = await openPglite();
   await seedDatabase(handle.db, loadSeed());
+  await insertLocalUser(handle.db, { id: PARENT_A, email: "a@example.com" });
+  await insertLocalUser(handle.db, { id: PARENT_B, email: "b@example.com" });
   return handle;
 }
 
