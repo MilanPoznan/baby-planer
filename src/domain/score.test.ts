@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ALL_INTRODUCED,
+  LIGHT_CONFIG,
   PLANNER_RECIPES,
   WEEK_START,
   extraRecipe,
@@ -16,6 +17,11 @@ const rice = extraRecipe("rice", {
   mealTypes: ["snack"],
   main: "grain",
   ingredients: uses("pirinac", "banana"),
+});
+const meatSnack = extraRecipe("meat-snack", {
+  mealTypes: ["snack"],
+  main: "meat",
+  ingredients: uses("junetina", "banana"),
 });
 
 function scorer(overrides: Partial<PlannerInput> = {}) {
@@ -62,6 +68,8 @@ describe("scorePlan", () => {
     expect(line("iron_weekly")?.points).toBe(-28);
     expect(line("iron_daily")?.points).toBe(-56);
     expect(line("red_meat_or_legume")?.points).toBe(-9);
+    expect(line("meat_weekly")).toMatchObject({ actual: 0, target: 5, points: -20, met: false });
+    expect(line("animal_source_daily")).toMatchObject({ actual: 0, target: 7, points: -28 });
     expect(line("fish_target")).toMatchObject({ actual: 0, target: 2, points: -12, met: false });
     expect(line("oily_fish")).toMatchObject({ actual: 0, met: false, points: -3 });
     expect(line("calcium_daily")).toMatchObject({ actual: 0, target: 14, points: -14 });
@@ -149,6 +157,42 @@ describe("scorePlan", () => {
     const { line } = score([]);
     expect(line("fish_target")).toMatchObject({ target: 0, met: true });
     expect(line("oily_fish")).toBeUndefined();
+  });
+
+  it("meat: main meals with meat as the main food; a meat snack does not count", () => {
+    const { at, score } = scorer({ recipes: [...PLANNER_RECIPES, meatSnack] });
+    const { line } = score([
+      at(0, "lunch", "lunch-1"),
+      at(2, "lunch", "lunch-5"),
+      at(1, "snack_am", "meat-snack"),
+    ]);
+    expect(line("meat_weekly")).toMatchObject({ actual: 2, target: 5, met: false, points: -12 });
+  });
+
+  it("meat: the target is the household setting, and 0 turns the goal off", () => {
+    const withTarget = (meatMealsPerWeekMin: number) =>
+      scorer({ config: { ...LIGHT_CONFIG, meatMealsPerWeekMin } });
+    const two = withTarget(2);
+    const { line } = two.score([two.at(0, "lunch", "lunch-1"), two.at(2, "lunch", "lunch-5")]);
+    expect(line("meat_weekly")).toMatchObject({ actual: 2, target: 2, met: true, points: 0 });
+    expect(withTarget(0).score([]).line("meat_weekly")).toMatchObject({ met: true, points: 0 });
+  });
+
+  it("meat, fish or egg every day: any meal counts, snacks included", () => {
+    const { at, score } = scorer({ recipes: [...PLANNER_RECIPES, meatSnack] });
+    const { line } = score([
+      at(0, "breakfast", "breakfast-2"), // egg
+      at(1, "lunch", "lunch-4"), // fish
+      at(2, "snack_pm", "meat-snack"), // meat in a snack
+      at(2, "lunch", "lunch-1"), // a second one on the same day counts once
+      at(3, "lunch", "lunch-2"), // tofu: not an animal source
+    ]);
+    expect(line("animal_source_daily")).toMatchObject({
+      actual: 3,
+      target: 7,
+      met: false,
+      points: -16,
+    });
   });
 
   it("calcium: 2 calcium-rich items per day", () => {

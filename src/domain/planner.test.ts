@@ -193,10 +193,12 @@ describe("swapSlot", () => {
   });
 
   it("when every alternative hurts a goal, picks the least damaging one and says which goal suffers", () => {
-    const result = plan();
+    // Spare lunches leave room for an alternative; none of them is fish, and both fish lunches are used.
+    const input = plannerInput({ recipes: [...PLANNER_RECIPES, ...SPARE_MEALS] });
+    const result = plan(input);
     expect(result.score.lines.find((l) => l.rule === "fish_target")?.met).toBe(true);
     const fish = result.items.find((i) => i.recipe === "lunch-4")!;
-    const swap = swapSlot(plannerInput(), result.items, fish.day, fish.slot, 1);
+    const swap = swapSlot(input, result.items, fish.day, fish.slot, 1);
     if (!swap.ok) throw new Error("expected a swap");
     expect(swap.worsened).toContain("fish_target");
     expect(swap.scoreAfter).toBeLessThan(swap.scoreBefore);

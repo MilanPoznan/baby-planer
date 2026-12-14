@@ -33,6 +33,8 @@ export interface ScoreWeights {
   ironWeeklyPerMissing: number;
   ironDailyMissingPerDay: number;
   redMeatOrLegumePerMissing: number;
+  meatPerMissing: number;
+  animalSourceMissingPerDay: number;
   ironVitaminCBonus: number;
   fishPerDifference: number;
   oilyFishMissing: number;
@@ -70,6 +72,11 @@ export interface PlannerConfig {
   fishPerWeek: number;
   ironRichWeeklyMin: number;
   redMeatOrLegumeMin: number;
+  /**
+   * Meals with meat as the main food per week (§5.2). A household setting asked at onboarding,
+   * not a medical number; 0 turns the goal off.
+   */
+  meatMealsPerWeekMin: number;
   mainVarietyMin: number;
   mainMaxPerWeek: number;
   distinctVegetablesMin: number;
@@ -96,6 +103,7 @@ export const DEFAULT_PLANNER_CONFIG: PlannerConfig = {
   fishPerWeek: 2,
   ironRichWeeklyMin: 7,
   redMeatOrLegumeMin: 3,
+  meatMealsPerWeekMin: 5,
   mainVarietyMin: 5,
   mainMaxPerWeek: 6,
   distinctVegetablesMin: 5,
@@ -126,6 +134,8 @@ export const DEFAULT_PLANNER_CONFIG: PlannerConfig = {
     ironWeeklyPerMissing: 4,
     ironDailyMissingPerDay: 8,
     redMeatOrLegumePerMissing: 3,
+    meatPerMissing: 4,
+    animalSourceMissingPerDay: 4,
     ironVitaminCBonus: 1,
     fishPerDifference: 6,
     oilyFishMissing: 3,
