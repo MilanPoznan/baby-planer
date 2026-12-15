@@ -56,10 +56,30 @@ const domainPurity = {
   },
 };
 
+// App code reaches the database only as the signed-in user (row level security, see CLAUDE.md).
+const appDatabaseAccess = {
+  files: ["src/app/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
+  rules: {
+    "no-restricted-imports": [
+      "error",
+      {
+        patterns: [
+          {
+            group: ["@/db/postgres", "@/db/pglite", "@/db/as-user", "postgres", "drizzle-orm/*"],
+            message:
+              "App code uses the database only through withUser() from @/server/db (row level security).",
+          },
+        ],
+      },
+    ],
+  },
+};
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   domainPurity,
+  appDatabaseAccess,
   prettier,
   globalIgnores([".next/**", "out/**", "build/**", "coverage/**", "next-env.d.ts", "prototype/**"]),
 ]);

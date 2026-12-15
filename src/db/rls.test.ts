@@ -11,6 +11,7 @@ import {
   createMyHousehold,
   loadHouseholdOverview,
   loadMyHouseholds,
+  setUpMyHousehold,
 } from "./households";
 import { generateAndSavePlan } from "./planning";
 import { loadActivePlan, updatePlanItem } from "./plans";
@@ -226,6 +227,34 @@ describe("invitations", () => {
     expect((await asB((tx) => loadMyHouseholds(tx)))[0]?.role).toBe("member");
     await asB((tx) => tx.delete(t.household).where(eq(t.household.id, householdId)));
     expect(await asA((tx) => loadMyHouseholds(tx))).toHaveLength(1);
+  });
+});
+
+describe("first visit", () => {
+  it("creates the household with the user as owner and the baby, once", async () => {
+    const newcomer = "00000000-0000-4000-8000-00000000000d";
+    await insertLocalUser(db, { id: newcomer, email: "d@example.com" });
+    const input = {
+      householdName: "Porodica D",
+      displayName: "Dana",
+      babyName: "Mia",
+      birthDate: BIRTH_DATE_14_MONTHS,
+    };
+    const asD = <T>(fn: (tx: Db) => Promise<T>) => asUser(db, newcomer, fn);
+    const created = await asD((tx) => setUpMyHousehold(tx, input));
+    expect(created).not.toBeNull();
+    const overview = await asD((tx) => loadHouseholdOverview(tx, created!.householdId, NOW));
+    expect(overview).toMatchObject({
+      name: "Porodica D",
+      timezone: "Europe/Belgrade",
+      members: [{ userId: newcomer, role: "owner", displayName: "Dana" }],
+      babies: [{ id: created!.babyId, name: "Mia", birthDate: BIRTH_DATE_14_MONTHS }],
+    });
+    // The form sent twice: still one household.
+    expect(await asD((tx) => setUpMyHousehold(tx, input))).toBeNull();
+    expect(await asD((tx) => loadMyHouseholds(tx))).toHaveLength(1);
+    // Parent A's household does not see it.
+    expect(await asA((tx) => loadHouseholdOverview(tx, created!.householdId, NOW))).toBeNull();
   });
 });
 

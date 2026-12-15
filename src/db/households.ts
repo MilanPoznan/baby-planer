@@ -1,6 +1,6 @@
 import { and, asc, eq, gt, isNull, sql } from "drizzle-orm";
 import type { Db } from "./client";
-import type { MemberRole } from "./babies";
+import { createBaby, type MemberRole } from "./babies";
 import { baby, household, householdInvite, householdMember } from "./schema";
 
 /**
@@ -35,9 +35,33 @@ export async function createMyHousehold(
   return rowsOf<{ id: string }>(rows)[0]!.id;
 }
 
+/**
+ * First visit: the household (signed-in user as owner) and the baby, in the caller's transaction
+ * so a failure leaves neither behind. Returns null when the user already has a household (a form
+ * sent twice must not create a second one).
+ */
+export async function setUpMyHousehold(
+  db: Db,
+  input: { householdName: string; displayName: string; babyName: string; birthDate: string },
+): Promise<{ householdId: string; babyId: string } | null> {
+  if ((await loadMyHouseholds(db)).length > 0) return null;
+  const householdId = await createMyHousehold(db, {
+    name: input.householdName,
+    displayName: input.displayName,
+  });
+  const babyId = await createBaby(db, {
+    householdId,
+    name: input.babyName,
+    birthDate: input.birthDate,
+  });
+  return { householdId, babyId };
+}
+
 export interface HouseholdOverview {
   id: string;
   name: string;
+  /** IANA time zone of the household ("today" for ages and plans). */
+  timezone: string;
   members: { userId: string; role: MemberRole; displayName: string | null }[];
   babies: { id: string; name: string; birthDate: string }[];
   /** Invitations still waiting: not accepted and not expired. */
@@ -77,7 +101,7 @@ export async function loadHouseholdOverview(
       ),
     )
     .orderBy(asc(householdInvite.createdAt), asc(householdInvite.id));
-  return { id: row.id, name: row.name, members, babies, openInvites };
+  return { id: row.id, name: row.name, timezone: row.timezone, members, babies, openInvites };
 }
 
 /** A new invitation link code for the household (valid 7 days, for one person). */
