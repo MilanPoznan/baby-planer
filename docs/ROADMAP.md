@@ -31,8 +31,10 @@ Svaki milestone ima kriterijum završetka. Radi se redom; M0–M2 ne zahtevaju n
 - **Gotovo kad:** plan generisan iz baze i snimljen; isti seed reprodukuje isti plan.
 
 ## M4 — Auth, domaćinstvo, RLS (traži Supabase nalog)
-- Magic link prijava, kreiranje domaćinstva, pozivnica (kod/link), profil deteta
-- RLS politike + testovi izolacije domaćinstava
+- Magic link prijava, kreiranje domaćinstva, pozivnica (kod/link), profil deteta ✅ (kod)
+- RLS politike + testovi izolacije domaćinstava ✅
+- Ostalo: migracije i seed na Supabase (`pnpm db:migrate --remote`, `db:seed --remote`) i proba
+  prijave uživo, čim veza sa bazom proradi
 - **Gotovo kad:** dva naloga u istom domaćinstvu vide ista podatke; treći nalog ne vidi ništa.
 
 ## M5 — UI za planiranje (mobile-first)

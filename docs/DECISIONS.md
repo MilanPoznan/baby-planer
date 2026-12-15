@@ -3,6 +3,33 @@
 Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 "Vlasnik" = vlasnik proizvoda; "dev" = sitnica koju je odlučio razvoj (može se promeniti na zahtev).
 
+## 2026-12-15 — M4: prijava, domaćinstvo, pozivnice, RLS
+
+**Vlasnik**
+- Model prijave i pozivnica: "super" (magic link na email, domaćinstvo, link za drugog roditelja).
+- Nema mobilne (React Native) aplikacije za početak: web mora da bude **responsive** (telefon prvo).
+
+**Dev (sitnice; menjaju se na zahtev)**
+- Bezbednost na nivou baze (RLS), ne samo u kodu: server se kači kao vlasnik baze, ali sav kod
+  aplikacije ide kroz `withUser` → `asUser` (uloga `authenticated` + id iz proverene sesije). Greška u
+  kodu ne može da pokaže tuđe domaćinstvo. Isti RLS štiti i direktan pristup Supabase API-ju.
+- Pozivnica: link `/invite/<kod>`, važi 7 dana, za jednu osobu; može ih biti više otvorenih.
+  Ime domaćinstva se ne vidi pre prihvatanja (RLS), pa strana poziva ima opšti tekst.
+- Prvo podešavanje (domaćinstvo + ime roditelja + beba) je jedan korak u jednoj transakciji; dvaput
+  poslata forma ne pravi drugo domaćinstvo. Datum rođenja: ne u budućnosti, najviše 4 godine unazad.
+- Ako je korisnik u više domaćinstava (npr. sam napravio svoje pa prihvatio poziv), početna strana
+  prikazuje sva, jedno ispod drugog. Izbor "aktivnog" domaćinstva čeka M5 ako zatreba.
+- Prijava: `proxy.ts` (Next 16 ime za middleware) osvežava sesiju i šalje neprijavljene na `/login`,
+  uz povratak na traženu stranu (`?next=`, samo adrese unutar aplikacije). `/auth/confirm` prima i
+  podrazumevani Supabase link (`?code=`, radi u istom pregledaču) i `?token_hash=` (radi na svakom
+  uređaju, uz izmenjen email šablon).
+- `.env` ključevi: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_DB_URL`
+  (session pooler, port 5432); primer u `.env.example`. Lozinka baze se u URL-u automatski kodira
+  (specijalni znakovi rade kako su upisani). Skripte nikad ne ispisuju URL ni poruku greške veze,
+  samo kod ("pogrešna lozinka").
+- `pnpm db:migrate --remote`, `db:seed --remote`, `db:check` za Supabase; bez `--remote` sve ostaje
+  lokalno (PGlite).
+
 ## 2026-12-14 — Meso u planu, redosled ocena
 
 **Vlasnik**

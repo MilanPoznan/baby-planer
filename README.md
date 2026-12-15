@@ -11,7 +11,8 @@ Potrebno: Node.js ≥ 20.9 i pnpm 10.
 
 ```bash
 pnpm install
-pnpm dev            # http://localhost:3000
+cp .env.example .env   # pa upiši vrednosti iz Supabase projekta
+pnpm dev               # http://localhost:3000
 ```
 
 ## Komande
@@ -38,6 +39,9 @@ pnpm dev            # http://localhost:3000
 | `pnpm db:seed` | upiši sastojke i recepte iz `data/seed` u bazu (ponovno pokretanje menja samo izmenjeno) |
 | `pnpm db:demo` | probna porodica u bazi + plan iz baze, snimljen, i provera da isti seed daje isti plan |
 | `pnpm db:demo --seed=12` | novi plan za istu nedelju (stari se arhivira) |
+| `pnpm db:check` | proveri vezu sa Supabase bazom (bez ispisa lozinke) |
+| `pnpm db:migrate --remote` | primeni migracije na Supabase bazu |
+| `pnpm db:seed --remote` | upiši sastojke i recepte u Supabase bazu |
 | `pnpm db:generate` | nova migracija posle izmene `src/db/schema.ts` (za programere) |
 
 ## Struktura
@@ -46,6 +50,8 @@ pnpm dev            # http://localhost:3000
 src/domain/   poslovna logika: čist, deterministički TypeScript (bez Next/Supabase/Date.now/Math.random)
 src/db/       Drizzle šema, migracije, repository (baza ↔ domen), testovi na PGlite-u
 src/app/      Next.js UI i server actions (bez poslovnih pravila)
+src/server/   serverski pomoćnici za app: Supabase sesija, trenutni korisnik, baza kao korisnik (RLS)
+src/lib/      male čiste pomoćne funkcije (forme, putanje prijave, datumi)
 src/i18n/     svi UI tekstovi (srpski, latinica)
 data/seed/    sistemski sastojci i recepti (JSON, od M1)
 docs/         proizvod, poslovna pravila, model podataka, roadmap, odluke
