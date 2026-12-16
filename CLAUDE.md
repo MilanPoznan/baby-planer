@@ -73,10 +73,13 @@ pnpm test:quick     # testovi sa 20 umesto 200 seed-ova (brzo, lokalno)
 pnpm db:generate    # nova migracija iz src/db/schema.ts (posle svake izmene šeme; CI proverava)
 pnpm db:migrate     # primeni migracije na lokalnu bazu (PGlite u .pglite/dev; `rm -rf .pglite` = reset)
 pnpm db:seed        # idempotentan upis data/seed u lokalnu bazu
+pnpm db:check       # veza sa Supabase bazom (SUPABASE_DB_URL u .env); `db:migrate|db:seed --remote` = Supabase
 pnpm db:demo        # probna porodica + plan iz baze, snimljen; provera da isti seed daje isti plan
 ```
 DB testovi (`src/db/*.test.ts`) rade na PGlite-u u memoriji — ne treba server ni nalog.
 U transakciji uvek koristiti `tx`, nikad spoljni `db` (PGlite ima jednu konekciju ⇒ zaglavi se).
+App kod (server actions, stranice) ide u bazu **samo** kroz `withUser(user, fn)` iz `src/server/db.ts`
+(RLS kao prijavljeni korisnik). Nikad ne štampati `.env` vrednosti ni poruke grešaka veze (sadrže URL).
 
 Odluke donete usput (sa datumom i razlogom) beleže se u `docs/DECISIONS.md`.
 

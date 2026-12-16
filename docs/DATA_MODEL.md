@@ -6,8 +6,11 @@ Konvencije: `snake_case`, `uuid` PK (`gen_random_uuid()`), `created_at timestamp
 
 **Implementacija (M3):** šema je `src/db/schema.ts`, migracije `src/db/migrations` (`pnpm db:generate`),
 repository sloj `src/db/*.ts` mapira redove ↔ domenske tipove. Lokalna baza i testovi: PGlite (Postgres u
-WebAssembly-ju, bez servera); od M4 Supabase. Kolone sa korisnikom (`created_by`, `given_by`, `user_id`…)
-su obični `uuid` do M4, kada dobijaju vezu na `auth.users`. CI proverava da migracije odgovaraju šemi.
+WebAssembly-ju, bez servera); aplikacija i `--remote` skripte koriste Supabase. Kolone sa korisnikom
+(`created_by`, `given_by`, `checked_by`…) su veza na Supabase `auth.users` (brisanje naloga → `null`;
+`household_member.user_id` → briše se članstvo). PGlite dobija mali "Supabase shim" (`auth.users`,
+`auth.uid()`, uloge `anon`/`authenticated`) pre migracija, pa iste migracije rade na oba mesta.
+CI proverava da migracije odgovaraju šemi.
 
 ## Katalog (sistemski, čitljiv svima, piše samo seed/admin)
 
@@ -41,7 +44,12 @@ su obični `uuid` do M4, kada dobijaju vezu na `auth.users`. CI proverava da mig
 
 ### `household`
 id, name, timezone default 'Europe/Belgrade', created_by, created_at.
-`invite_code` (unique, rotira) se dodaje u M4, zajedno sa tokom pozivnice.
+
+### `household_invite` (M4)
+id, household_id, code (unique, 32 heks znaka, generiše baza), created_by, created_at,
+expires_at default `now() + 7 dana`, accepted_by, accepted_at. Link `/invite/<code>` važi 7 dana i za
+**jednu** osobu; član domaćinstva koji otvori svoj link ga ne troši. Prihvata se samo kroz
+`accept_invite()` (vidi RLS).
 
 ### `household_member`
 household_id, user_id (Supabase `auth.users`), role (`owner|member`), display_name, joined_at. PK (household_id, user_id).
@@ -119,14 +127,25 @@ UNIQUE (plan_id, ingredient_id, unit) WHERE source='plan'; FK (plan_id, househol
 CHECK: `plan` stavka ima sastojak i jedinicu, `manual` stavka ima `label`.
 Realtime uključen za ovu tabelu i `plan_item`.
 
-## RLS (osnova)
-- Pomoćna funkcija `is_household_member(hid uuid)` (SECURITY DEFINER) — proverava `household_member`.
-- Tabele sa `household_id`: SELECT/INSERT/UPDATE/DELETE samo ako `is_household_member(household_id)`.
-- `baby_*`, `plan`, `plan_item`, `meal_feedback`, `shopping_item`: preko `baby.household_id`/`plan.household_id`.
-- `recipe`: SELECT ako `household_id IS NULL` ili član; INSERT/UPDATE samo za svoje domaćinstvo; sistemske ne menja klijent.
-- `ingredient`: SELECT svima; INSERT korisničkih (`household_id` = svoje, `status='unverified'`); sistemske ne menja klijent.
-- Pridruživanje domaćinstvu po `invite_code` ide kroz server action / RPC (ne direktan INSERT).
-- Obavezni RLS testovi: korisnik A ne vidi ništa od domaćinstva B.
+## RLS (M4, migracija `0004_rls.sql`)
+- RLS je uključen na **svim** tabelama; view `recipe_allergen` čita sa pravima pozivaoca (`security_invoker`).
+- Pomoćne funkcije (SECURITY DEFINER, `search_path = ''`): `is_household_member`, `is_household_owner`,
+  `is_baby_member`, `is_plan_member`, `can_read_recipe`, `can_write_recipe`.
+- `household`: čitaju i menjaju članovi, briše samo vlasnik. `household_member`: čitaju članovi; izlazi
+  se sam (ili vlasnik uklanja); **nema** direktnog upisa ni promene uloge.
+- U domaćinstvo se ulazi samo kroz `create_household(name, display_name)` (pravi domaćinstvo, pozivalac
+  je vlasnik) i `accept_invite(code, display_name)` (greške `INVITE_NOT_FOUND|INVITE_USED|INVITE_EXPIRED`).
+  Obe smeju samo prijavljeni (`authenticated`), ne `anon`.
+- `baby_*`, `plan`, `plan_item`, `meal_feedback`, `shopping_item`: preko bebe/plana do domaćinstva.
+- `recipe`/`ingredient`: SELECT ako `household_id IS NULL` (sistemski) ili član; upis samo za svoje
+  domaćinstvo; sistemske piše samo seed (vlasnik baze).
+- Neprijavljeni (`anon`) ne vide ništa, ni katalog.
+- **Kako app poštuje RLS:** server se na bazu kači kao vlasnik baze, pa sav kod aplikacije ide kroz
+  `withUser(user, fn)` → `asUser` (`src/db/as-user.ts`): transakcija sa `role authenticated` i
+  `request.jwt.claims.sub = user.id`, isto kao Supabase. `user.id` dolazi iz proverene sesije
+  (`auth.getClaims()`), nikad iz forme.
+- Testovi (`src/db/rls.test.ts`): dva roditelja vide iste podatke, treći nalog ne vidi i ne menja ništa,
+  pozivnice (jednokratne, 7 dana), nema samounapređenja u vlasnika.
 
 ## Seed (`data/seed/`)
 - `ingredients.json` — katalog (slug, nameSr, category, allergens, minAgeMonths, flags, defaultUnit…)

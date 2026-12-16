@@ -9,6 +9,8 @@ import type {
 } from "@/domain/enums";
 import type { Rule } from "@/domain/rules";
 import type { ScoreRule } from "@/domain/score";
+import type { FieldError } from "@/lib/forms";
+import type { InviteError } from "@/db/households";
 
 /**
  * All user-facing UI strings live here (Serbian, Latin script).
@@ -26,6 +28,80 @@ export const sr = {
   },
   disclaimer: {
     short: "Aplikacija ne zamenjuje savet pedijatra. Alergeni i uzrasna pravila su opšte smernice.",
+  },
+  common: {
+    loading: "Učitavam…",
+  },
+  forms: {
+    errors: {
+      required: "Obavezno polje.",
+      too_long: "Najviše 60 znakova.",
+      invalid_email: "Ovo ne liči na email adresu.",
+      invalid_date: "Datum nije ispravan: ne može u budućnosti ni pre više od 4 godine.",
+    } satisfies Record<FieldError, string>,
+    failed: "Nije uspelo. Pokušaj ponovo za minut.",
+  },
+  auth: {
+    title: "Prijava",
+    intro: "Upiši svoj email. Poslaćemo ti link za prijavu, bez lozinke.",
+    email: "Email",
+    emailPlaceholder: "ime@primer.com",
+    send: "Pošalji link za prijavu",
+    sending: "Šaljem…",
+    sentTitle: "Proveri email",
+    sent: (email: string) => `Poslali smo link na ${email}. Otvori ga na ovom uređaju.`,
+    sentHint: "Ako ga ne vidiš za par minuta, pogledaj i spam. Link važi sat vremena.",
+    sendAgain: "Pošalji ponovo",
+    rateLimited: "Previše pokušaja za kratko vreme. Sačekaj par minuta pa probaj ponovo.",
+    linkInvalid: "Link za prijavu nije važeći ili je istekao. Pošalji novi.",
+    account: "Nalog",
+    signOut: "Odjavi se",
+  },
+  setup: {
+    title: "Dobro došli!",
+    intro:
+      "Napravite domaćinstvo i profil bebe. Drugog roditelja pozivate linkom odmah posle ovog koraka.",
+    householdName: "Naziv domaćinstva",
+    householdNamePlaceholder: "npr. Porodica Petrović",
+    displayName: "Tvoje ime",
+    displayNamePlaceholder: "npr. Ana",
+    babyName: "Ime bebe",
+    birthDate: "Datum rođenja bebe",
+    submit: "Napravi domaćinstvo",
+    submitting: "Pravim…",
+  },
+  household: {
+    members: "Roditelji",
+    babies: "Beba",
+    you: "ti",
+    unnamedMember: "Roditelj",
+    born: "Rođenje",
+    ageMonths: (months: number) => `${months} mes.`,
+    invite: {
+      title: "Pozovi drugog roditelja",
+      intro:
+        "Napravi link i pošalji ga (Viber, WhatsApp, SMS). Važi 7 dana i može da ga iskoristi jedna osoba.",
+      create: "Napravi link za poziv",
+      creating: "Pravim…",
+      copy: "Kopiraj",
+      copied: "Kopirano",
+      share: "Pošalji",
+      shareText: "Pridruži mi se u Beba Planeru:",
+      validUntil: (date: string) => `Važi do ${date}`,
+    },
+  },
+  invite: {
+    title: "Poziv u domaćinstvo",
+    intro: "Pozvani ste da zajedno sa drugim roditeljem planirate obroke za bebu.",
+    displayName: "Tvoje ime",
+    displayNamePlaceholder: "npr. Marko",
+    accept: "Prihvati poziv",
+    accepting: "Prihvatam…",
+    errors: {
+      INVITE_NOT_FOUND: "Ovaj poziv ne postoji. Proveri da li je link ceo.",
+      INVITE_USED: "Ovaj poziv je već iskorišćen. Zatraži novi link.",
+      INVITE_EXPIRED: "Poziv je istekao (važi 7 dana). Zatraži novi link.",
+    } satisfies Record<InviteError, string>,
   },
   labels: {
     allergens: {
