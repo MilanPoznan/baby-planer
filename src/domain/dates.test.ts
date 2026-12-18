@@ -6,6 +6,7 @@ import {
   daysInMonth,
   fullMonthsBetween,
   parseLocalDate,
+  startOfWeek,
 } from "./dates";
 
 describe("parseLocalDate", () => {
@@ -85,5 +86,13 @@ describe("daysBetween / addDays / dayOfWeek", () => {
     expect(dayOfWeek("2026-12-07")).toBe(0); // Monday
     expect(dayOfWeek("2026-12-09")).toBe(2); // Wednesday
     expect(dayOfWeek("2026-12-13")).toBe(6); // Sunday
+  });
+});
+
+describe("startOfWeek", () => {
+  it("returns the Monday of the week, across month and year boundaries", () => {
+    expect(startOfWeek("2026-12-18")).toBe("2026-12-14"); // Friday
+    expect(startOfWeek("2026-12-14")).toBe("2026-12-14"); // Monday itself
+    expect(startOfWeek("2027-01-03")).toBe("2026-12-28"); // Sunday
   });
 });

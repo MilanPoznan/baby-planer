@@ -191,3 +191,23 @@ export function loadRecipesByIds(db: Db, ids: readonly string[]): Promise<Recipe
 export function loadSystemRecipes(db: Db): Promise<RecipeRecord[]> {
   return loadRecipeRecords(db, isNull(recipe.householdId));
 }
+
+/** One recipe by slug in any status, or null when it doesn't exist or isn't visible to the user. */
+export async function loadRecipeBySlug(db: Db, slug: string): Promise<RecipeRecord | null> {
+  const [record] = await loadRecipeRecords(db, eq(recipe.slug, slug));
+  return record ?? null;
+}
+
+/** Catalog entries by slug (the ingredients of a few recipes), ordered by slug. */
+export async function loadIngredientsBySlugs(
+  db: Db,
+  slugs: readonly string[],
+): Promise<Ingredient[]> {
+  if (slugs.length === 0) return [];
+  const rows = await db
+    .select()
+    .from(ingredient)
+    .where(inArray(ingredient.slug, [...new Set(slugs)]))
+    .orderBy(asc(ingredient.slug));
+  return rows.map(toIngredient);
+}

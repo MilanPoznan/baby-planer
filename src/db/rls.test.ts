@@ -233,7 +233,7 @@ describe("invitations", () => {
 describe("allergen screen", () => {
   it("both parents see the baby's allergen statuses, an outsider sees nothing", async () => {
     const forB = await asB((tx) => loadBabyAllergens(tx, babyId));
-    expect(forB).toMatchObject({ id: babyId, name: "Beba" });
+    expect(forB).toMatchObject({ id: babyId, name: "Beba", timezone: "Europe/Belgrade" });
     expect(forB!.statuses).toMatchObject({ egg: "introduced_ok", peanut: "avoid" });
     const overview = await asA((tx) => loadHouseholdOverview(tx, householdId, NOW));
     expect(overview!.babies[0]!.allergens).toEqual(forB!.statuses);

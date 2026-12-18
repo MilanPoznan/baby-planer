@@ -68,3 +68,8 @@ export function addDays(value: LocalDate, days: number): LocalDate {
 export function dayOfWeek(value: LocalDate): number {
   return (new Date(toEpochDay(value) * MS_PER_DAY).getUTCDay() + 6) % 7;
 }
+
+/** Monday of the week `value` falls in (the planner's `weekStart`). */
+export function startOfWeek(value: LocalDate): LocalDate {
+  return addDays(value, -dayOfWeek(value));
+}

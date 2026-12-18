@@ -26,11 +26,17 @@ import {
 } from "@/domain/enums";
 import { explainPlan, generatePlan, swapSlot } from "@/domain/planner";
 import type { SlotDiagnosis } from "@/domain/rules";
-import type { ScoreLine, ScoreRule } from "@/domain/score";
+import type { ScoreLine } from "@/domain/score";
 import { buildShoppingList } from "@/domain/shopping";
 import { stageForAgeMonths } from "@/domain/stages";
 import { messages } from "@/i18n";
-import { formatAmount } from "@/i18n/format";
+import {
+  formatAmount,
+  formatGoal,
+  formatNumber as num,
+  formatSlotDiagnosis,
+  formatWeekDay,
+} from "@/i18n/format";
 import { loadSeed } from "@/seed/load";
 
 const L = messages.labels;
@@ -122,29 +128,15 @@ const input: PlannerInput = {
 };
 
 // ── Output helpers
-const num = (n: number) => String(Math.round(n * 100) / 100).replace(".", ",");
-const dateLabel = (day: number) => {
-  const [, month, dayOfMonth] = addDays(weekStart, day).split("-");
-  return `${L.days[day]} ${dayOfMonth}.${month}.`;
-};
+const dateLabel = (day: number) => formatWeekDay(weekStart, day);
 const allergenList = (items: readonly Allergen[]) =>
   items.map((a) => L.allergens[a]).join(", ") || "—";
 
-function printDiagnosis(d: SlotDiagnosis) {
-  const reasons = Object.entries(d.excludedBy)
-    .sort((a, b) => b[1] - a[1])
-    .map(([rule, n]) => `${n}× ${P.rules[rule as keyof typeof P.rules]}`)
-    .join("; ");
-  console.log(
-    `  ${dateLabel(d.day)} — ${L.slots[d.slot]}: od ${d.considered} recepata nijedan ne može (${reasons})`,
-  );
-}
+const printDiagnosis = (d: SlotDiagnosis) => console.log(`  ${formatSlotDiagnosis(d, weekStart)}`);
 
-const AT_MOST: readonly ScoreRule[] = ["main_overuse", "ingredient_overuse", "rice_limit"];
 function goalLine(line: ScoreLine) {
-  const op = line.rule === "fish_target" ? "=" : AT_MOST.includes(line.rule) ? "≤" : "≥";
-  const mark = line.met ? "✓" : "✗";
-  return `  ${mark} ${P.goals[line.rule]}: ${num(line.actual)} (cilj ${op} ${line.target})`;
+  const { label, value } = formatGoal(line);
+  return `  ${line.met ? "✓" : "✗"} ${label}: ${value}`;
 }
 
 // ── Generate (and optionally swap)

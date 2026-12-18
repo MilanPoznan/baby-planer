@@ -89,7 +89,8 @@ export interface PlannerContext {
   oilyFishAvailable: boolean;
 }
 
-const BLOCKING_STATUSES: readonly AllergenStatus[] = ["avoid", "reaction"];
+/** Statuses that keep an allergen out of every plan (§3, §7). */
+export const BLOCKING_STATUSES: readonly AllergenStatus[] = ["avoid", "reaction"];
 const ANIMAL_SOURCES: readonly IngredientCategory[] = ["meat", "fish", "egg"];
 
 function latestFeedback(entries: readonly FeedbackEntry[]): FeedbackEntry | undefined {

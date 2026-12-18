@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { DEFAULT_PLANNER_CONFIG } from "@/domain/config";
 import { addDays } from "@/domain/dates";
 import { generatePlan } from "@/domain/planner";
-import { FACTS, SEED, WEEK, allIntroduced, seedInput } from "@/seed/planner-fixture";
+import { FACTS, RECIPES, SEED, WEEK, allIntroduced, seedInput } from "@/seed/planner-fixture";
 import {
   addFeedback,
   excludeIngredient,
@@ -12,8 +12,9 @@ import {
   setIntroductionPaused,
   setMeatMealsPerWeek,
 } from "./babies";
+import { loadIngredientsBySlugs, loadRecipeBySlug } from "./catalog";
 import type { Db } from "./client";
-import { generateAndSavePlan, loadPlannerInput } from "./planning";
+import { generateAndSavePlan, loadPlannerInput, loadWeekPlan } from "./planning";
 import { loadActivePlan, loadPlan, updatePlanItem } from "./plans";
 import * as t from "./schema";
 import { PARENT_A, createFamily, openSeededDb } from "./test-db";
@@ -283,5 +284,81 @@ describe("changing and regenerating a saved plan", () => {
     const result = await generateAndSavePlan(db, { babyId, weekStart: WEEK, seed: 1 });
     expect(result).toMatchObject({ ok: false, error: { code: "NOT_ENOUGH_RECIPES" } });
     expect(await loadActivePlan(db, babyId, WEEK)).toBeNull();
+  });
+});
+
+describe("plan screen", () => {
+  it("a week without a plan has none; a saved plan shows its meals, goals and no marks", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const baby = { id: babyId, statuses: STATUSES };
+    expect(await loadWeekPlan(db, baby, WEEK)).toBeNull();
+
+    const result = await generated(babyId);
+    const week = (await loadWeekPlan(db, baby, WEEK))!;
+    expect(week.id).toBe(result.planId);
+    expect(
+      week.meals.map(({ day, slot, recipe, locked }) => ({
+        day,
+        slot,
+        recipe: recipe.slug,
+        locked,
+      })),
+    ).toEqual(result.items);
+    const first = week.meals[0]!;
+    expect(first.recipe).toEqual({
+      slug: first.recipe.slug,
+      name: RECIPES.get(first.recipe.slug)!.name,
+      prepMinutes: RECIPES.get(first.recipe.slug)!.prepMinutes,
+    });
+    expect(
+      week.meals.every((m) => m.newAllergens.length === 0 && m.blockedAllergens.length === 0),
+    ).toBe(true);
+    expect(week.firstOffered).toEqual([]);
+    expect(week.goals.length).toBeGreaterThan(0);
+    expect(week.goals.every((g) => g.met !== null)).toBe(true);
+  });
+
+  it("marks use the current statuses: a later reaction flags the meal, unknown is offered first", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    await generated(babyId);
+    const withEgg = (slug: string) => FACTS.get(slug)!.allergens.includes("egg");
+
+    const reaction = (await loadWeekPlan(
+      db,
+      { id: babyId, statuses: { ...STATUSES, egg: "reaction" } },
+      WEEK,
+    ))!;
+    const eggMeals = reaction.meals.filter((m) => withEgg(m.recipe.slug));
+    expect(eggMeals.length).toBeGreaterThan(0);
+    expect(eggMeals.every((m) => m.blockedAllergens.includes("egg"))).toBe(true);
+    expect(reaction.meals.filter((m) => m.blockedAllergens.length > 0)).toEqual(eggMeals);
+
+    const unknown = (await loadWeekPlan(
+      db,
+      { id: babyId, statuses: { ...STATUSES, egg: "unknown" } },
+      WEEK,
+    ))!;
+    expect(unknown.firstOffered).toEqual([
+      { allergen: "egg", day: Math.min(...eggMeals.map((m) => m.day)) },
+    ]);
+  });
+
+  it("loads one recipe by slug with its ingredients; an unknown slug is null", async () => {
+    const slug = "ovsena-kasa-sa-bananom";
+    const record = (await loadRecipeBySlug(db, slug))!;
+    // The legacy prototype id stays in the JSON only.
+    expect({ ...record.recipe, legacyId: "d01" }).toEqual(RECIPES.get(slug));
+    expect(await loadRecipeBySlug(db, "nema-ga")).toBeNull();
+    const ingredients = await loadIngredientsBySlugs(
+      db,
+      record.recipe.ingredients.map((i) => i.ingredient),
+    );
+    expect(ingredients.map((i) => i.slug)).toEqual(
+      SEED.ingredients
+        .filter((i) => record.recipe.ingredients.some((r) => r.ingredient === i.slug))
+        .map((i) => i.slug)
+        .sort(),
+    );
+    expect(await loadIngredientsBySlugs(db, [])).toEqual([]);
   });
 });
