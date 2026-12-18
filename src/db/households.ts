@@ -1,7 +1,8 @@
 import { and, asc, eq, gt, isNull, sql } from "drizzle-orm";
 import type { Db } from "./client";
+import type { Allergen, AllergenStatus } from "@/domain/enums";
 import { createBaby, type MemberRole } from "./babies";
-import { baby, household, householdInvite, householdMember } from "./schema";
+import { baby, babyAllergenStatus, household, householdInvite, householdMember } from "./schema";
 
 /**
  * Households, members and invitations as the signed-in user (M4). Call these inside `asUser`:
@@ -63,7 +64,13 @@ export interface HouseholdOverview {
   /** IANA time zone of the household ("today" for ages and plans). */
   timezone: string;
   members: { userId: string; role: MemberRole; displayName: string | null }[];
-  babies: { id: string; name: string; birthDate: string }[];
+  babies: {
+    id: string;
+    name: string;
+    birthDate: string;
+    /** Empty until a parent fills in the allergen screen; missing allergens are `unknown`. */
+    allergens: Partial<Record<Allergen, AllergenStatus>>;
+  }[];
   /** Invitations still waiting: not accepted and not expired. */
   openInvites: { code: string; expiresAt: Date }[];
 }
@@ -85,11 +92,26 @@ export async function loadHouseholdOverview(
     .from(householdMember)
     .where(eq(householdMember.householdId, householdId))
     .orderBy(asc(householdMember.joinedAt), asc(householdMember.userId));
-  const babies = await db
+  const babyRows = await db
     .select({ id: baby.id, name: baby.name, birthDate: baby.birthDate })
     .from(baby)
     .where(eq(baby.householdId, householdId))
     .orderBy(asc(baby.createdAt), asc(baby.id));
+  const statuses = await db
+    .select({
+      babyId: babyAllergenStatus.babyId,
+      allergen: babyAllergenStatus.allergen,
+      status: babyAllergenStatus.status,
+    })
+    .from(babyAllergenStatus)
+    .innerJoin(baby, eq(baby.id, babyAllergenStatus.babyId))
+    .where(eq(baby.householdId, householdId));
+  const babies = babyRows.map((b) => ({
+    ...b,
+    allergens: Object.fromEntries(
+      statuses.filter((s) => s.babyId === b.id).map((s) => [s.allergen, s.status]),
+    ) as Partial<Record<Allergen, AllergenStatus>>,
+  }));
   const openInvites = await db
     .select({ code: householdInvite.code, expiresAt: householdInvite.expiresAt })
     .from(householdInvite)

@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { Suspense } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { fullMonthsBetween } from "@/domain/dates";
+import { ALLERGEN_STATUSES, ALLERGENS } from "@/domain/enums";
 import { loadHouseholdOverview, loadMyHouseholds, type HouseholdOverview } from "@/db/households";
 import { messages as m } from "@/i18n";
 import { localDateIn } from "@/lib/local-date";
@@ -93,12 +95,15 @@ function HouseholdCard({
         <h3 className="text-sm font-medium text-muted-foreground">{m.household.babies}</h3>
         <ul className="flex flex-col gap-2">
           {overview.babies.map((baby) => (
-            <li key={baby.id} className="flex items-baseline justify-between rounded-lg border p-3">
-              <span className="font-medium">{baby.name}</span>
-              <span className="text-sm text-muted-foreground">
-                {birthDate(baby.birthDate)} ·{" "}
-                {m.household.ageMonths(fullMonthsBetween(baby.birthDate, today))}
-              </span>
+            <li key={baby.id} className="flex flex-col gap-3 rounded-lg border p-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-medium">{baby.name}</span>
+                <span className="text-sm text-muted-foreground">
+                  {birthDate(baby.birthDate)} ·{" "}
+                  {m.household.ageMonths(fullMonthsBetween(baby.birthDate, today))}
+                </span>
+              </div>
+              <BabyAllergens baby={baby} />
             </li>
           ))}
         </ul>
@@ -139,5 +144,39 @@ function HouseholdCard({
         </form>
       </div>
     </section>
+  );
+}
+
+/** The allergen summary of a baby, or a prompt to fill it in before the first plan. */
+function BabyAllergens({ baby }: { baby: HouseholdOverview["babies"][number] }) {
+  const href = `/babies/${baby.id}/allergens`;
+  if (Object.keys(baby.allergens).length === 0) {
+    return (
+      <div className="flex flex-col gap-2 rounded-lg bg-amber-50 p-3 text-sm dark:bg-amber-950/40">
+        <p>{m.allergens.missing(baby.name)}</p>
+        <Link href={href} className={buttonVariants({ className: "h-10 text-base" })}>
+          {m.allergens.fill}
+        </Link>
+      </div>
+    );
+  }
+  const groups = ALLERGEN_STATUSES.map((status) => ({
+    status,
+    names: ALLERGENS.filter((a) => (baby.allergens[a] ?? "unknown") === status).map(
+      (a) => m.labels.allergens[a],
+    ),
+  })).filter((group) => group.names.length > 0);
+  return (
+    <div className="flex flex-col gap-1 text-sm">
+      {groups.map(({ status, names }) => (
+        <p key={status}>
+          <span className="text-muted-foreground">{m.allergens.summary[status]}:</span>{" "}
+          {names.join(", ")}
+        </p>
+      ))}
+      <Link href={href} className="self-start text-primary underline-offset-4 hover:underline">
+        {m.allergens.edit}
+      </Link>
+    </div>
   );
 }

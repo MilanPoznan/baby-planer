@@ -2,7 +2,7 @@ import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { WEEK, allIntroduced } from "@/seed/planner-fixture";
 import { asAnonymous, asUser } from "./as-user";
-import { createBaby, loadPlannerProfile, setAllergenStatuses } from "./babies";
+import { createBaby, loadBabyAllergens, loadPlannerProfile, setAllergenStatuses } from "./babies";
 import { loadPlannableRecipes } from "./catalog";
 import type { Db } from "./client";
 import {
@@ -230,6 +230,23 @@ describe("invitations", () => {
   });
 });
 
+describe("allergen screen", () => {
+  it("both parents see the baby's allergen statuses, an outsider sees nothing", async () => {
+    const forB = await asB((tx) => loadBabyAllergens(tx, babyId));
+    expect(forB).toMatchObject({ id: babyId, name: "Beba" });
+    expect(forB!.statuses).toMatchObject({ egg: "introduced_ok", peanut: "avoid" });
+    const overview = await asA((tx) => loadHouseholdOverview(tx, householdId, NOW));
+    expect(overview!.babies[0]!.allergens).toEqual(forB!.statuses);
+    expect(await asC((tx) => loadBabyAllergens(tx, babyId))).toBeNull();
+  });
+
+  it("parent B's change is what parent A sees", async () => {
+    await asB((tx) => setAllergenStatuses(tx, babyId, { sesame: "reaction" }));
+    expect((await asA((tx) => loadBabyAllergens(tx, babyId)))!.statuses.sesame).toBe("reaction");
+    await asB((tx) => setAllergenStatuses(tx, babyId, { sesame: "introduced_ok" }));
+  });
+});
+
 describe("first visit", () => {
   it("creates the household with the user as owner and the baby, once", async () => {
     const newcomer = "00000000-0000-4000-8000-00000000000d";
@@ -248,7 +265,10 @@ describe("first visit", () => {
       name: "Porodica D",
       timezone: "Europe/Belgrade",
       members: [{ userId: newcomer, role: "owner", displayName: "Dana" }],
-      babies: [{ id: created!.babyId, name: "Mia", birthDate: BIRTH_DATE_14_MONTHS }],
+      // No allergen statuses yet: the home screen asks for them before the first plan.
+      babies: [
+        { id: created!.babyId, name: "Mia", birthDate: BIRTH_DATE_14_MONTHS, allergens: {} },
+      ],
     });
     // The form sent twice: still one household.
     expect(await asD((tx) => setUpMyHousehold(tx, input))).toBeNull();

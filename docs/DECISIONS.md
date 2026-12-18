@@ -3,6 +3,20 @@
 Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 "Vlasnik" = vlasnik proizvoda; "dev" = sitnica koju je odlučio razvoj (može se promeniti na zahtev).
 
+## 2026-12-18 — M5, korak 1: alergeni bebe
+
+**Vlasnik**
+- Prvo M5 (ekran sa planom) na računaru, pa tek onda aplikacija na internetu (Vercel, mejl).
+
+**Dev (sitnice; menjaju se na zahtev)**
+- M5 ide u 5 koraka, svaki svoj PR: alergeni → nedeljni plan i recept → zameni/zaključaj/ponovo →
+  lista za kupovinu → ocene i "pojedeno".
+- Ekran "Alergeni" (`/babies/<id>/allergens`): za svih 9 alergena jedan od 4 statusa (§7); čuva se svih 9
+  odjednom. Bez ijednog sačuvanog statusa početna strana traži da se popuni pre prvog plana (BUSINESS_LOGIC
+  §7: bez toga planer za dete 12+ meseci najčešće nema plan). Nepopunjen alergen = `unknown`.
+- Tekstovi uz izbor objašnjavaju šta planer radi sa "još nije probano" (jedan nov, samo doručak / prepodnevna
+  užina / ručak, razmak 3 dana) i da "reakcija"/"izbegavamo" isključuje namirnicu uz savet pedijatra.
+
 ## 2026-12-15 — M4: prijava, domaćinstvo, pozivnice, RLS
 
 **Vlasnik**
