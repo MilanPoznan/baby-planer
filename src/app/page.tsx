@@ -104,6 +104,15 @@ function HouseholdCard({
                 </span>
               </div>
               <BabyAllergens baby={baby} />
+              <Link
+                href={`/babies/${baby.id}/plan`}
+                className={buttonVariants({
+                  variant: Object.keys(baby.allergens).length === 0 ? "outline" : "default",
+                  className: "h-11 text-base",
+                })}
+              >
+                {m.plan.open}
+              </Link>
             </li>
           ))}
         </ul>

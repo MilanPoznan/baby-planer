@@ -238,3 +238,12 @@ export function worsenedGoals(before: ScoreResult, after: ScoreResult): ScoreRul
   const metAfter = new Set(after.lines.filter((l) => l.met === true).map((l) => l.rule));
   return before.lines.filter((l) => l.met === true && !metAfter.has(l.rule)).map((l) => l.rule);
 }
+
+/** Goals whose `actual` must stay at or below the target (the rest are "at least", fish is exact). */
+const AT_MOST_GOALS: readonly ScoreRule[] = ["main_overuse", "ingredient_overuse", "rice_limit"];
+
+/** How a goal's `actual` is compared to its `target` (for showing goals to parents). */
+export function goalComparison(rule: ScoreRule): "at_least" | "at_most" | "exactly" {
+  if (rule === "fish_target") return "exactly";
+  return AT_MOST_GOALS.includes(rule) ? "at_most" : "at_least";
+}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { loadBabyAllergens } from "@/db/babies";
 import { messages as m } from "@/i18n";
+import { isUuid } from "@/lib/params";
 import { requireUser } from "@/server/auth";
 import { withUser } from "@/server/db";
 import { AllergenForm } from "./allergen-form";
@@ -24,8 +25,7 @@ export default function AllergensPage({ params }: PageProps<"/babies/[babyId]/al
 async function Allergens({ params }: Pick<PageProps<"/babies/[babyId]/allergens">, "params">) {
   const { babyId } = await params;
   const user = await requireUser(`/babies/${babyId}/allergens`);
-  // A malformed id is not a database error, just a page that doesn't exist.
-  if (!/^[0-9a-f-]{36}$/i.test(babyId)) notFound();
+  if (!isUuid(babyId)) notFound();
   const baby = await withUser(user, (tx) => loadBabyAllergens(tx, babyId));
   if (!baby) notFound();
 

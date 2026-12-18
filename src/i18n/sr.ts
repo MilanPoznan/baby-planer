@@ -12,6 +12,7 @@ import type { Rule } from "@/domain/rules";
 import type { ScoreRule } from "@/domain/score";
 import type { FieldError } from "@/lib/forms";
 import type { InviteError } from "@/db/households";
+import type { ProfileError } from "@/db/babies";
 
 /**
  * All user-facing UI strings live here (Serbian, Latin script).
@@ -112,6 +113,63 @@ export const sr = {
       reaction: "Reakcija",
       avoid: "Izbegava se",
     } satisfies Record<AllergenStatus, string>,
+  },
+  plan: {
+    title: (babyName: string) => `Plan obroka: ${babyName}`,
+    open: "Plan obroka",
+    back: "Početna",
+    thisWeek: "Ova nedelja",
+    nextWeek: "Sledeća nedelja",
+    empty: "Za ovu nedelju još nema plana.",
+    createHint:
+      "Planer bira recepte prema uzrastu, alergenima i pravilima raznovrsnosti. Plan odmah vide oba roditelja.",
+    create: "Napravi plan",
+    creating: "Pravim plan…",
+    allergensFirst:
+      "Alergeni još nisu označeni, pa ih planer sve smatra novim i plan verovatno neće uspeti. Prvo ih označi.",
+    today: "danas",
+    minutes: (n: number) => `${n} min`,
+    locked: "zaključano",
+    newAllergen: (names: string) => `prvi put: ${names}`,
+    blocked: (names: string) => `ne služiti: ${names}`,
+    blockedBanner:
+      "Neki obroci sadrže namirnicu koju ste posle pravljenja plana označili kao „Bila je reakcija“ ili „Izbegavamo“. Ne služite te obroke; zamena obroka stiže u sledećem koraku.",
+    firstOffered: (allergen: string) => `Prvi put: ${allergen}`,
+    // ⚠ needs review (pediatrician): general advice, BUSINESS_LOGIC §13.
+    firstOfferedAdvice:
+      "Pratite bebu nekoliko sati posle tog obroka. Ako primetite osip, otok, povraćanje ili neuobičajeno ponašanje, javite se pedijatru. Ako beba otežano diše ili joj otekne lice ili jezik, odmah pozovite hitnu pomoć (194).",
+    goalsTitle: (met: number, total: number) => `Ciljevi nedelje: ispunjeno ${met} od ${total}`,
+    goalComparison: { at_least: "≥", at_most: "≤", exactly: "=" },
+    goalValue: (actual: string, comparison: string, target: string) =>
+      `${actual} (cilj ${comparison} ${target})`,
+    failed: "Plan nije napravljen zbog greške. Pokušaj ponovo.",
+    /** Profile errors; planner errors are in `planner.errors`. */
+    errors: {
+      BABY_NOT_FOUND: "Beba nije pronađena.",
+      AGE_OUT_OF_RANGE: "Plan postoji za uzrast od 6 do 35 meseci.",
+    } satisfies Record<ProfileError["code"], string>,
+    emptySlots: "Ovi obroci ne mogu da se popune:",
+    diagnosis: (where: string, considered: number, reasons: string) =>
+      `${where}: od ${considered} recepata nijedan ne odgovara (${reasons})`,
+  },
+  recipe: {
+    back: "Nazad",
+    prep: (n: number) => `${n} min pripreme`,
+    servings: (n: number, word: string) => `Količine za ${n} ${word}`,
+    servingForms: ["porciju", "porcije", "porcija"] as const,
+    ingredients: "Sastojci",
+    steps: "Priprema",
+    allergens: "Alergeni",
+    contains: (names: string) => `Sadrži: ${names}`,
+    noAllergens: "Ne sadrži nijedan od 9 praćenih alergena.",
+    mayContain: (names: string) => `Može sadržati tragove: ${names}`,
+    choking: "Pazite na gušenje",
+    chokingNote:
+      "Iseći ili izgnječiti na odgovarajući način za uzrast. Dete jede sedeći, uvek uz odraslu osobu.",
+    stageNote: (stage: string) => `Za uzrast ${stage}`,
+    texture: "Tekstura",
+    portion: "Porcija",
+    needsReview: "Recept još nije pregledao pedijatar ili nutricionista.",
   },
   invite: {
     title: "Poziv u domaćinstvo",

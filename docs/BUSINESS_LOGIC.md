@@ -266,6 +266,9 @@ Validacija (Zod + domain):
 - Pri registraciji: "Aplikacija ne zamenjuje savet pedijatra. Alergeni i uzrasna pravila su opšte smernice."
 - Na receptu sa rizikom od gušenja: "Iseći/izgnječiti na odgovarajući način…"
 - Na prvoj upotrebi novog alergena: poruka sa savetom o praćenju i kada se obratiti lekaru.
+  Oznake "prvi put" računaju se iz **trenutnih** statusa bebe, ne iz statusa u trenutku pravljenja plana.
+- Ako je alergen posle pravljenja plana označen kao `reaction`/`avoid`, svaki obrok sa njim u tom planu
+  dobija upozorenje "ne služiti" dok se ne zameni (planer ga nikad ne bi stavio, §3).
 - Svaki recept `needs_review` ima diskretnu oznaku dok nije pregledan (vidljivo samo adminu/test režimu).
 
 ## 14. Testovi koje logika MORA imati

@@ -1,11 +1,18 @@
 import { DEFAULT_PLANNER_CONFIG, type PlannerConfig } from "@/domain/config";
 import type { LockedSlot, PlanItem, PlannerInput } from "@/domain/context";
 import type { LocalDate } from "@/domain/dates";
-import { buildCatalog } from "@/domain/derive";
+import { buildCatalog, deriveRecipeFacts } from "@/domain/derive";
+import type { Allergen, AllergenStatus, Slot } from "@/domain/enums";
+import { markPlanAllergens } from "@/domain/plan-marks";
 import { generatePlan, type PlannerError, type PlanWarning } from "@/domain/planner";
-import type { ScoreResult } from "@/domain/score";
+import type { ScoreLine, ScoreResult } from "@/domain/score";
 import { loadPlannerProfile, type ProfileError } from "./babies";
-import { loadIngredients, loadPlannableRecipes } from "./catalog";
+import {
+  loadIngredients,
+  loadIngredientsBySlugs,
+  loadPlannableRecipes,
+  loadRecipesByIds,
+} from "./catalog";
 import type { Db } from "./client";
 import { loadActivePlan, savePlan } from "./plans";
 
@@ -94,5 +101,68 @@ export async function generateAndSavePlan(
     items: result.items,
     score: result.score,
     warnings: result.warnings,
+  };
+}
+
+export interface WeekPlanMeal {
+  day: number;
+  slot: Slot;
+  recipe: { slug: string; name: string; prepMinutes: number };
+  locked: boolean;
+  /** Allergens the baby has not eaten yet (offered for the first time). */
+  newAllergens: Allergen[];
+  /** Allergens marked "avoid" or "reaction" after the plan was made: the meal must not be served. */
+  blockedAllergens: Allergen[];
+}
+
+export interface WeekPlan {
+  id: string;
+  /** Ordered by day, then slot (breakfast … dinner). */
+  meals: WeekPlanMeal[];
+  /** Each new allergen and the first day it is offered. */
+  firstOffered: { allergen: Allergen; day: number }[];
+  /** The week's goals as scored when the plan was made (bonuses without a target left out). */
+  goals: ScoreLine[];
+}
+
+/**
+ * The active plan of a baby's week as the plan screen shows it, or null when the week has no
+ * plan yet. Allergen marks use the baby's current statuses, so a later change shows up at once.
+ */
+export async function loadWeekPlan(
+  db: Db,
+  baby: { id: string; statuses: Partial<Record<Allergen, AllergenStatus>> },
+  weekStart: LocalDate,
+): Promise<WeekPlan | null> {
+  const plan = await loadActivePlan(db, baby.id, weekStart);
+  if (!plan) return null;
+  // By id, not "plannable": a recipe archived after the plan was made still shows.
+  const records = await loadRecipesByIds(db, [...new Set(plan.items.map((i) => i.recipeId))]);
+  const recipes = new Map(records.map((r) => [r.recipe.slug, r.recipe]));
+  const catalog = buildCatalog(
+    await loadIngredientsBySlugs(
+      db,
+      records.flatMap((r) => r.recipe.ingredients.map((i) => i.ingredient)),
+    ),
+  );
+  const meals = plan.items.map((item) => {
+    const recipe = recipes.get(item.recipe)!;
+    return { item, recipe, allergens: deriveRecipeFacts(recipe, catalog).allergens };
+  });
+  const marks = markPlanAllergens(
+    meals.map(({ item, allergens }) => ({ day: item.day, allergens })),
+    baby.statuses,
+  );
+  return {
+    id: plan.id,
+    meals: meals.map(({ item, recipe }, index) => ({
+      day: item.day,
+      slot: item.slot,
+      recipe: { slug: recipe.slug, name: recipe.name, prepMinutes: recipe.prepMinutes },
+      locked: item.locked,
+      ...marks.meals[index]!,
+    })),
+    firstOffered: marks.firstOffered,
+    goals: plan.score.lines.filter((line) => line.met !== null),
   };
 }

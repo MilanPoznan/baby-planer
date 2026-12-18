@@ -90,15 +90,21 @@ export async function setIntroductionPaused(db: Db, babyId: string, paused: bool
 export interface BabyAllergens {
   id: string;
   name: string;
+  /** The household's time zone (its "today" decides which week is "this week"). */
+  timezone: string;
   /** Allergens without a row are `unknown`; an empty object means the parent hasn't filled it in. */
   statuses: Partial<Record<Allergen, AllergenStatus>>;
 }
 
-/** A baby's name and allergen statuses (the allergen screen); null when not visible to the user. */
+/**
+ * A baby's name, household time zone and allergen statuses (allergen and plan screens);
+ * null when not visible to the user.
+ */
 export async function loadBabyAllergens(db: Db, babyId: string): Promise<BabyAllergens | null> {
   const [row] = await db
-    .select({ id: baby.id, name: baby.name })
+    .select({ id: baby.id, name: baby.name, timezone: household.timezone })
     .from(baby)
+    .innerJoin(household, eq(household.id, baby.householdId))
     .where(eq(baby.id, babyId));
   if (!row) return null;
   const statuses = await db

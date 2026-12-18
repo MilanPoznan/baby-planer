@@ -11,7 +11,13 @@ import {
 import { prepareContext, type PlannerInput } from "./context";
 import { addDays } from "./dates";
 import type { Slot } from "./enums";
-import { scorePlan, worsenedGoals, type PlacedRecipe, type ScoreRule } from "./score";
+import {
+  goalComparison,
+  scorePlan,
+  worsenedGoals,
+  type PlacedRecipe,
+  type ScoreRule,
+} from "./score";
 
 const rice = extraRecipe("rice", {
   mealTypes: ["snack"],
@@ -255,5 +261,14 @@ describe("worsenedGoals", () => {
     const after = score([at(0, "lunch", "lunch-4"), at(3, "lunch", "lunch-1")]).result;
     expect(worsenedGoals(before, after)).toEqual(["fish_target"]);
     expect(worsenedGoals(after, before)).toEqual([]);
+  });
+});
+
+describe("goalComparison", () => {
+  it("tells limits, exact targets and minimums apart", () => {
+    expect(goalComparison("rice_limit")).toBe("at_most");
+    expect(goalComparison("main_overuse")).toBe("at_most");
+    expect(goalComparison("fish_target")).toBe("exactly");
+    expect(goalComparison("iron_daily")).toBe("at_least");
   });
 });
