@@ -1,13 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { messages as m } from "@/i18n";
+
+const noSubscription = () => () => {};
+
+/**
+ * Whether the browser has a Share sheet. False on the server and during hydration, so the
+ * server HTML and the first browser render match; the button appears right after.
+ */
+function useCanShare(): boolean {
+  return useSyncExternalStore(
+    noSubscription,
+    () => typeof navigator.share === "function",
+    () => false,
+  );
+}
 
 /** An invitation link with Copy and, on phones, the system Share sheet (Viber, WhatsApp…). */
 export function InviteLink({ url, validUntil }: { url: string; validUntil: string }) {
   const [copied, setCopied] = useState(false);
-  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+  const canShare = useCanShare();
 
   async function copy() {
     await navigator.clipboard.writeText(url);
