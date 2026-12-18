@@ -38,6 +38,7 @@ Svaki milestone ima kriterijum završetka. Radi se redom; M0–M2 ne zahtevaju n
 - **Gotovo kad:** dva naloga u istom domaćinstvu vide ista podatke; treći nalog ne vidi ništa.
 
 ## M5 — UI za planiranje (mobile-first)
+- Alergeni bebe (početni statusi, izmena) ✅
 - Nedeljni prikaz (dani × 5 slotova), detalj recepta, 🔒 zaključaj, 🔄 zameni, regeneriši
 - Feedback jednim klikom (voli/okej/ne voli/odbio), označi "pojedeno"
 - Praćenje alergena (ekran + predlog iz §7)

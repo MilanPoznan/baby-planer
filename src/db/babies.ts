@@ -87,6 +87,27 @@ export async function setIntroductionPaused(db: Db, babyId: string, paused: bool
   await db.update(baby).set({ allergenIntroductionPaused: paused }).where(eq(baby.id, babyId));
 }
 
+export interface BabyAllergens {
+  id: string;
+  name: string;
+  /** Allergens without a row are `unknown`; an empty object means the parent hasn't filled it in. */
+  statuses: Partial<Record<Allergen, AllergenStatus>>;
+}
+
+/** A baby's name and allergen statuses (the allergen screen); null when not visible to the user. */
+export async function loadBabyAllergens(db: Db, babyId: string): Promise<BabyAllergens | null> {
+  const [row] = await db
+    .select({ id: baby.id, name: baby.name })
+    .from(baby)
+    .where(eq(baby.id, babyId));
+  if (!row) return null;
+  const statuses = await db
+    .select({ allergen: babyAllergenStatus.allergen, status: babyAllergenStatus.status })
+    .from(babyAllergenStatus)
+    .where(eq(babyAllergenStatus.babyId, babyId));
+  return { ...row, statuses: Object.fromEntries(statuses.map((s) => [s.allergen, s.status])) };
+}
+
 /** Sets (inserts or replaces) the status of the given allergens; others are left as they are. */
 export async function setAllergenStatuses(
   db: Db,

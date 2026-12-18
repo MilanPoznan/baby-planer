@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { fullMonthsBetween, parseLocalDate, type LocalDate } from "@/domain/dates";
+import { ALLERGEN_STATUSES, ALLERGENS, type Allergen, type AllergenStatus } from "@/domain/enums";
 
 /**
  * Validation of the sign-in, setup and invitation forms. Server actions call these; the UI shows
@@ -65,6 +66,21 @@ export function parseSetupForm(
       ),
   });
   return toResult(schema.safeParse(values));
+}
+
+/**
+ * The allergen screen: one status per allergen (form fields named after the allergen).
+ * Null when any field is missing or unknown: the form always sends all of them.
+ */
+export function parseAllergenForm(form: FormData): Record<Allergen, AllergenStatus> | null {
+  const status = z.enum(ALLERGEN_STATUSES);
+  const result: Partial<Record<Allergen, AllergenStatus>> = {};
+  for (const allergen of ALLERGENS) {
+    const parsed = status.safeParse(formText(form, allergen));
+    if (!parsed.success) return null;
+    result[allergen] = parsed.data;
+  }
+  return result as Record<Allergen, AllergenStatus>;
 }
 
 /** `z.iso.date()` checks the shape only: "2025-02-30" passes it. */

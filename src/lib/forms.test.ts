@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { formText, parseDisplayName, parseEmail, parseSetupForm, type SetupInput } from "./forms";
+import { ALLERGENS } from "@/domain/enums";
+import {
+  formText,
+  parseAllergenForm,
+  parseDisplayName,
+  parseEmail,
+  parseSetupForm,
+  type SetupInput,
+} from "./forms";
 
 const TODAY = "2026-12-14";
 const VALID: SetupInput = {
@@ -57,6 +65,30 @@ describe("forms", () => {
     for (const bad of ["2026-12-15", "2022-12-14", "2025-02-30", "1.10.2025", "danas"]) {
       expect(birth(bad)).toEqual({ ok: false, errors: { birthDate: "invalid_date" } });
     }
+  });
+});
+
+describe("allergen form", () => {
+  const form = (overrides: Record<string, string> = {}) => {
+    const data = new FormData();
+    for (const allergen of ALLERGENS) data.set(allergen, "introduced_ok");
+    for (const [key, value] of Object.entries(overrides)) data.set(key, value);
+    return data;
+  };
+
+  it("reads one status per allergen", () => {
+    expect(parseAllergenForm(form({ peanut: "avoid", fish: "unknown" }))).toMatchObject({
+      egg: "introduced_ok",
+      peanut: "avoid",
+      fish: "unknown",
+    });
+  });
+
+  it("refuses a missing or made-up status (the form always sends all of them)", () => {
+    const missing = form();
+    missing.delete("milk");
+    expect(parseAllergenForm(missing)).toBeNull();
+    expect(parseAllergenForm(form({ egg: "maybe" }))).toBeNull();
   });
 });
 

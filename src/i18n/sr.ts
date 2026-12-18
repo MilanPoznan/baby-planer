@@ -1,5 +1,6 @@
 import type {
   Allergen,
+  AllergenStatus,
   IngredientCategory,
   MealType,
   RecipeTag,
@@ -90,6 +91,28 @@ export const sr = {
       validUntil: (date: string) => `Važi do ${date}`,
     },
   },
+  allergens: {
+    title: (babyName: string) => `Alergeni: ${babyName}`,
+    intro: (babyName: string) =>
+      `Za svaku namirnicu označi da li je ${babyName} već jede bez problema. Planer to koristi da složi plan.`,
+    unknownNote:
+      "„Još nije probano“: planer uvodi jednu novu namirnicu odjednom, samo za doručak, prepodnevnu užinu ili ručak, i najviše jednu na 3 dana, da biste mogli da pratite reakciju.",
+    excludedNote:
+      "„Bila je reakcija“ i „Izbegavamo“: namirnica se ne pojavljuje ni u jednom planu. Pre ponovnog uvođenja posavetujte se sa pedijatrom.",
+    save: "Sačuvaj",
+    saving: "Čuvam…",
+    back: "Nazad",
+    missing: (babyName: string) =>
+      `Pre prvog plana označi koje alergene ${babyName} već jede bez problema.`,
+    fill: "Označi alergene",
+    edit: "Izmeni alergene",
+    summary: {
+      introduced_ok: "Jede",
+      unknown: "Još nije probano",
+      reaction: "Reakcija",
+      avoid: "Izbegava se",
+    } satisfies Record<AllergenStatus, string>,
+  },
   invite: {
     title: "Poziv u domaćinstvo",
     intro: "Pozvani ste da zajedno sa drugim roditeljem planirate obroke za bebu.",
@@ -115,6 +138,12 @@ export const sr = {
       soy: "soja",
       shellfish: "školjke i rakovi",
     } satisfies Record<Allergen, string>,
+    allergenStatus: {
+      introduced_ok: "Jede bez problema",
+      unknown: "Još nije probano",
+      reaction: "Bila je reakcija",
+      avoid: "Izbegavamo",
+    } satisfies Record<AllergenStatus, string>,
     mealTypes: {
       breakfast: "Doručak",
       snack: "Užina",
