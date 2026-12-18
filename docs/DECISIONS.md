@@ -3,6 +3,25 @@
 Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 "Vlasnik" = vlasnik proizvoda; "dev" = sitnica koju je odlučio razvoj (može se promeniti na zahtev).
 
+## 2026-12-18 — M5, korak 2: nedeljni plan i recept
+
+**Dev (sitnice; menjaju se na zahtev)**
+- Ekran plana (`/babies/<id>/plan?week=<ponedeljak>`): kartice "Ova nedelja" / "Sledeća nedelja" (po lokalnom
+  datumu domaćinstva), 7 dana × 5 obroka, današnji dan istaknut, ciljevi nedelje na rasklapanje (sačuvana
+  ocena iz trenutka pravljenja plana).
+- "Napravi plan" pravi plan samo ako nedelja još nema plan (drugi roditelj ga je možda upravo napravio).
+  Seed je slučajan (1–999 999) i čuva se uz plan, pa se isti plan može ponoviti. Ponovno pravljenje je korak 3.
+- Greške planera se prikazuju kao u `pnpm plan`: za svaki obrok koji ne može da se popuni, koliko recepata
+  je koje pravilo isključilo (zajednički tekst u `src/i18n/format.ts`).
+- Oznake alergena u planu se računaju iz **trenutnih** statusa bebe (`markPlanAllergens`): "prvi put: …" i
+  savet tog dana (§13); alergen označen kao reakcija/izbegavamo **posle** pravljenja plana → obrok dobija
+  crvenu oznaku "ne služiti" i plan upozorenje, dok se ne zameni (korak 3). → BUSINESS_LOGIC §13
+- Strana recepta (`/recipes/<slug>`): sastojci i količine za osnovni broj porcija, koraci, alergeni i oznake
+  izvedeni iz sastojaka, napomena o gušenju sa napomenama sastojaka (`choking_hazard`), napomene po uzrastu,
+  diskretna oznaka "još nije pregledao pedijatar" (test režim, §13).
+- ⚠ Tekst saveta pri prvom alergenu (znaci reakcije, hitna pomoć 194) i napomena o gušenju su opšti saveti;
+  čekaju pregled pedijatra kao i recepti.
+
 ## 2026-12-18 — M5, korak 1: alergeni bebe
 
 **Vlasnik**
