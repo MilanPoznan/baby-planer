@@ -91,7 +91,13 @@ koje pravilo ih je isključilo. **Nikad ne sme da prekrši hard constraint da bi
 6. **Zamena jednog slota** (`swapSlot`): isti hard constraint-i, uzimajući u obzir susedne dane
    (prethodni i sledeći dan), ne vraća isti recept, i bira kandidata koji najmanje kvari ocenu plana
    (ako postoji alternativa koja ne kvari soft ciljeve, ona ima prednost); vraća `reason` ("zamenjeno jer…").
-7. **Ponovno generisanje**: samo nezaključani slotovi; zaključani ostaju.
+   U aplikaciji (M5): zamena koristi konfiguraciju sa kojom je plan napravljen; zaključan obrok se ne menja
+   dok se ne otključa; posle zamene se ocena plana čuva ponovo (ciljevi na ekranu ostaju tačni), a korisnik
+   vidi šta je zamenjeno i koji cilj više nije ispunjen.
+7. **Ponovno generisanje**: samo nezaključani slotovi; zaključani ostaju. Zaključan obrok koji u međuvremenu
+   više nije bezbedan (npr. alergen označen kao reakcija) se ipak menja, uz upozorenje.
+   Zamena, zaključavanje i ponovno generisanje se odbijaju ako plan više nije aktivan (drugi roditelj je
+   u međuvremenu napravio novi), da se ne menja plan koji korisnik ne vidi.
 8. Plan se čuva (`plan`, `plan_item`) zajedno sa `seed` i korišćenom konfiguracijom (`config_snapshot`);
    isti ulaz reprodukuje isti plan. Ulaz je **skup** recepata: planer ih sam poređa po slug-u (dodato u M3),
    pa redosled kojim ih baza vrati ne menja plan. Ponovno generisanje nedelje arhivira prethodni plan
