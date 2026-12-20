@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { loadBabyAllergens } from "@/db/babies";
-import { loadWeekPlan, type WeekPlan, type WeekPlanMeal } from "@/db/planning";
+import { loadWeekPlan, type WeekPlan } from "@/db/planning";
 import { addDays, startOfWeek, type LocalDate } from "@/domain/dates";
 import { DAYS, type Allergen } from "@/domain/enums";
 import { messages as m } from "@/i18n";
@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 import { requireUser } from "@/server/auth";
 import { withUser } from "@/server/db";
 import { CreatePlanForm } from "./create-plan-form";
+import { MealRow } from "./meal-row";
+import { RegenerateForm } from "./regenerate-form";
 
 type Props = PageProps<"/babies/[babyId]/plan">;
 
@@ -72,7 +74,13 @@ async function Plan({ params, searchParams }: Props) {
       ) : null}
 
       {plan ? (
-        <WeekView plan={plan} weekStart={weekStart} today={today} planPath={planPath} />
+        <WeekView
+          plan={plan}
+          babyId={baby.id}
+          weekStart={weekStart}
+          today={today}
+          planPath={planPath}
+        />
       ) : (
         <section className="flex flex-col gap-3 rounded-xl border p-4">
           <p className="font-medium">{m.plan.empty}</p>
@@ -126,11 +134,13 @@ function WeekTabs({
 
 function WeekView({
   plan,
+  babyId,
   weekStart,
   today,
   planPath,
 }: {
   plan: WeekPlan;
+  babyId: string;
   weekStart: LocalDate;
   today: LocalDate;
   planPath: string;
@@ -170,7 +180,15 @@ function WeekView({
               {plan.meals
                 .filter((meal) => meal.day === day)
                 .map((meal) => (
-                  <MealRow key={meal.slot} meal={meal} planPath={planPath} />
+                  // Keyed by plan too: a new plan starts without the old plan's messages.
+                  <MealRow
+                    key={`${plan.id}-${meal.slot}`}
+                    meal={meal}
+                    babyId={babyId}
+                    weekStart={weekStart}
+                    planId={plan.id}
+                    planPath={planPath}
+                  />
                 ))}
             </ul>
           </section>
@@ -197,32 +215,8 @@ function WeekView({
           })}
         </ul>
       </details>
-    </>
-  );
-}
 
-function MealRow({ meal, planPath }: { meal: WeekPlanMeal; planPath: string }) {
-  const href = `/recipes/${meal.recipe.slug}?from=${encodeURIComponent(planPath)}`;
-  return (
-    <li className="flex flex-col gap-0.5 py-2 first:pt-0 last:pb-0">
-      <span className="text-xs text-muted-foreground">{m.labels.slots[meal.slot]}</span>
-      <Link href={href} className="font-medium underline-offset-4 hover:underline">
-        {meal.recipe.name}
-      </Link>
-      <span className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-muted-foreground">
-        <span>{m.plan.minutes(meal.recipe.prepMinutes)}</span>
-        {meal.locked ? <span>{m.plan.locked}</span> : null}
-        {meal.newAllergens.length > 0 ? (
-          <span className="rounded bg-amber-100 px-1.5 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">
-            {m.plan.newAllergen(allergenNames(meal.newAllergens))}
-          </span>
-        ) : null}
-        {meal.blockedAllergens.length > 0 ? (
-          <span className="rounded bg-destructive/10 px-1.5 font-medium text-destructive">
-            {m.plan.blocked(allergenNames(meal.blockedAllergens))}
-          </span>
-        ) : null}
-      </span>
-    </li>
+      <RegenerateForm babyId={babyId} weekStart={weekStart} planId={plan.id} />
+    </>
   );
 }

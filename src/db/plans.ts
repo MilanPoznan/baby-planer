@@ -213,3 +213,11 @@ export async function updatePlanItem(
       .where(where);
   });
 }
+
+/** Stores a plan's score again after a change (a swapped meal changes the week's goals). */
+export async function setPlanScore(db: Db, planId: string, score: ScoreResult) {
+  await db
+    .update(plan)
+    .set({ score: score.total, scoreBreakdown: score.lines })
+    .where(eq(plan.id, planId));
+}

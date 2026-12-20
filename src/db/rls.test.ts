@@ -13,7 +13,7 @@ import {
   loadMyHouseholds,
   setUpMyHousehold,
 } from "./households";
-import { generateAndSavePlan } from "./planning";
+import { generateAndSavePlan, regeneratePlan, setMealLocked, swapPlanMeal } from "./planning";
 import { loadActivePlan, updatePlanItem } from "./plans";
 import * as t from "./schema";
 import { loadShoppingList, syncShoppingList } from "./shopping";
@@ -123,6 +123,30 @@ describe("two parents in one household see the same data (M4 done criterion)", (
     await asB((tx) => updatePlanItem(tx, planId, 0, "lunch", { locked: true }, PARENT_B));
     const seenByA = await planOf(asA);
     expect(seenByA?.items.find((i) => i.day === 0 && i.slot === "lunch")?.locked).toBe(true);
+  });
+
+  it("parent B swaps a meal and parent A sees it; an outsider can't swap, lock or regenerate", async () => {
+    const swap = await asB((tx) =>
+      swapPlanMeal(tx, { planId, day: 2, slot: "dinner", seed: 3, changedBy: PARENT_B }),
+    );
+    if (!swap.ok) throw new Error(swap.error.code);
+    const seenByA = await asA((tx) => loadActivePlan(tx, babyId, WEEK));
+    expect(seenByA?.items.find((i) => i.day === 2 && i.slot === "dinner")).toMatchObject({
+      recipe: swap.next.slug,
+      swappedFrom: swap.previous.slug,
+    });
+
+    const hidden = { ok: false, error: { code: "PLAN_NOT_ACTIVE" } };
+    expect(
+      await asC((tx) => swapPlanMeal(tx, { planId, day: 2, slot: "dinner", seed: 1 })),
+    ).toEqual(hidden);
+    expect(
+      await asC((tx) => setMealLocked(tx, { planId, day: 2, slot: "dinner", locked: true })),
+    ).toEqual(hidden);
+    expect(await asC((tx) => regeneratePlan(tx, { planId, seed: 1 }))).toEqual({
+      ...hidden,
+      warnings: [],
+    });
   });
 
   it("the planner reads the baby profile and the catalog through the same rules", async () => {

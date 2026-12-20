@@ -4,8 +4,15 @@ import type { LocalDate } from "@/domain/dates";
 import { buildCatalog, deriveRecipeFacts } from "@/domain/derive";
 import type { Allergen, AllergenStatus, Slot } from "@/domain/enums";
 import { markPlanAllergens } from "@/domain/plan-marks";
-import { generatePlan, type PlannerError, type PlanWarning } from "@/domain/planner";
-import type { ScoreLine, ScoreResult } from "@/domain/score";
+import {
+  explainPlan,
+  generatePlan,
+  swapSlot,
+  type PlannerError,
+  type PlanWarning,
+} from "@/domain/planner";
+import type { SlotDiagnosis } from "@/domain/rules";
+import type { ScoreLine, ScoreResult, ScoreRule } from "@/domain/score";
 import { loadPlannerProfile, type ProfileError } from "./babies";
 import {
   loadIngredients,
@@ -14,7 +21,14 @@ import {
   loadRecipesByIds,
 } from "./catalog";
 import type { Db } from "./client";
-import { loadActivePlan, savePlan } from "./plans";
+import {
+  loadActivePlan,
+  loadPlan,
+  savePlan,
+  setPlanScore,
+  updatePlanItem,
+  type StoredPlan,
+} from "./plans";
 
 /** Use cases that combine the repository with the (pure) planner. */
 
@@ -165,4 +179,123 @@ export async function loadWeekPlan(
     firstOffered: marks.firstOffered,
     goals: plan.score.lines.filter((line) => line.met !== null),
   };
+}
+
+/** The plan changed since the screen was shown (the other parent regenerated the week). */
+export type PlanChangedError = { code: "PLAN_NOT_ACTIVE" };
+
+/** The plan if it is still the active plan of its week, else null. */
+async function loadActivePlanById(db: Db, planId: string): Promise<StoredPlan | null> {
+  const stored = await loadPlan(db, planId);
+  return stored?.status === "active" ? stored : null;
+}
+
+function itemAt(stored: StoredPlan, day: number, slot: Slot) {
+  const item = stored.items.find((i) => i.day === day && i.slot === slot);
+  if (!item) throw new Error(`Plan ${stored.id} has no meal at ${day}-${slot}`);
+  return item;
+}
+
+export type SwapMealResult =
+  | {
+      ok: true;
+      previous: { slug: string; name: string };
+      next: { slug: string; name: string };
+      /** Weekly goals met before the swap but not after (empty: every goal is kept). */
+      worsened: ScoreRule[];
+    }
+  | {
+      ok: false;
+      error:
+        | PlanChangedError
+        | ProfileError
+        | { code: "MEAL_LOCKED" }
+        | { code: "NO_ALTERNATIVE"; diagnosis: SlotDiagnosis };
+    };
+
+/**
+ * Replaces one meal of the active plan (§4.6): same hard rules, given the rest of the week,
+ * with the config the plan was made with. The previous recipe is remembered and the plan's
+ * score is stored again, so the goals on the plan screen stay true.
+ */
+export async function swapPlanMeal(
+  db: Db,
+  options: { planId: string; day: number; slot: Slot; seed: number; changedBy?: string | null },
+): Promise<SwapMealResult> {
+  const stored = await loadActivePlanById(db, options.planId);
+  if (!stored) return { ok: false, error: { code: "PLAN_NOT_ACTIVE" } };
+  if (itemAt(stored, options.day, options.slot).locked)
+    return { ok: false, error: { code: "MEAL_LOCKED" } };
+  const loaded = await loadPlannerInput(db, {
+    babyId: stored.babyId,
+    weekStart: stored.weekStart,
+    seed: stored.seed,
+    config: stored.config,
+  });
+  if (!loaded.ok) return loaded;
+
+  const items = stored.items.map(({ day, slot, recipe, locked }) => ({
+    day,
+    slot,
+    recipe,
+    locked,
+  }));
+  const swap = swapSlot(loaded.input, items, options.day, options.slot, options.seed);
+  if (!swap.ok) return swap;
+  await updatePlanItem(
+    db,
+    stored.id,
+    options.day,
+    options.slot,
+    { recipe: swap.next },
+    options.changedBy ?? null,
+  );
+  await setPlanScore(db, stored.id, explainPlan(loaded.input, swap.items).score);
+  const named = (slug: string) => ({
+    slug,
+    name: loaded.input.recipes.find((r) => r.slug === slug)!.name,
+  });
+  return {
+    ok: true,
+    previous: named(swap.previous),
+    next: named(swap.next),
+    worsened: swap.worsened,
+  };
+}
+
+/** Locks or unlocks one meal of the active plan (a locked meal stays when the week is regenerated). */
+export async function setMealLocked(
+  db: Db,
+  options: { planId: string; day: number; slot: Slot; locked: boolean; changedBy?: string | null },
+): Promise<{ ok: true } | { ok: false; error: PlanChangedError }> {
+  const stored = await loadActivePlanById(db, options.planId);
+  if (!stored) return { ok: false, error: { code: "PLAN_NOT_ACTIVE" } };
+  itemAt(stored, options.day, options.slot);
+  await updatePlanItem(
+    db,
+    stored.id,
+    options.day,
+    options.slot,
+    { locked: options.locked },
+    options.changedBy ?? null,
+  );
+  return { ok: true };
+}
+
+/**
+ * Makes the week's plan again (§4.7): locked meals stay, the rest is planned anew with a new
+ * seed; the current plan is archived. Refused when the plan is no longer the active one.
+ */
+export async function regeneratePlan(
+  db: Db,
+  options: { planId: string; seed: number; generatedBy?: string | null },
+): Promise<PlanFromDbResult | { ok: false; error: PlanChangedError; warnings: [] }> {
+  const stored = await loadActivePlanById(db, options.planId);
+  if (!stored) return { ok: false, error: { code: "PLAN_NOT_ACTIVE" }, warnings: [] };
+  return generateAndSavePlan(db, {
+    babyId: stored.babyId,
+    weekStart: stored.weekStart,
+    seed: options.seed,
+    generatedBy: options.generatedBy ?? null,
+  });
 }

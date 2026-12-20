@@ -133,7 +133,7 @@ export const sr = {
     newAllergen: (names: string) => `prvi put: ${names}`,
     blocked: (names: string) => `ne služiti: ${names}`,
     blockedBanner:
-      "Neki obroci sadrže namirnicu koju ste posle pravljenja plana označili kao „Bila je reakcija“ ili „Izbegavamo“. Ne služite te obroke; zamena obroka stiže u sledećem koraku.",
+      "Neki obroci sadrže namirnicu koju ste posle pravljenja plana označili kao „Bila je reakcija“ ili „Izbegavamo“. Ne služite ih: zamenite ih (dugme „Zameni“ kod obroka) ili napravite plan ponovo.",
     firstOffered: (allergen: string) => `Prvi put: ${allergen}`,
     // ⚠ needs review (pediatrician): general advice, BUSINESS_LOGIC §13.
     firstOfferedAdvice:
@@ -142,7 +142,24 @@ export const sr = {
     goalComparison: { at_least: "≥", at_most: "≤", exactly: "=" },
     goalValue: (actual: string, comparison: string, target: string) =>
       `${actual} (cilj ${comparison} ${target})`,
-    failed: "Plan nije napravljen zbog greške. Pokušaj ponovo.",
+    failed: "Nije uspelo zbog greške. Pokušaj ponovo.",
+    swap: "Zameni",
+    lock: "Zaključaj",
+    unlock: "Otključaj",
+    swapped: (previous: string, next: string) => `Zamenjeno: ${previous} → ${next}.`,
+    goalsKept: "Ispunjeni ciljevi nedelje ostaju ispunjeni.",
+    goalsWorsened: (goals: string) => `Više nije ispunjeno: ${goals}.`,
+    mealLocked: "Obrok je zaključan. Otključaj ga, pa ga zameni.",
+    planChanged:
+      "Plan je u međuvremenu promenjen, verovatno na drugom telefonu. Prikaz je osvežen, pokušaj ponovo.",
+    regenerate: "Napravi plan ponovo",
+    regenerateHint:
+      "Zaključani obroci ostaju, svi ostali se biraju iznova. Trenutni plan se čuva u arhivi.",
+    regenerateConfirm: "Da, napravi ponovo",
+    cancel: "Odustani",
+    regenerated: "Napravljen je novi plan.",
+    lockedReplaced: (where: string, rule: string) =>
+      `${where}: zaključani obrok je zamenjen jer više ne poštuje bezbednosna pravila (${rule}).`,
     /** Profile errors; planner errors are in `planner.errors`. */
     errors: {
       BABY_NOT_FOUND: "Beba nije pronađena.",
