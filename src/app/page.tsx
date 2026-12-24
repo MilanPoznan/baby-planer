@@ -104,15 +104,23 @@ function HouseholdCard({
                 </span>
               </div>
               <BabyAllergens baby={baby} />
-              <Link
-                href={`/babies/${baby.id}/plan`}
-                className={buttonVariants({
-                  variant: Object.keys(baby.allergens).length === 0 ? "outline" : "default",
-                  className: "h-11 text-base",
-                })}
-              >
-                {m.plan.open}
-              </Link>
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href={`/babies/${baby.id}/plan`}
+                  className={buttonVariants({
+                    variant: Object.keys(baby.allergens).length === 0 ? "outline" : "default",
+                    className: "h-11 text-base",
+                  })}
+                >
+                  {m.plan.open}
+                </Link>
+                <Link
+                  href={`/babies/${baby.id}/shopping`}
+                  className={buttonVariants({ variant: "outline", className: "h-11 text-base" })}
+                >
+                  {m.shopping.open}
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

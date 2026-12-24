@@ -1,28 +1,37 @@
-import { asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, or } from "drizzle-orm";
 import { buildCatalog } from "@/domain/derive";
+import type { LocalDate } from "@/domain/dates";
 import type { IngredientCategory, Unit } from "@/domain/enums";
-import { buildShoppingList, mergeShoppingList, type ShoppingItem } from "@/domain/shopping";
+import {
+  buildShoppingList,
+  mergeShoppingList,
+  roundForDisplay,
+  type ShoppingItem,
+} from "@/domain/shopping";
 import { loadIngredients, loadRecipesByIds } from "./catalog";
 import type { Db } from "./client";
-import { loadPlan } from "./plans";
+import { loadActivePlan, loadPlan } from "./plans";
 import { ingredient, plan, shoppingItem } from "./schema";
 
 /** Shopping list of a plan (BUSINESS_LOGIC §10): domain list ↔ `shopping_item` rows. */
 
 export interface StoredShoppingItem extends ShoppingItem {
   id: string;
+  /** Catalog name of a plan item ("Jogurt"); null for manual items (they have `label`). */
+  name: string | null;
 }
 
 /** Plan lines use the domain key `${ingredient}|${unit}`; manual items get their own key. */
 export async function loadShoppingList(db: Db, planId: string): Promise<StoredShoppingItem[]> {
   const rows = await db
-    .select({ row: shoppingItem, slug: ingredient.slug })
+    .select({ row: shoppingItem, slug: ingredient.slug, name: ingredient.nameSr })
     .from(shoppingItem)
     .leftJoin(ingredient, eq(ingredient.id, shoppingItem.ingredientId))
     .where(eq(shoppingItem.planId, planId))
     .orderBy(asc(shoppingItem.category), asc(ingredient.slug), asc(shoppingItem.id));
-  return rows.map(({ row, slug }) => ({
+  return rows.map(({ row, slug, name }) => ({
     id: row.id,
+    name,
     key: row.source === "plan" ? `${slug}|${row.unit}` : `manual|${row.id}`,
     ingredient: slug,
     label: row.label,
@@ -65,11 +74,12 @@ export async function syncShoppingList(db: Db, planId: string): Promise<StoredSh
           ).map((r) => [r.slug, r.id]),
     );
 
+    const inserts: (typeof shoppingItem.$inferInsert)[] = [];
     for (const item of mergeShoppingList(existing, fresh)) {
       if (item.source === "manual") continue;
       const previous = byKey.get(item.key);
       if (!previous) {
-        await tx.insert(shoppingItem).values({
+        inserts.push({
           planId,
           householdId: stored.householdId,
           ingredientId: ingredientIds.get(item.ingredient!)!,
@@ -93,6 +103,8 @@ export async function syncShoppingList(db: Db, planId: string): Promise<StoredSh
           .where(eq(shoppingItem.id, previous.id));
       }
     }
+    // One statement for the new lines: a first list has ~40 of them, each a round trip otherwise.
+    if (inserts.length > 0) await tx.insert(shoppingItem).values(inserts);
     return loadShoppingList(tx, planId);
   });
 }
@@ -137,4 +149,72 @@ export async function addManualShoppingItem(
     })
     .returning({ id: shoppingItem.id });
   return row!.id;
+}
+
+/**
+ * Removes a manual item, or a plan item that is no longer needed (§10: those are flagged first,
+ * the parents remove them). Returns false when there was nothing to remove.
+ */
+export async function deleteShoppingItem(db: Db, id: string): Promise<boolean> {
+  const deleted = await db
+    .delete(shoppingItem)
+    .where(
+      and(
+        eq(shoppingItem.id, id),
+        or(eq(shoppingItem.source, "manual"), eq(shoppingItem.noLongerNeeded, true)),
+      ),
+    )
+    .returning({ id: shoppingItem.id });
+  return deleted.length > 0;
+}
+
+export interface ShoppingRow {
+  id: string;
+  /** Catalog name, or the text of a manual item. */
+  name: string;
+  category: IngredientCategory;
+  /** Rounded up for display (§10); null for "to taste" and manual items without an amount. */
+  displayAmount: number | null;
+  unit: Unit | null;
+  checked: boolean;
+  source: "plan" | "manual";
+  noLongerNeeded: boolean;
+}
+
+export interface WeekShoppingList {
+  planId: string;
+  /** Store order of the categories (from the plan's config). */
+  categoryOrder: readonly IngredientCategory[];
+  /** In store order, then by name; checked items keep their place (the list doesn't jump). */
+  items: ShoppingRow[];
+}
+
+/** The shopping list of a baby's week as the shopping screen shows it; null without a plan. */
+export async function loadWeekShoppingList(
+  db: Db,
+  babyId: string,
+  weekStart: LocalDate,
+): Promise<WeekShoppingList | null> {
+  const active = await loadActivePlan(db, babyId, weekStart);
+  if (!active) return null;
+  const order = active.config.shoppingCategoryOrder;
+  const items = (await loadShoppingList(db, active.id))
+    .map((item): ShoppingRow => ({
+      id: item.id,
+      name: item.name ?? item.label ?? "",
+      category: item.category,
+      displayAmount:
+        item.amount === null || item.unit === null ? null : roundForDisplay(item.amount, item.unit),
+      unit: item.unit,
+      checked: item.checked,
+      source: item.source,
+      noLongerNeeded: item.noLongerNeeded,
+    }))
+    .sort(
+      (a, b) =>
+        order.indexOf(a.category) - order.indexOf(b.category) ||
+        a.name.localeCompare(b.name, "sr-Latn") ||
+        (a.id < b.id ? -1 : 1),
+    );
+  return { planId: active.id, categoryOrder: order, items };
 }

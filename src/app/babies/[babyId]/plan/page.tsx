@@ -7,12 +7,14 @@ import { loadWeekPlan, type WeekPlan } from "@/db/planning";
 import { addDays, startOfWeek, type LocalDate } from "@/domain/dates";
 import { DAYS, type Allergen } from "@/domain/enums";
 import { messages as m } from "@/i18n";
-import { formatGoal, formatShortDate, formatWeekDay } from "@/i18n/format";
+import { formatGoal, formatWeekDay } from "@/i18n/format";
 import { localDateIn } from "@/lib/local-date";
 import { isUuid, parseWeekParam } from "@/lib/params";
 import { cn } from "@/lib/utils";
 import { requireUser } from "@/server/auth";
 import { withUser } from "@/server/db";
+import { LiveRefresh } from "@/components/live-refresh";
+import { WeekTabs } from "../week-tabs";
 import { CreatePlanForm } from "./create-plan-form";
 import { MealRow } from "./meal-row";
 import { RegenerateForm } from "./regenerate-form";
@@ -59,7 +61,8 @@ async function Plan({ params, searchParams }: Props) {
   return (
     <>
       <h1 className="text-2xl font-semibold tracking-tight">{m.plan.title(baby.name)}</h1>
-      <WeekTabs babyId={baby.id} thisWeek={thisWeek} current={weekStart} />
+      <WeekTabs basePath={`/babies/${baby.id}/plan`} thisWeek={thisWeek} current={weekStart} />
+      <LiveRefresh />
 
       {Object.keys(baby.statuses).length === 0 ? (
         <div className="flex flex-col gap-2 rounded-lg bg-amber-50 p-3 text-sm dark:bg-amber-950/40">
@@ -71,6 +74,15 @@ async function Plan({ params, searchParams }: Props) {
             {m.allergens.fill}
           </Link>
         </div>
+      ) : null}
+
+      {plan ? (
+        <Link
+          href={`/babies/${baby.id}/shopping?week=${weekStart}`}
+          className={buttonVariants({ variant: "outline", className: "h-11 text-base" })}
+        >
+          {m.shopping.open}
+        </Link>
       ) : null}
 
       {plan ? (
@@ -89,46 +101,6 @@ async function Plan({ params, searchParams }: Props) {
         </section>
       )}
     </>
-  );
-}
-
-function WeekTabs({
-  babyId,
-  thisWeek,
-  current,
-}: {
-  babyId: string;
-  thisWeek: LocalDate;
-  current: LocalDate;
-}) {
-  const weeks = [
-    { label: m.plan.thisWeek, start: thisWeek },
-    { label: m.plan.nextWeek, start: addDays(thisWeek, 7) },
-  ];
-  const range = (start: LocalDate) =>
-    `${formatShortDate(start)} – ${formatShortDate(addDays(start, 6))}`;
-  return (
-    <nav className="flex flex-col gap-2">
-      <div className="grid grid-cols-2 gap-2">
-        {weeks.map(({ label, start }) => (
-          <Link
-            key={start}
-            href={`/babies/${babyId}/plan?week=${start}`}
-            aria-current={start === current ? "page" : undefined}
-            className={cn(
-              "flex min-h-11 flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-sm",
-              start === current && "border-primary bg-primary/10 font-medium",
-            )}
-          >
-            <span>{label}</span>
-            <span className="text-xs text-muted-foreground">{range(start)}</span>
-          </Link>
-        ))}
-      </div>
-      {weeks.some((w) => w.start === current) ? null : (
-        <p className="text-sm text-muted-foreground">{range(current)}</p>
-      )}
-    </nav>
   );
 }
 
