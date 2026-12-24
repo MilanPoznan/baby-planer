@@ -43,7 +43,7 @@ Svaki milestone ima kriterijum završetka. Radi se redom; M0–M2 ne zahtevaju n
 - 🔒 zaključaj, 🔄 zameni, regeneriši ✅
 - Feedback jednim klikom (voli/okej/ne voli/odbio), označi "pojedeno"
 - Praćenje alergena (ekran + predlog iz §7)
-- Lista za kupovinu sa Realtime štikliranjem + ručno dodavanje
+- Lista za kupovinu sa štikliranjem + ručno dodavanje ✅ (osvežavanje na 10 s; Realtime posle deploy-a)
 - Disclaimer ekrani
 - **Gotovo kad:** vlasnik i supruga mogu da planiraju nedelju na telefonima, uživo.
 

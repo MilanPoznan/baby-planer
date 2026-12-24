@@ -40,6 +40,11 @@ export function parseDisplayName(value: string): FormResult<string, "displayName
   return toResult(name.safeParse(value), "displayName");
 }
 
+/** A shopping item added by hand ("Pelene"): same length limit as names. */
+export function parseShoppingLabel(value: string): FormResult<string, "label"> {
+  return toResult(name.safeParse(value), "label");
+}
+
 export type SetupField = "householdName" | "displayName" | "babyName" | "birthDate";
 export type SetupInput = Record<SetupField, string>;
 

@@ -169,6 +169,28 @@ export const sr = {
     diagnosis: (where: string, considered: number, reasons: string) =>
       `${where}: od ${considered} recepata nijedan ne odgovara (${reasons})`,
   },
+  shopping: {
+    title: "Lista za kupovinu",
+    open: "Lista za kupovinu",
+    backToPlan: "Plan obroka",
+    noPlan: "Za ovu nedelju još nema plana. Lista za kupovinu se pravi iz plana.",
+    toPlan: "Idi na plan",
+    notBuilt: "Plan postoji, ali lista još nije napravljena (plan je napravljen pre liste).",
+    build: "Napravi listu iz plana",
+    building: "Pravim listu…",
+    progress: (checked: number, total: number) => `Kupljeno ${checked} od ${total}`,
+    live: "Lista se sama osvežava: šta jedan roditelj štiklira, drugi vidi za nekoliko sekundi.",
+    manual: "Dodato ručno",
+    noLongerNeeded: "Više nije u planu",
+    noLongerNeededHint:
+      "Posle izmene plana ovo više ne treba. Ako je već kupljeno, ostaje štiklirano; možeš ga ukloniti.",
+    addLabel: "Dodaj stavku",
+    addPlaceholder: "npr. pelene",
+    add: "Dodaj",
+    adding: "Dodajem…",
+    remove: (name: string) => `Ukloni: ${name}`,
+    failed: "Nije uspelo. Pokušaj ponovo.",
+  },
   recipe: {
     back: "Nazad",
     prep: (n: number) => `${n} min pripreme`,

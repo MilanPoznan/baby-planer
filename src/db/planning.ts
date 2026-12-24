@@ -21,6 +21,7 @@ import {
   loadRecipesByIds,
 } from "./catalog";
 import type { Db } from "./client";
+import { syncShoppingList } from "./shopping";
 import {
   loadActivePlan,
   loadPlan,
@@ -76,8 +77,9 @@ export type PlanFromDbResult =
   | { ok: false; error: ProfileError | PlannerError; warnings: PlanWarning[] };
 
 /**
- * Generates the week's plan from the database and saves it as the active plan.
- * Regenerating a week keeps the locked slots of its current plan (§4.7).
+ * Generates the week's plan from the database and saves it as the active plan, with its
+ * shopping list (§10). Regenerating a week keeps the locked slots of its current plan (§4.7)
+ * and its shopping list (checked and manual items).
  */
 export async function generateAndSavePlan(
   db: Db,
@@ -109,6 +111,7 @@ export async function generateAndSavePlan(
     items: result.items,
     generatedBy: options.generatedBy ?? null,
   });
+  await syncShoppingList(db, planId);
   return {
     ok: true,
     planId,
@@ -215,8 +218,8 @@ export type SwapMealResult =
 
 /**
  * Replaces one meal of the active plan (§4.6): same hard rules, given the rest of the week,
- * with the config the plan was made with. The previous recipe is remembered and the plan's
- * score is stored again, so the goals on the plan screen stay true.
+ * with the config the plan was made with. The previous recipe is remembered, the plan's
+ * score is stored again (the goals on the plan screen stay true) and the shopping list follows.
  */
 export async function swapPlanMeal(
   db: Db,
@@ -251,6 +254,7 @@ export async function swapPlanMeal(
     options.changedBy ?? null,
   );
   await setPlanScore(db, stored.id, explainPlan(loaded.input, swap.items).score);
+  await syncShoppingList(db, stored.id);
   const named = (slug: string) => ({
     slug,
     name: loaded.input.recipes.find((r) => r.slug === slug)!.name,

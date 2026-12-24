@@ -6,6 +6,7 @@ import {
   parseDisplayName,
   parseEmail,
   parseSetupForm,
+  parseShoppingLabel,
   type SetupInput,
 } from "./forms";
 
@@ -98,5 +99,16 @@ describe("local date", () => {
     const lateEvening = new Date("2026-12-14T23:30:00Z"); // 00:30 on the 15th in Belgrade
     expect(localDateIn(lateEvening, "Europe/Belgrade")).toBe("2026-12-15");
     expect(localDateIn(lateEvening, "UTC")).toBe("2026-12-14");
+  });
+});
+
+describe("parseShoppingLabel", () => {
+  it("trims, and refuses empty or too long text", () => {
+    expect(parseShoppingLabel("  Pelene ")).toEqual({ ok: true, data: "Pelene" });
+    expect(parseShoppingLabel(" ")).toEqual({ ok: false, errors: { label: "required" } });
+    expect(parseShoppingLabel("x".repeat(61))).toEqual({
+      ok: false,
+      errors: { label: "too_long" },
+    });
   });
 });

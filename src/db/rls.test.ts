@@ -16,7 +16,13 @@ import {
 import { generateAndSavePlan, regeneratePlan, setMealLocked, swapPlanMeal } from "./planning";
 import { loadActivePlan, updatePlanItem } from "./plans";
 import * as t from "./schema";
-import { loadShoppingList, syncShoppingList } from "./shopping";
+import {
+  addManualShoppingItem,
+  deleteShoppingItem,
+  loadShoppingList,
+  setShoppingItemChecked,
+  syncShoppingList,
+} from "./shopping";
 import { insertLocalUser } from "./supabase-shim";
 import { BIRTH_DATE_14_MONTHS, PARENT_A, PARENT_B, dbError, openSeededDb } from "./test-db";
 
@@ -147,6 +153,21 @@ describe("two parents in one household see the same data (M4 done criterion)", (
       ...hidden,
       warnings: [],
     });
+  });
+
+  it("parent B checks an item and adds one, parent A sees both; an outsider can't touch them", async () => {
+    const [item] = await asB((tx) => loadShoppingList(tx, planId));
+    await asB((tx) => setShoppingItemChecked(tx, item!.id, true, PARENT_B));
+    const manualId = await asB((tx) => addManualShoppingItem(tx, planId, { label: "Pelene" }));
+    const seenByA = await asA((tx) => loadShoppingList(tx, planId));
+    expect(seenByA.find((i) => i.id === item!.id)?.checked).toBe(true);
+    expect(seenByA.find((i) => i.id === manualId)?.label).toBe("Pelene");
+
+    await asC((tx) => setShoppingItemChecked(tx, item!.id, false, OUTSIDER));
+    expect(await asC((tx) => deleteShoppingItem(tx, manualId))).toBe(false);
+    const after = await asA((tx) => loadShoppingList(tx, planId));
+    expect(after.find((i) => i.id === item!.id)?.checked).toBe(true);
+    expect(after.find((i) => i.id === manualId)).toBeDefined();
   });
 
   it("the planner reads the baby profile and the catalog through the same rules", async () => {

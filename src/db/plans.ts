@@ -5,7 +5,7 @@ import type { LocalDate } from "@/domain/dates";
 import type { ItemStatus, Slot, StageKey } from "@/domain/enums";
 import type { ScoreResult } from "@/domain/score";
 import type { Db } from "./client";
-import { plan, planItem, recipe, type PLAN_STATUSES } from "./schema";
+import { plan, planItem, recipe, shoppingItem, type PLAN_STATUSES } from "./schema";
 
 /** Weekly plans: domain plan ↔ `plan` + `plan_item` rows. */
 
@@ -70,7 +70,7 @@ export async function savePlan(db: Db, input: NewPlan): Promise<string> {
       return id;
     };
 
-    await tx
+    const replaced = await tx
       .update(plan)
       .set({ status: "archived" })
       .where(
@@ -79,7 +79,8 @@ export async function savePlan(db: Db, input: NewPlan): Promise<string> {
           eq(plan.weekStart, input.weekStart),
           eq(plan.status, "active"),
         ),
-      );
+      )
+      .returning({ id: plan.id });
     const [row] = await tx
       .insert(plan)
       .values({
@@ -106,6 +107,19 @@ export async function savePlan(db: Db, input: NewPlan): Promise<string> {
           lastChangedBy: input.generatedBy ?? null,
         })),
       );
+    }
+    // The week's shopping list moves to the new plan, so checked and manual items stay (§10);
+    // the next sync flags what the new plan no longer needs.
+    if (replaced.length > 0) {
+      await tx
+        .update(shoppingItem)
+        .set({ planId })
+        .where(
+          inArray(
+            shoppingItem.planId,
+            replaced.map((r) => r.id),
+          ),
+        );
     }
     return planId;
   });
