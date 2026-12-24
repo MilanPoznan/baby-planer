@@ -235,7 +235,12 @@ Težina kandidata pri nasumičnom izboru:
 - Stavka ima `checked`, `checked_by`, `checked_at`, `source: 'plan' | 'manual'`.
 - **Regeneracija liste** (posle promene plana) čuva `checked` i `manual` stavke po ključu
   `(ingredient_id, unit)`; stavke kojih više nema u planu se označavaju `no_longer_needed`, ne brišu odmah.
-- Realtime: štikliranje se odmah vidi na drugom telefonu.
+- Lista se pravi/ažurira automatski posle svakog pravljenja plana, zamene obroka i ponovnog pravljenja.
+  Pri ponovnom pravljenju nedelje lista **prelazi na novi plan** (štiklirane i ručne stavke ostaju), pa se
+  ažurira po novom planu. Roditelj može ukloniti ručnu stavku i stavku označenu `no_longer_needed`;
+  stavke koje plan i dalje traži ne mogu se ukloniti (mogu se štiklirati).
+- Realtime: štikliranje se odmah vidi na drugom telefonu. (M5: ekran se osvežava na 10 s i pri povratku u
+  aplikaciju; Supabase Realtime kad aplikacija bude na internetu.)
 - Kasnije: oduzimanje zaliha ("šta imam kod kuće"), skaliranje za porodicu.
 
 ## 11. Korisnički recepti

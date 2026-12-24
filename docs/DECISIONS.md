@@ -3,6 +3,23 @@
 Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 "Vlasnik" = vlasnik proizvoda; "dev" = sitnica koju je odlučio razvoj (može se promeniti na zahtev).
 
+## 2026-12-24 — M5, korak 4: lista za kupovinu
+
+**Vlasnik**
+- Dev sme sam da spaja svoje PR-ove kad CI prođe.
+
+**Dev (sitnice; menjaju se na zahtev)**
+- Lista se sinhronizuje u istoj transakciji sa pravljenjem plana i zamenom obroka (nema posebnog dugmeta);
+  nove stavke se upisuju jednom naredbom (lista ima ~40 stavki, Supabase je udaljen).
+- Ponovno pravljenje nedelje premešta listu starog plana na novi (`savePlan`), pa sinhronizacija označi šta
+  više ne treba. Alternativa (kopiranje) bi ostavljala liste i na arhiviranim planovima, bez koristi.
+- Plan napravljen pre ovog koraka nema listu: ekran nudi "Napravi listu iz plana" (GET stranica ne upisuje).
+- Ekran liste (`/babies/<id>/shopping?week=`): grupe po redosledu prodavnice (konfiguracija plana), količine
+  zaokružene za prikaz (§10), "Kupljeno X od Y", ručne stavke u svojoj grupi, "Više nije u planu" na dnu sa
+  dugmetom za uklanjanje. Štiklirana stavka ostaje na mestu (lista ne skače dok se kupuje).
+- "Uživo" za sada: plan i lista se osvežavaju na 10 s dok su na ekranu i čim se aplikacija vrati u prvi plan.
+  Supabase Realtime (trenutno) posle deploy-a, kada može da se proveri sa dva prava naloga.
+
 ## 2026-12-20 — M5, korak 3: zameni, zaključaj, napravi ponovo
 
 **Dev (sitnice; menjaju se na zahtev)**
