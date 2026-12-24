@@ -1,23 +1,33 @@
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { DEFAULT_PLANNER_CONFIG } from "@/domain/config";
+import type { PlanItem } from "@/domain/context";
 import { addDays } from "@/domain/dates";
-import { generatePlan } from "@/domain/planner";
+import type { Slot } from "@/domain/enums";
+import { explainPlan, generatePlan } from "@/domain/planner";
 import { FACTS, RECIPES, SEED, WEEK, allIntroduced, seedInput } from "@/seed/planner-fixture";
 import {
   addFeedback,
   excludeIngredient,
   loadPlannerProfile,
   logAllergenEvent,
+  setAllergenStatuses,
   setIntroductionPaused,
   setMeatMealsPerWeek,
 } from "./babies";
 import { loadIngredientsBySlugs, loadRecipeBySlug } from "./catalog";
 import type { Db } from "./client";
-import { generateAndSavePlan, loadPlannerInput, loadWeekPlan } from "./planning";
+import {
+  generateAndSavePlan,
+  loadPlannerInput,
+  loadWeekPlan,
+  regeneratePlan,
+  setMealLocked,
+  swapPlanMeal,
+} from "./planning";
 import { loadActivePlan, loadPlan, updatePlanItem } from "./plans";
 import * as t from "./schema";
-import { PARENT_A, createFamily, openSeededDb } from "./test-db";
+import { PARENT_A, PARENT_B, createFamily, openSeededDb } from "./test-db";
 
 // A plan takes ~0.1 s locally, but several seconds on CI next to the 200-seed property tests.
 vi.setConfig({ testTimeout: 60_000 });
@@ -42,9 +52,8 @@ async function generated(babyId: string, seed = 7) {
   return result;
 }
 
-const planned = (
-  items: readonly { day: number; slot: string; recipe: string; locked: boolean }[],
-) => items.map(({ day, slot, recipe, locked }) => ({ day, slot, recipe, locked }));
+const planned = (items: readonly PlanItem[]): PlanItem[] =>
+  items.map(({ day, slot, recipe, locked }) => ({ day, slot, recipe, locked }));
 
 describe("planner profile from the database", () => {
   it("maps the baby to the planner input: stage and age on the Monday, statuses, defaults", async () => {
@@ -360,5 +369,94 @@ describe("plan screen", () => {
         .sort(),
     );
     expect(await loadIngredientsBySlugs(db, [])).toEqual([]);
+  });
+});
+
+describe("swap, lock and regenerate from the plan screen (§4.6, §4.7)", () => {
+  const at = <T extends PlanItem>(items: readonly T[], day: number, slot: Slot): T =>
+    items.find((i) => i.day === day && i.slot === slot)!;
+
+  it("a swap changes one meal, remembers the old recipe and stores the new score", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const { planId, items } = await generated(babyId);
+    const before = at(items, 3, "lunch");
+
+    const swap = await swapPlanMeal(db, {
+      planId,
+      day: 3,
+      slot: "lunch",
+      seed: 5,
+      changedBy: PARENT_B,
+    });
+    if (!swap.ok) throw new Error(swap.error.code);
+    expect(swap.previous).toEqual({ slug: before.recipe, name: RECIPES.get(before.recipe)!.name });
+    expect(swap.next.slug).not.toBe(before.recipe);
+    expect(swap.next.name).toBe(RECIPES.get(swap.next.slug)!.name);
+
+    const stored = (await loadPlan(db, planId))!;
+    expect(at(stored.items, 3, "lunch")).toMatchObject({
+      recipe: swap.next.slug,
+      swappedFrom: before.recipe,
+    });
+    const changed = stored.items.filter((i, n) => i.recipe !== items[n]!.recipe);
+    expect(changed).toHaveLength(1);
+    const loaded = await loadPlannerInput(db, { babyId, weekStart: WEEK, seed: 7 });
+    if (!loaded.ok) throw new Error(loaded.error.code);
+    expect(stored.score).toEqual(explainPlan(loaded.input, planned(stored.items)).score);
+  });
+
+  it("a meal marked unsafe after planning is swapped for one without the allergen", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const { planId, items } = await generated(babyId);
+    const eggMeal = items.find((i) => FACTS.get(i.recipe)!.allergens.includes("egg"))!;
+    await setAllergenStatuses(db, babyId, { egg: "reaction" });
+
+    const swap = await swapPlanMeal(db, { planId, day: eggMeal.day, slot: eggMeal.slot, seed: 1 });
+    if (!swap.ok) throw new Error(swap.error.code);
+    expect(FACTS.get(swap.next.slug)!.allergens).not.toContain("egg");
+  });
+
+  it("a locked meal is not swapped; unlocking allows it again", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const { planId } = await generated(babyId);
+    expect(await setMealLocked(db, { planId, day: 0, slot: "dinner", locked: true })).toEqual({
+      ok: true,
+    });
+    expect(await swapPlanMeal(db, { planId, day: 0, slot: "dinner", seed: 1 })).toEqual({
+      ok: false,
+      error: { code: "MEAL_LOCKED" },
+    });
+    await setMealLocked(db, { planId, day: 0, slot: "dinner", locked: false });
+    expect((await swapPlanMeal(db, { planId, day: 0, slot: "dinner", seed: 1 })).ok).toBe(true);
+  });
+
+  it("regenerating keeps locked meals; the replaced plan can't be changed any more", async () => {
+    const { babyId } = await createFamily(db, { statuses: STATUSES });
+    const first = await generated(babyId);
+    await setMealLocked(db, { planId: first.planId, day: 5, slot: "lunch", locked: true });
+
+    const second = await regeneratePlan(db, {
+      planId: first.planId,
+      seed: 99,
+      generatedBy: PARENT_B,
+    });
+    if (!second.ok) throw new Error(second.error.code);
+    expect(second.planId).not.toBe(first.planId);
+    expect(at(second.items, 5, "lunch")).toMatchObject({
+      recipe: at(first.items, 5, "lunch").recipe,
+      locked: true,
+    });
+
+    const stale = { ok: false, error: { code: "PLAN_NOT_ACTIVE" } };
+    expect(
+      await swapPlanMeal(db, { planId: first.planId, day: 1, slot: "lunch", seed: 1 }),
+    ).toEqual(stale);
+    expect(
+      await setMealLocked(db, { planId: first.planId, day: 1, slot: "lunch", locked: true }),
+    ).toEqual(stale);
+    expect(await regeneratePlan(db, { planId: first.planId, seed: 1 })).toEqual({
+      ...stale,
+      warnings: [],
+    });
   });
 });

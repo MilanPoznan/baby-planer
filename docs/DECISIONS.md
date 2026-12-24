@@ -3,6 +3,20 @@
 Kratko: šta je odlučeno, zašto, i gde je primenjeno. Najnovije na vrhu.
 "Vlasnik" = vlasnik proizvoda; "dev" = sitnica koju je odlučio razvoj (može se promeniti na zahtev).
 
+## 2026-12-20 — M5, korak 3: zameni, zaključaj, napravi ponovo
+
+**Dev (sitnice; menjaju se na zahtev)**
+- Svaki obrok ima dugme "Zaključaj" (katanac) i "Zameni"; zaključan obrok nema dugme "Zameni" (i server ga
+  odbija), da se ne izgubi nešto što je roditelj namerno zadržao.
+- Zamena (`swapPlanMeal`) radi sa konfiguracijom sačuvanom uz plan i novim slučajnim seed-om; posle zamene
+  ocena plana se čuva ponovo. Poruka ispod obroka: "Zamenjeno: A → B" + da li je neki cilj nedelje izgubljen.
+- "Napravi plan ponovo" traži potvrdu (menja sve nezaključane obroke); stari plan se arhivira. Zaključan obrok
+  koji više nije bezbedan se menja uz upozorenje (`LOCKED_UNSAFE_REPLACED`).
+- Svaka izmena nosi id plana koji je korisnik video; ako plan više nije aktivan (drugi roditelj ga je napravio
+  ponovo), izmena se odbija i prikaz osvežava. → BUSINESS_LOGIC §4.6–4.7
+- Argumenti server akcija (id plana, dan, obrok) se proveravaju na serveru; RLS proverava pripadnost.
+- Provera na pravom planu (samo čitanje): svih 35 obroka ima zamenu, 28 bez gubitka ijednog cilja.
+
 ## 2026-12-18 — M5, korak 2: nedeljni plan i recept
 
 **Dev (sitnice; menjaju se na zahtev)**
